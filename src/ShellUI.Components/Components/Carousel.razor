@@ -20,7 +20,7 @@
     
     @if (ShowArrows)
     {
-        <button class="@Shell.Cn("absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2 shadow-md transition-colors hover:bg-background/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50", ArrowClass)"
+        <button class="@Shell.Cn("absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2 shadow-md transition-colors hover:bg-background/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50", ArrowClass)"
                 disabled="@(CurrentIndex == 0 && !Loop)"
                 @onclick="PreviousSlide">
             <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -28,7 +28,7 @@
             </svg>
         </button>
         
-        <button class="@Shell.Cn("absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2 shadow-md transition-colors hover:bg-background/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50", ArrowClass)"
+        <button class="@Shell.Cn("absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-background/80 p-2 shadow-md transition-colors hover:bg-background/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ring-offset-background disabled:pointer-events-none disabled:opacity-50", ArrowClass)"
                 disabled="@(CurrentIndex >= EffectiveSlideCount - 1 && !Loop)"
                 @onclick="NextSlide">
             <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
