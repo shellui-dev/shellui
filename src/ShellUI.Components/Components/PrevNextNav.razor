@@ -4,7 +4,7 @@
     @if (PrevHref != null)
     {
         <a href="@PrevHref"
-           class="flex-1 flex flex-col gap-0.5 rounded-md border border-border p-4 transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+           class="flex-1 flex flex-col gap-0.5 rounded-md border border-border p-4 transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ring-offset-background"
            aria-label="Previous: @PrevLabel">
             <span class="text-sm text-muted-foreground">Previous</span>
             <span class="font-medium">@PrevLabel</span>
@@ -17,7 +17,7 @@
     @if (NextHref != null)
     {
         <a href="@NextHref"
-           class="flex-1 flex flex-col gap-0.5 rounded-md border border-border p-4 text-right transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+           class="flex-1 flex flex-col gap-0.5 rounded-md border border-border p-4 text-right transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ring-offset-background"
            aria-label="Next: @NextLabel">
             <span class="text-sm text-muted-foreground">Next</span>
             <span class="font-medium">@NextLabel</span>
