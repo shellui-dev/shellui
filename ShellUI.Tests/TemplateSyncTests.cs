@@ -16,7 +16,6 @@ public class TemplateSyncTests
     private static readonly Dictionary<string, string> HandWritten = new()
     {
         ["command-palette"] = "JS interop: the package imports the shellui.js module; the template calls the window.ShellUI global.",
-        ["input-otp"] = "JS interop: the package imports the shellui.js module (with a fallback); the template calls the window.ShellUI global.",
         ["copy-button"] = "JS interop: the package imports the shellui.js module; the template calls the window.ShellUI global.",
         ["sidebar-provider"] = "JS interop: the package imports shellui-sidebar.js; the template calls window.ShellUI.initSidebar, since a dynamic import 404s once compiled into a consumer's class library.",
         ["app-sidebar"] = "The template is the dashboard block that init rewrites with the app's routes; the package copy is a sample.",
@@ -25,7 +24,7 @@ public class TemplateSyncTests
     };
 
     // Hand-written templates whose @code differs on purpose (the JS interop above); their markup is still compared.
-    private static readonly HashSet<string> CodeDiffers = new() { "command-palette", "input-otp", "copy-button", "sidebar-provider", "app-sidebar" };
+    private static readonly HashSet<string> CodeDiffers = new() { "command-palette", "copy-button", "sidebar-provider", "app-sidebar" };
 
     // app-sidebar's markup is the block init fills with the app's routes, not the package's sample.
     private static readonly HashSet<string> MarkupDiffers = new() { "app-sidebar" };

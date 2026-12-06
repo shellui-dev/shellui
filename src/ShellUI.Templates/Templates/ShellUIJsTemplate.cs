@@ -346,5 +346,18 @@ Object.assign(window.ShellUI, {
         shell._resizeHandles.delete(handle);
     }
 });
+
+// Enhanced navigation copies the server's <html> attributes over the page's, which drops the dark class; put the stored theme back.
+if (!window.ShellUI._themeOnNavigation) {
+    window.ShellUI._themeOnNavigation = true;
+    const applyStoredTheme = () => {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.classList.toggle("dark", theme === "dark");
+    };
+    // blazor.web.js loads after this file, so Blazor exists only once the page has parsed.
+    const listen = () => window.Blazor?.addEventListener?.("enhancedload", applyStoredTheme);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listen);
+    else listen();
+}
 """;
 }
