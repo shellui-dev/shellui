@@ -47,12 +47,31 @@ The following categories describe the direct targets in the current registry, no
 - [x] **Field** — label, control, description and validation message as one unit
 - [x] **JsonViewer** — collapsible, highlighted JSON tree with copy
 
-### Added after 0.4.0 (next release)
+### Added after 0.4.0 (in 0.5.0)
 
 - [x] **Markdown** — renders Markdown such as a model's reply, safely (raw HTML shown as text, unsafe link schemes dropped) and in the theme's styles; code blocks become CodeBlock (Markdig)
 - [x] **CodeBlock** — code with a language label, optional filename, copy button and optional line wrapping
 - [x] **ChatMessageActions** — Copy and Regenerate buttons for a message, plus your own as `ChatMessageAction`
 - [x] **ChatInput attachments** — `AllowAttachments`: an attach button, removable file chips, size and count limits; `OnSend` gets the text and files
+
+## Planned
+
+### 0.4.1 (patch from `release/v0.4`)
+
+Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
+
+- [ ] **InputOTP** — paste and one-time-code autofill fill every box, `OnComplete` is raised once per code, each box has an accessible name, and the focus ring offset follows the theme
+- [ ] **Theme on enhanced navigation** — the stored theme is put back after Blazor's enhanced navigation, which drops the `dark` class
+- [ ] **Focus ring offset in dark mode** — Carousel, LinkCard and PrevNextNav
+- [ ] Fixes already on main: npm Tailwind mode on macOS and Linux, Carousel dots, the `--style` option that did nothing
+
+### 0.5.0
+
+- [ ] **VirtualList** — wrapper over Blazor `Virtualize` with ShellUI styling
+- [ ] **MaskedInput** — input with a pattern such as a phone number, date or card number
+- [ ] **Static SSR pages** — InputOTP, SidebarTrigger, ThemeToggle and CopyButton work on pages without interactivity (Identity's `Account/` pages) through `shellui.js`, and InputOTP posts its value with the form
+- [ ] **Blocks** — settings page, CRUD list page, 404 and error pages, sign-up variant
+- [ ] Release notes: run `shellui migrate` after `update`, because an old `ClassName=` no longer applies its classes and doesn't fail the build
 
 ## ShellDocs (done)
 
@@ -106,15 +125,26 @@ These are unscheduled ideas. They are not current registry targets, and no date 
 
 - [ ] **Syntax highlighting for CodeBlock** — theme-aware colours for common languages
 
+### Sign-in and accounts
+
+- [ ] **PasswordInput** — password box with a show/hide button, working on static pages too
+- [ ] **RecoveryCodes** — codes in a grid with Copy all, Download .txt and an "I've saved them" button
+- [ ] **DownloadButton** — saves text as a file (a data URI on static pages, a blob when interactive)
+- [ ] **Two-factor blocks** — set-up (QR code, key in groups of four, InputOTP to confirm, recovery codes) and the sign-in step, used by `init --auth Individual`
+
 ### Forms and input
 
+- [ ] **Debounced search** — `DebounceMs` on `Input`, raising the change after typing stops
 - [ ] **ColorPicker** — swatches and HEX/RGB input
 - [ ] **Rating** — star rating input
 - [ ] **SignaturePad** — draw-to-sign canvas
 
 ### Data and layout
 
-- [ ] **VirtualList** — wrapper over Blazor `Virtualize` with ShellUI styling
+- [ ] **DataTable server mode** — an `ItemsProvider`-style callback taking page, size, sort and filters, returning rows and a total
+- [ ] **DataTable paging options** — `PageSizeOptions`, and a labelled rows-per-page select
+- [ ] **DataTable CSV export** — walks every page, quotes cells, and guards against spreadsheet formulas
+- [ ] **Filter bar block** — status, date range, search and Clear in one row that wraps on phones
 - [ ] **InfiniteScroll** — load more on scroll
 - [ ] **KanbanBoard** — drag-and-drop columns and cards
 - [ ] **SortableList** — drag-and-drop reordering
@@ -125,6 +155,13 @@ These are unscheduled ideas. They are not current registry targets, and no date 
 - [ ] **AudioPlayer** — audio playback with waveform-style progress
 - [ ] **ImageGallery** — grid of images sharing one lightbox with next/previous
 - [ ] **Barcode** — barcode display
+
+### Charts ([ShellCharts](https://github.com/shellui-dev/shell-charts))
+
+Charts are drawn in SVG by ShellCharts, a separate package; ShellUI's chart components move onto it once it's stable.
+
+- [ ] **Rose chart** — a pie whose slices differ in radius (Nightingale), as a mode of the pie chart
+- [ ] **Map chart** — world choropleth from public-domain Natural Earth shapes keyed by ISO country code, with a colour scale, tooltip, click and pan/zoom; its own package (`ShellCharts.Maps`) so other charts don't carry the map data
 
 ### Rich content
 
