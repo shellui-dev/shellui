@@ -17,6 +17,8 @@ public class StockPagesTests
     [InlineData("net8", "Weather.razor")]
     [InlineData("net11", "Weather.razor")]
     [InlineData("net11", "Error.razor")]
+    [InlineData("net11.0.1", "Weather.razor")]
+    [InlineData("net11.0.1", "Auth.razor")]
     public void Restyle_ReplacesBootstrapInStockPages(string framework, string file)
     {
         var content = Fixture(framework, file);
