@@ -24,7 +24,7 @@
 
 | Channel | Version | Notes |
 |---|---|---|
-| Latest stable (recommended) | `0.4.0` | Tailwind CSS `4.3.2` |
+| Latest stable (recommended) | `0.4.1` | Tailwind CSS `4.3.2` |
 | Previous stable | `0.3.6` | Patches come from `release/v0.3` |
 
 The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9, 10 and 11. The `ShellUI.Components` NuGet package targets .NET 8, 9, 10 and 11. (The 0.3 line and the 0.4 prereleases need .NET 10 for both.)

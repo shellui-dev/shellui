@@ -6,7 +6,7 @@ Answers for the current ShellUI source and the currently published packages.
 
 ### Which version should I use?
 
-Use the latest stable release, `0.4.0`. It uses Tailwind CSS `4.3.2` and has 98 direct component targets:
+Use the latest stable release, `0.4.1`. It uses Tailwind CSS `4.3.2` and has 98 direct component targets:
 
 ```bash
 dotnet tool install -g ShellUI.CLI
