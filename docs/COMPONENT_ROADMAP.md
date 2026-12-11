@@ -56,14 +56,14 @@ The following categories describe the direct targets in the current registry, no
 
 ## Planned
 
-### 0.4.1 (patch from `release/v0.4`)
+### 0.4.1 (released 2026-12-11, from `release/v0.4`)
 
 Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 
-- [ ] **InputOTP** — paste and one-time-code autofill fill every box, `OnComplete` is raised once per code, each box has an accessible name, and the focus ring offset follows the theme
-- [ ] **Theme on enhanced navigation** — the stored theme is put back after Blazor's enhanced navigation, which drops the `dark` class
-- [ ] **Focus ring offset in dark mode** — Carousel, LinkCard and PrevNextNav
-- [ ] Fixes already on main: npm Tailwind mode on macOS and Linux, Carousel dots, the `--style` option that did nothing
+- [x] **InputOTP** — paste and one-time-code autofill fill every box, `OnComplete` is raised once per code, each box has an accessible name, and the focus ring offset follows the theme
+- [x] **Theme on enhanced navigation** — the stored theme is put back after Blazor's enhanced navigation, which drops the `dark` class
+- [x] **Focus ring offset in dark mode** — Carousel, LinkCard and PrevNextNav
+- [x] Fixes already on main: npm Tailwind mode on macOS and Linux, Carousel dots, the `--style` option that did nothing
 
 ### 0.5.0
 
