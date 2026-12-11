@@ -56,7 +56,10 @@ public static class DashboardSetup
             "926a75463bae2754a98d0c8644f8ffa9c601f8b60680ffc26e56b8e742b38ea8",
             "dfc186c0cb81551c65bb68592f9ddf3659755cd3f1f1a180e7f7690d4a5c18e8",
             "e15bda0152fb57eccad261783d59963f60bb49f8e8912c03ac662218e877d780",
-            "f1001e8a60699dc5265214f84846aaefcd9794dfa2564d73875d0b39058c8a00"
+            "f1001e8a60699dc5265214f84846aaefcd9794dfa2564d73875d0b39058c8a00",
+            "036cffc9e34e5861b1338a2de05c1a7507654bf3adef5bcbe4435137576ee6d2",
+            "6402002a1d1067487901e6692dac332d198ad5db99221cd29cc15ce75974b29f",
+            "f620745ecdb1f4bbaa001ac94d4bd885c4df58d1dfd8ce54ee29e53ff573bb0c"
         },
         ["NavMenu.razor.css"] = new(StringComparer.Ordinal)
         {
