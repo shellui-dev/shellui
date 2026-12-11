@@ -12,7 +12,7 @@ Use the latest stable release, `0.4.1`. It uses Tailwind CSS `4.3.2` and has 98 
 dotnet tool install -g ShellUI.CLI
 ```
 
-The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9, 10 and 11. The `ShellUI.Components` NuGet package targets .NET 8, 9, 10 and 11. (The 0.3 line and the 0.4 prereleases need .NET 10 for both.)
+The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9 and 10. The `ShellUI.Components` NuGet package targets .NET 8, 9 and 10. `main` adds .NET 11 for 0.5.0. (The 0.3 line and the 0.4 prereleases need .NET 10 for both.)
 
 ### Which command prefix should I use?
 
@@ -145,7 +145,7 @@ A representative Tailwind and component record is:
   "InstalledComponents": [
     {
       "Name": "button",
-      "Version": "0.4.0",
+      "Version": "0.4.1",
       "InstalledAt": "2026-01-01T00:00:00Z",
       "IsCustomized": false,
       "Hash": "3b1f9c0e7a52d84f6e2c19ab07d4e5f8c6a3b2d1e0f9a8b7c6d5e4f3a2b1c0d9"

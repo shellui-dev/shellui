@@ -24,30 +24,32 @@
 
 | Channel | Version | Notes |
 |---|---|---|
-| Latest stable (recommended) | `0.4.1` | Tailwind CSS `4.3.2` |
+| Latest stable (recommended) | `0.4.1` | Tailwind CSS `4.3.2`; patches come from `release/v0.4` |
 | Previous stable | `0.3.6` | Patches come from `release/v0.3` |
+| Next | `0.5.0`, on `main` | Not released yet |
 
-The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9, 10 and 11. The `ShellUI.Components` NuGet package targets .NET 8, 9, 10 and 11. (The 0.3 line and the 0.4 prereleases need .NET 10 for both.)
+The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9 and 10. The `ShellUI.Components` NuGet package targets .NET 8, 9 and 10. `main` adds .NET 11 for 0.5.0. (The 0.3 line and the 0.4 prereleases need .NET 10 for both.)
 
-This README and `docs/` describe `0.4.0`. For 0.3, read the [v0.3.6 docs](https://github.com/shellui-dev/shellui/tree/v0.3.6).
+This README and `docs/` describe `0.4.1`, and say so where something is only on `main`, for 0.5.0. For 0.3, read the [v0.3.6 docs](https://github.com/shellui-dev/shellui/tree/v0.3.6).
 
 ShellUI is pre-1.0, so APIs and generated output can still change between minor versions. Validate it in your target Blazor and hosting environments before relying on it.
 
 ## Capabilities
 
 - The CLI commands are `init`, `add`, `list`, `remove`, `update`, `doctor` and `migrate`, plus `theme init`, `theme apply`, and `theme update`.
-- The component registry has **259 entries**: **101 direct install targets** and **158 hidden dependency entries**. `list` shows direct targets; `add` resolves hidden dependencies.
+- In 0.4.1 the component registry has **254 entries**: **98 direct install targets** and **156 hidden dependency entries** (259, 101 and 158 on `main`). `list` shows direct targets; `add` resolves hidden dependencies.
 - `0.4.0` adds `kbd`, `aspect-ratio`, `button-group`, `toggle-group`, `input-group`, `number-input`, `stat-card`, `timeline`, `tree-view`, `qr-code`, `image-viewer`, `chat`, `chat-message`, `chat-input`, `prompt-suggestions`, `reasoning`, `tool-call`, `field`, `json-viewer`, and the `auth-01`, `auth-02` and `auth-03` blocks. `resizable` is now a real resizable panel group.
-- On `main`, for the next release: `markdown` (renders a model's Markdown reply safely, in the theme's styles) and `code-block` (code with a language label and a copy button), `chat-message-actions` (Copy and Regenerate under a message), and file attachments in `chat-input`.
+- `0.4.1` fixes InputOTP paste and one-time-code autofill, keeps the dark theme across enhanced navigation, and gives focus rings the right offset colour in dark mode. See the [release notes](docs/RELEASE_NOTES.md) for the full list and how to upgrade.
+- On `main`, for 0.5.0: `markdown` (renders a model's Markdown reply safely, in the theme's styles) and `code-block` (code with a language label and a copy button), `chat-message-actions` (Copy and Regenerate under a message), file attachments in `chat-input`, and .NET 11. 0.5.0 also removes the CLI templates' deprecated `ClassName` alias, so run `shellui migrate` after `shellui update`.
 - `0.3.0` added `typed-select`, `command-palette`, `data-picker`, `multi-select`, `tag-input`, `donut-chart`, `radar-chart`, and `radial-chart`.
 - `ShellUI.Components` supports a release-generated precompiled CSS bundle and a generated safelist for existing Tailwind builds.
 - The CLI can install source with Tailwind's standalone executable or an npm-based build. The current Tailwind baseline is `4.3.2`.
-- The repository and demo have migrated to .NET 10. The demo is `NET10/BlazorInteractiveServer`.
+- The repository builds with the .NET 11 SDK (`global.json`). The demo is `NET10/BlazorInteractiveServer`.
 
 ## Requirements
 
 - The .NET 8 SDK or later
-- A Blazor project on .NET 8, 9, 10 or 11, with the CLI or the NuGet package
+- A Blazor project on .NET 8, 9 or 10, with the CLI or the NuGet package (.NET 11 too on `main`)
 - Tailwind CSS `4.3.2` via either:
   - the standalone CLI, which does not require Node.js; or
   - npm, which requires Node.js and npm
@@ -154,7 +156,7 @@ shellui theme update
 
 ## Repository development
 
-The solution is `ShellUI.slnx`:
+The solution is `ShellUI.slnx`. It needs the .NET 11 SDK, and the .NET 8 and 10 runtimes to run the tests on every framework:
 
 ```bash
 dotnet restore ShellUI.slnx
@@ -175,11 +177,15 @@ ShellUI uses semantic Blazor and Tailwind patterns, but accessibility depends on
 ## Documentation
 
 - [Quick start](docs/QUICKSTART.md)
+- [CLI installation](docs/CLI_INSTALLATION.md)
 - [CLI syntax](docs/CLI_SYNTAX.md)
+- [FAQ](docs/FAQ.md)
 - [Tailwind setup](docs/tailwind-setup.md)
 - [Using ShellUI from a Razor class library](docs/razor-class-library.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Release notes](docs/RELEASE_NOTES.md)
+- [Roadmap](docs/COMPONENT_ROADMAP.md)
+- [Releasing](docs/RELEASING.md)
 
 Each section of the release notes describes only the release it is named after.
 
