@@ -249,6 +249,19 @@ Object.assign(window.ShellUI, {
     }
 });
 
+// Enhanced navigation copies the server's <html> attributes over the page's, which drops the dark class; put the stored theme back.
+if (!window.ShellUI._themeOnNavigation) {
+    window.ShellUI._themeOnNavigation = true;
+    const applyStoredTheme = () => {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.classList.toggle("dark", theme === "dark");
+    };
+    // blazor.web.js loads after this file, so Blazor exists only once the page has parsed.
+    const listen = () => window.Blazor?.addEventListener?.("enhancedload", applyStoredTheme);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listen);
+    else listen();
+}
+
 // ES module re-exports so consumers who import this file dynamically still work.
 export function copyToClipboard(text) { return window.ShellUI.copyToClipboard(text); }
 export function focusElement(elementId) { return window.ShellUI.focusElement(elementId); }

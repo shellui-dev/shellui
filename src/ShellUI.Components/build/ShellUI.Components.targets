@@ -393,6 +393,7 @@
     <ShellUISafelistEntry Include="my-1" />
     <ShellUISafelistEntry Include="object-contain" />
     <ShellUISafelistEntry Include="object-cover" />
+    <ShellUISafelistEntry Include="one-time-code" />
     <ShellUISafelistEntry Include="opacity-0" />
     <ShellUISafelistEntry Include="opacity-25" />
     <ShellUISafelistEntry Include="opacity-50" />

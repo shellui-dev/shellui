@@ -1,6 +1,6 @@
 # ShellUI CLI Syntax
 
-This reference covers CLI `0.4.0`: it runs on .NET 8 or later, sets up Blazor projects on .NET 8, 9 and 10, uses Tailwind CSS `4.3.2`, and has 98 direct component targets. For 0.3, see the [v0.3.6 reference](https://github.com/shellui-dev/shellui/blob/v0.3.6/docs/CLI_SYNTAX.md).
+This reference covers CLI `0.4.1`: it runs on .NET 8 or later, sets up Blazor projects on .NET 8, 9 and 10, uses Tailwind CSS `4.3.2`, and has 98 direct component targets. For 0.3, see the [v0.3.6 reference](https://github.com/shellui-dev/shellui/blob/v0.3.6/docs/CLI_SYNTAX.md).
 
 ## Command prefix
 
@@ -16,14 +16,14 @@ shellui --version
 ## Command overview
 
 ```text
-shellui init [--force] [--style <style>] [--tailwind standalone|npm] [--yes] [--dashboard 01|02|none] [--replace-layout]
+shellui init [--force] [--tailwind standalone|npm] [--yes] [--dashboard 01|02|none] [--replace-layout]
 shellui add <name...>|all [--force] [--replace-layout] [--except <name...>]
 shellui list [--installed|--available]
 shellui remove <name...>
 shellui update [name...] [--all] [--force]
 shellui doctor
 shellui migrate [name...] [--dry-run] [--yes]
-shellui theme init <url-or-id> [--force] [--style <style>] [--tailwind standalone|npm] [--yes] [--dashboard 01|02|none] [--replace-layout]
+shellui theme init <url-or-id> [--force] [--tailwind standalone|npm] [--yes] [--dashboard 01|02|none] [--replace-layout]
 shellui theme apply <url-or-id> [--emit-override <path>]
 shellui theme update
 ```
@@ -37,7 +37,6 @@ Initializes ShellUI in the current Blazor project.
 ```bash
 shellui init
 shellui init --force
-shellui init --style new-york
 shellui init --tailwind npm --yes
 shellui init --yes --dashboard 02
 ```
@@ -45,7 +44,6 @@ shellui init --yes --dashboard 02
 Options:
 
 - `--force` reinitializes a project that already has `shellui.json`.
-- `--style <style>` selects `default`, `new-york`, or `minimal`.
 - `--tailwind standalone|npm` selects the Tailwind setup method and skips the prompt. With `--yes` and no `--tailwind`, `init` uses standalone.
 - `--yes` runs without prompts and uses the selected defaults. Without an explicit method, the default is `standalone`.
 - `--dashboard 01|02|none` sets up a dashboard layout: `02` has a sticky header, `01` a scrolling one. Without the option, `init` asks; with `--yes` alone, no dashboard is added.
@@ -69,7 +67,7 @@ In apps created with `--auth Individual`, `init` renders the `/Account` pages st
 
 With `--dashboard`, `init` then runs `shellui add dashboard-02` (or `dashboard-01`), including the layout wiring described under [Dashboard layouts](#dashboard-layouts).
 
-Standalone mode downloads the Tailwind executable once per machine into `~/.shellui/bin` (set `SHELLUI_CACHE_DIR` to move it), and every project builds with that copy; a copy in a project's `.shellui/bin/` takes precedence. If the download fails, `init` still completes and the build retries it. npm mode installs `tailwindcss@^4.3.2` and `@tailwindcss/cli@^4.3.2` and requires Node.js and npm. The current CLI invokes npm through `cmd`; use standalone mode on non-Windows systems or run npm manually.
+Standalone mode downloads the Tailwind executable once per machine into `~/.shellui/bin` (set `SHELLUI_CACHE_DIR` to move it), and every project builds with that copy; a copy in a project's `.shellui/bin/` takes precedence. If the download fails, `init` still completes and the build retries it. npm mode installs `tailwindcss@^4.3.2` and `@tailwindcss/cli@^4.3.2` and requires Node.js and npm.
 
 ## `add`
 
@@ -222,10 +220,10 @@ Initializes a project and applies a theme in one step.
 
 ```bash
 shellui theme init <url-or-id>
-shellui theme init <url-or-id> --force --style default --tailwind standalone --yes
+shellui theme init <url-or-id> --force --tailwind standalone --yes
 ```
 
-`--style` accepts `default`, `new-york`, or `minimal`. The command uses the same initialization options as `init`.
+The command uses the same initialization options as `init`.
 
 ### `theme apply`
 
@@ -282,7 +280,7 @@ The generated `wwwroot/input.css` uses the Tailwind v4 import:
 | Property | Meaning |
 |---|---|
 | `Schema` | Schema identifier |
-| `Style` | `default`, `new-york`, or `minimal` |
+| `Style` | Always `default`; ShellUI has one style |
 | `ComponentsPath` | Usually `Components/UI` |
 | `LayoutPath` | Usually `Components/Layout` |
 | `Tailwind` | Tailwind settings |
@@ -306,7 +304,7 @@ Representative fields look like this:
   "InstalledComponents": [
     {
       "Name": "button",
-      "Version": "0.4.0",
+      "Version": "0.4.1",
       "InstalledAt": "2026-01-01T00:00:00Z",
       "IsCustomized": false,
       "Hash": "3b1f9c0e7a52d84f6e2c19ab07d4e5f8c6a3b2d1e0f9a8b7c6d5e4f3a2b1c0d9"

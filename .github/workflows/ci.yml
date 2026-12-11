@@ -67,6 +67,8 @@ jobs:
       run: |
         set -euxo pipefail
         TMPDIR=$(mktemp -d)
+        # Runners also have the .NET 11 SDK, whose template makes net11.0 apps; 0.4 supports .NET 8 to 10.
+        echo '{ "sdk": { "version": "10.0.100", "rollForward": "latestFeature" } }' > "$TMPDIR/global.json"
         dotnet pack src/ShellUI.CLI/ShellUI.CLI.csproj -c Release -o "$TMPDIR/nupkgs" --no-build
         dotnet tool install --tool-path "$TMPDIR/tools" --add-source "$TMPDIR/nupkgs" ShellUI.CLI --prerelease
         export PATH="$TMPDIR/tools:$PATH"
@@ -113,6 +115,15 @@ jobs:
         test ! -e wwwroot/shellui-sidebar.js || (echo "legacy sidebar JS was installed for a fresh sidebar install"; exit 1)
 
         dotnet build -c Debug
+
+        # npm mode used to start npm through cmd, so it only worked on Windows.
+        cd "$TMPDIR/app"
+        dotnet new blazor -o NpmApp --no-restore
+        cd NpmApp
+        shellui init --tailwind npm --yes
+        test -d node_modules/@tailwindcss/cli || (echo "init --tailwind npm did not install @tailwindcss/cli"; exit 1)
+        dotnet build -c Debug
+        grep -q 'caption-bottom' wwwroot/app.css || (echo "the npm Tailwind build did not write app.css"; exit 1)
 
         cd "$TMPDIR/app"
         dotnet new blazor -o DashApp --no-restore
@@ -171,6 +182,8 @@ jobs:
         ls -la "$GITHUB_WORKSPACE/src/ShellUI.Components/wwwroot/" | head -10
 
         TMPDIR=$(mktemp -d)
+        # Runners also have the .NET 11 SDK, whose template makes net11.0 apps; 0.4 supports .NET 8 to 10.
+        echo '{ "sdk": { "version": "10.0.100", "rollForward": "latestFeature" } }' > "$TMPDIR/global.json"
         mkdir -p "$TMPDIR/app" && cd "$TMPDIR/app"
         dotnet new blazor -o NuGetSmoke --no-restore
         cd NuGetSmoke

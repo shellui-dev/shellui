@@ -6,7 +6,7 @@ Answers for the current ShellUI source and the currently published packages.
 
 ### Which version should I use?
 
-Use the latest stable release, `0.4.0`. It uses Tailwind CSS `4.3.2` and has 98 direct component targets:
+Use the latest stable release, `0.4.1`. It uses Tailwind CSS `4.3.2` and has 98 direct component targets:
 
 ```bash
 dotnet tool install -g ShellUI.CLI
@@ -75,7 +75,7 @@ npm install -D tailwindcss@^4.3.2 @tailwindcss/cli@^4.3.2
 npx @tailwindcss/cli -i ./wwwroot/input.css -o ./wwwroot/app.css --watch
 ```
 
-The npm commands are Tailwind v4 commands. The generated `wwwroot/input.css` uses `@import "tailwindcss";`; `wwwroot/app.css` is generated output. The current CLI invokes npm through `cmd`; on non-Windows systems use standalone mode or run the npm commands manually.
+The npm commands are Tailwind v4 commands. The generated `wwwroot/input.css` uses `@import "tailwindcss";`; `wwwroot/app.css` is generated output.
 
 ## Managing CLI components
 
@@ -121,7 +121,7 @@ The serialized properties are PascalCase. The main fields are:
 | Field | Meaning |
 |---|---|
 | `Schema` | Schema identifier |
-| `Style` | `default`, `new-york`, or `minimal` |
+| `Style` | Always `default`; ShellUI has one style |
 | `ComponentsPath` | Usually `Components/UI` |
 | `LayoutPath` | Usually `Components/Layout` |
 | `Tailwind` | Tailwind settings |
@@ -145,7 +145,7 @@ A representative Tailwind and component record is:
   "InstalledComponents": [
     {
       "Name": "button",
-      "Version": "0.4.0",
+      "Version": "0.4.1",
       "InstalledAt": "2026-01-01T00:00:00Z",
       "IsCustomized": false,
       "Hash": "3b1f9c0e7a52d84f6e2c19ab07d4e5f8c6a3b2d1e0f9a8b7c6d5e4f3a2b1c0d9"

@@ -39,4 +39,20 @@ public class ColorSchemeTests
         Assert.Contains("color-scheme: light;", css);
         Assert.Contains("color-scheme: dark;", css);
     }
+
+    // Enhanced navigation drops the dark class from <html>; both copies of shellui.js put the stored theme back.
+    [Fact]
+    public void ShellUiJs_ReappliesTheStoredThemeAfterEnhancedNavigation()
+    {
+        var root = new DirectoryInfo(System.AppContext.BaseDirectory);
+        while (root != null && !File.Exists(Path.Combine(root.FullName, "ShellUI.slnx"))) root = root.Parent;
+        var package = File.ReadAllText(Path.Combine(root!.FullName, "src", "ShellUI.Components", "wwwroot", "shellui.js"));
+        var template = ComponentRegistry.GetComponentContent("shellui-js")!;
+
+        foreach (var js in new[] { package, template })
+        {
+            Assert.Contains("addEventListener?.(\"enhancedload\", applyStoredTheme)", js);
+            Assert.Contains("classList.toggle(\"dark\", theme === \"dark\")", js);
+        }
+    }
 }

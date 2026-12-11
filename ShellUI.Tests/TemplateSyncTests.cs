@@ -16,7 +16,6 @@ public class TemplateSyncTests
     {
         // The package imports the shellui.js module; the template calls window.ShellUI.
         ["command-palette"] = "JS-interop path differs between package (module import) and CLI template (window.ShellUI global).",
-        ["input-otp"] = "JS-interop path differs between package (module import + fallback) and CLI template (window.ShellUI global).",
         ["copy-button"] = "JS-interop path differs between package (module import) and CLI template (window.ShellUI global).",
         ["sidebar-provider"] = "JS-interop path differs: the package imports shellui-sidebar.js; the template calls window.ShellUI.initSidebar, since a dynamic import 404s once compiled into a consumer's class library.",
         ["app-sidebar"] = "The template is the dashboard block that init rewrites with the app's routes; the package copy is a sample."

@@ -390,6 +390,7 @@ mx-auto
 my-1
 object-contain
 object-cover
+one-time-code
 opacity-0
 opacity-25
 opacity-50

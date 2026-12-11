@@ -1,6 +1,6 @@
 # ShellUI Quick Start
 
-This quick start uses ShellUI `0.4.0` with Tailwind CSS `4.3.2`. The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9 and 10.
+This quick start uses ShellUI `0.4.1` with Tailwind CSS `4.3.2`. The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9 and 10.
 
 ## Prerequisites
 
@@ -50,7 +50,7 @@ Standalone mode downloads Tailwind `4.3.2` once per machine, into `~/.shellui/bi
 shellui init --yes --tailwind npm
 ```
 
-npm mode requires Node.js and npm. The current CLI invokes npm through `cmd`, so use standalone mode on non-Windows systems or run the npm commands manually.
+npm mode requires Node.js and npm.
 
 ## Add components
 
