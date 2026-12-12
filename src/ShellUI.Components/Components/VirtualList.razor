@@ -1,0 +1,87 @@
+@namespace ShellUI.Components
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@typeparam TItem
+@{
+    // Virtualize has ItemComparer from .NET 11 on, so VirtualizeAttributes passes it.
+#pragma warning disable BL0011
+}
+
+<div role="list" tabindex="0" style="height: @Height"
+     class="@Shell.Cn("relative w-full overflow-auto rounded-md border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", Class)"
+     @attributes="AdditionalAttributes">
+    <Virtualize @ref="_virtualize" TItem="TItem" Items="Items" ItemsProvider="ItemsProvider" ItemSize="ItemSize" OverscanCount="OverscanCount" @attributes="VirtualizeAttributes">
+        <ItemContent>
+            <div role="listitem" style="@RowStyle" class="@RowClass">@ChildContent?.Invoke(context)</div>
+        </ItemContent>
+        <Placeholder>
+            <div aria-hidden="true" style="@RowStyle" class="@RowClass">
+                @if (Placeholder is not null)
+                {
+                    @Placeholder
+                }
+                else
+                {
+                    <div class="h-4 w-2/3 animate-pulse rounded-md bg-muted"></div>
+                }
+            </div>
+        </Placeholder>
+        <EmptyContent>
+            @if (EmptyContent is not null)
+            {
+                @EmptyContent
+            }
+            else
+            {
+                <div role="listitem" class="py-6 text-center text-sm text-muted-foreground">@EmptyText</div>
+            }
+        </EmptyContent>
+    </Virtualize>
+</div>
+
+@code {
+    private Virtualize<TItem>? _virtualize;
+
+    // Set Items for a list in memory, or ItemsProvider to load each page as it scrolls into view.
+    [Parameter] public ICollection<TItem>? Items { get; set; }
+    [Parameter] public ItemsProviderDelegate<TItem>? ItemsProvider { get; set; }
+    // For ItemsProvider on .NET 11: compares items by key, such as an Id. Without it, when the total grows and
+    // each load returns new objects, the list scrolls down as if the rows were added above.
+    [Parameter] public IEqualityComparer<TItem>? ItemComparer { get; set; }
+    [Parameter] public RenderFragment<TItem>? ChildContent { get; set; }
+    [Parameter] public string Height { get; set; } = "400px";
+    // Every row is exactly this many pixels high, which keeps the scrollbar right.
+    [Parameter] public float ItemSize { get; set; } = 48;
+    [Parameter] public int OverscanCount { get; set; } = 3;
+    // Shown in a row while ItemsProvider loads it.
+    [Parameter] public RenderFragment? Placeholder { get; set; }
+    [Parameter] public RenderFragment? EmptyContent { get; set; }
+    [Parameter] public string EmptyText { get; set; } = "No items.";
+    [Parameter] public string? ItemClass { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private Dictionary<string, object> VirtualizeAttributes
+    {
+        get
+        {
+            var attributes = new Dictionary<string, object>();
+#if NET11_0_OR_GREATER
+            if (ItemComparer is not null) attributes["ItemComparer"] = ItemComparer;
+#endif
+            return attributes;
+        }
+    }
+
+    private string RowStyle => string.Create(CultureInfo.InvariantCulture, $"height: {ItemSize}px");
+    private string RowClass => Shell.Cn("flex items-center overflow-hidden border-b border-border px-4 text-sm", ItemClass);
+
+    // Asks for the visible rows again, for example after the data behind ItemsProvider changes.
+    public async Task RefreshAsync()
+    {
+        if (_virtualize is null) return;
+        await _virtualize.RefreshDataAsync();
+        StateHasChanged();
+    }
+}
