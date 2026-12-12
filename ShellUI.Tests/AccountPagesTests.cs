@@ -15,6 +15,10 @@ public class AccountPagesTests
     [InlineData("net10", "Shared/ManageNavMenu.razor")]
     [InlineData("net8", "Pages/Login.razor")]
     [InlineData("net8", "Shared/ManageLayout.razor")]
+    [InlineData("net8.0.34", "Pages/ForgotPassword.razor")]
+    [InlineData("net9.0.23", "Pages/ResendEmailConfirmation.razor")]
+    [InlineData("net10.0.16", "Pages/ForgotPassword.razor")]
+    [InlineData("net10.0.16", "Pages/Manage/Passkeys.razor")]
     public void Restyle_RemovesBootstrapFromStockPages(string framework, string file)
     {
         var content = Fixture(framework, file);
