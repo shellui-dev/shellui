@@ -22,6 +22,7 @@ backdrop-blur
 backdrop-blur-md
 backdrop-blur-sm
 bars-vertical
+before:content-[attr(data-char)]
 bg-accent
 bg-accent/30
 bg-accent/50
@@ -79,7 +80,6 @@ border-l-2
 border-muted
 border-primary
 border-r
-border-ring
 border-sidebar-border
 border-t
 border-transparent
@@ -96,11 +96,14 @@ cursor-default
 cursor-not-allowed
 cursor-pointer
 cursor-row-resize
+cursor-text
 dark:bg-blue-900/30
 dark:bg-green-900/20
 dark:bg-green-900/30
 dark:bg-yellow-900/20
 dark:bg-yellow-900/30
+dark:block
+dark:hidden
 dark:text-amber-400
 dark:text-blue-100
 dark:text-emerald-400
@@ -130,6 +133,11 @@ data-[state=open]:slide-in-from-top-[48%]
 data-[state=open]:text-muted-foreground
 data-[state=open]:zoom-in-95
 data-[state=selected]:bg-muted
+data-active:border-ring
+data-active:ring-2
+data-active:ring-offset-2
+data-active:ring-ring
+data-mobile-open:block
 disabled:cursor-not-allowed
 disabled:opacity-40
 disabled:opacity-50
@@ -196,7 +204,6 @@ focus-within:ring-ring
 focus:bg-accent
 focus:bg-destructive/10
 focus:bg-primary
-focus:border-ring
 focus:outline-none
 focus:ring-1
 focus:ring-2
@@ -244,6 +251,8 @@ group-data-[variant=floating]:border
 group-data-[variant=floating]:border-sidebar-border
 group-data-[variant=floating]:rounded-lg
 group-data-[variant=floating]:shadow
+group-data-copied/copy:block
+group-data-copied/copy:hidden
 group-first:top-3.5
 group-focus-within/menu-item:opacity-100
 group-hover/menu-item:opacity-100
@@ -252,6 +261,7 @@ group-label
 group-last:bottom-auto
 group-last:h-3.5
 group-only:hidden
+group/copy
 group/menu-item
 group/sidebar-wrapper
 h-1.5
@@ -337,6 +347,10 @@ max-h-[300px]
 max-h-[90vh]
 max-h-[min(360px,55vh)]
 max-h-screen
+max-md:group-data-mobile-open:block
+max-md:group-data-mobile-open:flex
+max-md:group-data-mobile-open:z-50
+max-md:hidden
 max-w-[80%]
 max-w-[90vw]
 max-w-full
@@ -487,7 +501,6 @@ ring-4
 ring-offset-2
 ring-offset-background
 ring-primary/20
-ring-ring
 ring-sidebar-ring
 rotate-180
 rotate-90

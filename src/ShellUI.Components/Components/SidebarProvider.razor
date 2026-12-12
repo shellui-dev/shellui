@@ -3,8 +3,10 @@
 @inject IJSRuntime JSRuntime
 @implements IAsyncDisposable
 
-<div class="@WrapperClass"
+<div @ref="_element"
+     class="@WrapperClass"
      style="@StyleString"
+     data-shellui-sidebar
      @attributes="AdditionalAttributes">
     <CascadingValue Value="this">
         @ChildContent
@@ -15,6 +17,7 @@
     private readonly string _handle = Guid.NewGuid().ToString("N");
     private DotNetObjectReference<SidebarProvider>? _dotnetRef;
     private bool _sidebarInteropReady;
+    private ElementReference _element;
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public bool DefaultOpen { get; set; } = true;
@@ -57,9 +60,10 @@
         _dotnetRef ??= DotNetObjectReference.Create(this);
         try
         {
-            await JSRuntime.InvokeVoidAsync("ShellUI.initSidebar", _handle, _dotnetRef);
+            await JSRuntime.InvokeVoidAsync("ShellUI.initSidebar", _handle, _dotnetRef, _element);
             _sidebarInteropReady = true;
         }
+        catch (JSDisconnectedException) { }
         catch (JSException ex)
         {
             Console.Error.WriteLine($"ShellUI sidebar interop failed: {ex.Message}");

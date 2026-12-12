@@ -1,6 +1,5 @@
 using Bunit;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
 using ShellUI.Components;
 
 namespace ShellUI.Tests;
@@ -11,8 +10,6 @@ public class InputOTPTests : IDisposable
     private readonly List<string> _values = new();
     private readonly List<string> _completed = new();
 
-    public InputOTPTests() => _ctx.JSInterop.Mode = JSRuntimeMode.Loose;
-
     public void Dispose() => _ctx.Dispose();
 
     private IRenderedComponent<InputOTP> Render(string value = "") =>
@@ -22,15 +19,14 @@ public class InputOTPTests : IDisposable
             .Add(c => c.OnComplete, EventCallback.Factory.Create<string>(this, _completed.Add)));
 
     private static string Boxes(IRenderedComponent<InputOTP> otp) =>
-        string.Join("|", otp.FindAll("input").Select(i => i.GetAttribute("value")));
+        string.Join("|", otp.FindAll("[data-otp-slot]").Select(i => i.GetAttribute("data-char")));
 
     [Fact]
-    public async Task TypingOneDigitAtATime_FillsTheBoxesAndCompletesOnce()
+    public void TypingOneDigitAtATime_FillsTheBoxesAndCompletesOnce()
     {
         var otp = Render();
 
-        for (var i = 0; i < 6; i++)
-            await otp.FindAll("input")[i].InputAsync(new ChangeEventArgs { Value = (i + 1).ToString() });
+        for (var i = 1; i <= 6; i++) otp.Find("input").Input("123456"[..i]);
 
         Assert.Equal("123456", _values[^1]);
         Assert.Equal("1|2|3|4|5|6", Boxes(otp));
@@ -38,86 +34,73 @@ public class InputOTPTests : IDisposable
     }
 
     [Theory]
-    [InlineData(0)]
-    [InlineData(3)]
-    public async Task AWholeCodeInAnyBox_FillsEveryBox(int box)
+    [InlineData("123456", "123456")]
+    [InlineData("123-456", "123456")]
+    [InlineData(" 12 34 56 78", "123456")]
+    [InlineData("12ab", "12")]
+    public void Pasting_KeepsTheDigitsThatFit(string pasted, string expected)
     {
         var otp = Render();
 
-        await otp.FindAll("input")[box].InputAsync(new ChangeEventArgs { Value = "123456" });
+        otp.Find("input").Input(pasted);
 
-        Assert.Equal("123456", _values[^1]);
-        Assert.Equal("1|2|3|4|5|6", Boxes(otp));
-        Assert.Equal(new[] { "123456" }, _completed);
+        Assert.Equal(expected, _values[^1]);
+        Assert.Equal(expected, otp.Find("input").GetAttribute("value"));
     }
 
     [Fact]
-    public async Task PartOfACode_FillsFromThatBox()
-    {
-        var otp = Render();
-
-        await otp.FindAll("input")[2].InputAsync(new ChangeEventArgs { Value = "78" });
-
-        Assert.Equal("  78", _values[^1]);
-        Assert.Equal("||7|8||", Boxes(otp));
-        Assert.Empty(_completed);
-    }
-
-    [Fact]
-    public async Task TypingOverAFilledBox_KeepsTheNewDigit()
-    {
-        var otp = Render("123");
-
-        await otp.FindAll("input")[1].InputAsync(new ChangeEventArgs { Value = "29" });
-
-        Assert.Equal("193", _values[^1]);
-        Assert.Equal("1|9|3|||", Boxes(otp));
-    }
-
-    [Fact]
-    public async Task ALetter_IsDropped()
+    public void ALetter_IsDropped()
     {
         var otp = Render("1");
 
-        await otp.FindAll("input")[1].InputAsync(new ChangeEventArgs { Value = "a" });
+        otp.Find("input").Input("1a");
 
         Assert.Empty(_values);
+        Assert.Equal("1", otp.Find("input").GetAttribute("value"));
         Assert.Equal("1|||||", Boxes(otp));
     }
 
     [Fact]
-    public async Task BackspaceOnAnEmptyBox_ClearsTheOneBefore()
-    {
-        var otp = Render("12");
-
-        await otp.FindAll("input")[2].KeyDownAsync(new KeyboardEventArgs { Key = "Backspace" });
-
-        Assert.Equal("1", _values[^1]);
-        Assert.Equal("1|||||", Boxes(otp));
-    }
-
-    [Fact]
-    public async Task EditingACompleteCode_CompletesAgainOnlyForANewCode()
+    public void EditingACompleteCode_CompletesAgainOnlyForANewCode()
     {
         var otp = Render();
-        await otp.FindAll("input")[0].InputAsync(new ChangeEventArgs { Value = "123456" });
+        otp.Find("input").Input("123456");
 
-        await otp.FindAll("input")[5].InputAsync(new ChangeEventArgs { Value = "66" });
-        await otp.FindAll("input")[5].InputAsync(new ChangeEventArgs { Value = "67" });
+        otp.Find("input").Input("123456");
+        otp.Find("input").Input("123457");
 
         Assert.Equal(new[] { "123456", "123457" }, _completed);
     }
 
     [Fact]
-    public void FirstBox_OffersOneTimeCodeAutofillAndEveryBoxHasAName()
+    public void ClearingTheValue_EmptiesTheBoxes()
     {
-        var otp = Render();
-        var boxes = otp.FindAll("input");
+        var otp = Render("123456");
 
-        Assert.Equal("one-time-code", boxes[0].GetAttribute("autocomplete"));
-        Assert.All(boxes.Skip(1), b => Assert.Equal("off", b.GetAttribute("autocomplete")));
-        Assert.Equal("Digit 4 of 6", boxes[3].GetAttribute("aria-label"));
-        Assert.Null(boxes[0].GetAttribute("maxlength"));
-        Assert.Equal("group", otp.Find("div").GetAttribute("role"));
+        otp.Render(p => p.Add(c => c.Value, ""));
+
+        Assert.Equal("|||||", Boxes(otp));
+    }
+
+    [Fact]
+    public void Input_OffersOneTimeCodeAutofillAndHasAName()
+    {
+        var input = Render().Find("input");
+
+        Assert.Equal("one-time-code", input.GetAttribute("autocomplete"));
+        Assert.Equal("One-time code", input.GetAttribute("aria-label"));
+        // A limit would cut a pasted "123-456" short.
+        Assert.Null(input.GetAttribute("maxlength"));
+    }
+
+    [Fact]
+    public void Attributes_GoToTheInputSoAFormPostsIt()
+    {
+        var input = _ctx.Render<InputOTP>(p => p.AddUnmatched("name", "Input.Code").AddUnmatched("id", "code")).Find("input");
+
+        Assert.Equal("Input.Code", input.GetAttribute("name"));
+        Assert.Equal("code", input.Id);
+        // The label for the id names it instead.
+        Assert.Null(input.GetAttribute("aria-label"));
     }
 }

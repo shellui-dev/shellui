@@ -112,7 +112,7 @@ jobs:
         fi
 
         test -f wwwroot/shellui.js || (echo "shellui.js was not installed"; exit 1)
-        grep -Fq 'initSidebar: function (handle, dotNetRef)' wwwroot/shellui.js || (echo "shellui.js does not expose initSidebar"; exit 1)
+        grep -Fq 'initSidebar: function (handle, dotNetRef, element)' wwwroot/shellui.js || (echo "shellui.js does not expose initSidebar"; exit 1)
         grep -Fq 'disposeSidebar: function (handle)' wwwroot/shellui.js || (echo "shellui.js does not expose disposeSidebar"; exit 1)
         test ! -e wwwroot/shellui-sidebar.js || (echo "legacy sidebar JS was installed for a fresh sidebar install"; exit 1)
 

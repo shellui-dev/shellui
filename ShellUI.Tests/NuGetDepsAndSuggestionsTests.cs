@@ -189,7 +189,7 @@ public class SidebarInteropTests
         var content = ComponentRegistry.GetComponentContent("shellui-js");
 
         Assert.NotNull(content);
-        Assert.Contains("initSidebar: function (handle, dotNetRef)", content!);
+        Assert.Contains("initSidebar: function (handle, dotNetRef, element)", content!);
         Assert.Contains("disposeSidebar: function (handle)", content!);
         Assert.Contains("this._sidebarHandlers.delete(handle)", content!);
     }
