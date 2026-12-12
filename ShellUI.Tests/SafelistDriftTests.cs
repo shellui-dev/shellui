@@ -11,7 +11,7 @@ namespace ShellUI.Tests;
 public class SafelistDriftTests
 {
     private const string RegenerateCommand =
-        "dotnet run --project tools/ShellUI.SafelistGenerator -- "
+        "dotnet run --project tools/ShellUI.SafelistGenerator -f net10.0 -- "
         + "src/ShellUI.Components/Components "
         + "src/ShellUI.Components/wwwroot/shellui-classes.txt "
         + "src/ShellUI.Components/build/ShellUI.Components.targets";
@@ -99,7 +99,7 @@ public class SafelistDriftTests
     private static string BuildDiffMessage(System.Collections.Generic.List<string> added, System.Collections.Generic.List<string> removed)
     {
         var msg = "Safelist is out of date.\n";
-        msg += "Regenerate with:\n  dotnet run --project tools/ShellUI.SafelistGenerator -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets\n\n";
+        msg += "Regenerate with:\n  dotnet run --project tools/ShellUI.SafelistGenerator -f net10.0 -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets\n\n";
         if (added.Count > 0)
         {
             msg += $"New classes in razor sources missing from safelist (first {added.Count}):\n";

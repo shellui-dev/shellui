@@ -100,7 +100,7 @@ dotnet pack ShellUI.slnx --no-build --configuration Release
 Run the safelist generator when component CSS, variant helpers, or safelist inputs change, then build the bundle:
 
 ```bash
-dotnet run --project tools/ShellUI.SafelistGenerator -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
+dotnet run --project tools/ShellUI.SafelistGenerator -f net10.0 -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
 bash scripts/rebuild-precompiled-css.sh
 ```
 

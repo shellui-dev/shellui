@@ -50,7 +50,7 @@ The CLI supports the implemented commands `init`, `add`, `list`, `remove`, `upda
 The precompiled CSS and safelist are generated as part of the CI workflow. When changing component CSS, variant helpers, or safelist inputs, regenerate the safelist and then build the bundle:
 
 ```bash
-dotnet run --project tools/ShellUI.SafelistGenerator -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
+dotnet run --project tools/ShellUI.SafelistGenerator -f net10.0 -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
 bash scripts/rebuild-precompiled-css.sh
 ```
 
