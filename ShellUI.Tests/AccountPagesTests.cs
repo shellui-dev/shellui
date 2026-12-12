@@ -18,6 +18,7 @@ public class AccountPagesTests
     [InlineData("net10", "Pages/ForgotPassword.razor")]
     [InlineData("net11", "Pages/Login.razor")]
     [InlineData("net11", "Shared/StatusMessage.razor")]
+    [InlineData("net11.0.1", "Pages/ForgotPassword.razor")]
     public void Restyle_RemovesBootstrapFromStockPages(string framework, string file)
     {
         var content = Fixture(framework, file);

@@ -27,19 +27,28 @@ public static class StockPages
             "f28be79c3d24e11bc2687974c27fb4814c2647305146bfca44fc5be29469baf9",
             "febc623de76daa44cf9e05497c9f938fd999b0952daba5080d5b1cda20ca8b63",
             "52e4764a2f5c9b498572848bc0898e2ac1d946d35854eaf6d4d4b89db070ad26",
-            "8717f449bdea57046bd63c2adeffe07dd2c8efcd8454268ab4b71cdfebc13055"
+            "8717f449bdea57046bd63c2adeffe07dd2c8efcd8454268ab4b71cdfebc13055",
+            "05b62e3ade6c656b9ce9e759469f8c3ac91d87a1b85bc512277ca733fc8362b1",
+            "f742b46265fa614c7c845e9669a82242029f5ee64d1d30854c5e631b7afee8c7"
         },
         ["Error.razor"] = new(StringComparer.Ordinal)
         {
             "0401924993372cfaa232b06ab63e5d91e1e6bf14618244c6c92df5124d6ca109",
             "4ee858935ce2d7edced5314d898b4f37e790203ded744edd5cc9028695568127"
         },
-        ["NotFound.razor"] = new(StringComparer.Ordinal) { "de247b81953d245d07af36d09e794f44ffda9fffe73e9fd39387ed93ceb8653e" },
+        ["NotFound.razor"] = new(StringComparer.Ordinal)
+        {
+            "de247b81953d245d07af36d09e794f44ffda9fffe73e9fd39387ed93ceb8653e",
+            "a7fa30d0c9802f2df6486601699d3780e5d6f16c4113cc851cdaee893ae4f9a9"
+        },
         ["Auth.razor"] = new(StringComparer.Ordinal)
         {
             "346f73f904b91e9a12e89e0f912f9a969225ab8e2bac25e19db9f2422e55ff4c",
             "ebc06a858a7e635646a392738c44e99515c140d293979c59cac2c7664269dcd1",
-            "f6d65a3c128c136871cb96ca4bb0d8f2b28a06e07a44fc25a9df16764de0a1ea"
+            "f6d65a3c128c136871cb96ca4bb0d8f2b28a06e07a44fc25a9df16764de0a1ea",
+            "31ec3449cbe882ca49c5ba3c4e52d84fb1aab997d622a2b4c37f9d0138c402ef",
+            "597582b45a37096cffb913e6e9a73e36cb42f2a2ef1e35379bf88183f15c057e",
+            "99bcbe42b8bf14c88f8f92647b2950cc15b5270be2e54a7645df47ec8b21c9f5"
         }
     };
 
@@ -54,6 +63,8 @@ public static class StockPages
         ("<h3>", "<h3 class=\"text-lg font-semibold\">"),
         ("class=\"btn btn-primary\"", "class=\"inline-flex h-10 w-fit items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground ring-offset-background transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2\""),
         ("<table class=\"table\">", "<table class=\"w-full caption-bottom text-sm\">"),
+        ("<div class=\"table-responsive\"", "<div class=\"relative w-full overflow-auto\""),
+        ("<div class=\"text-break\">", "<div class=\"break-words\">"),
         ("<tr>", "<tr class=\"border-b border-border transition-colors hover:bg-muted/50\">"),
         ("<th>", $"<th class=\"{TableHead}\">"),
         ("<th aria-label=", $"<th class=\"{TableHead}\" aria-label="),
