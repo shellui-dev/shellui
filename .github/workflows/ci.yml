@@ -69,7 +69,10 @@ jobs:
         set -euxo pipefail
         TMPDIR=$(mktemp -d)
         dotnet pack src/ShellUI.CLI/ShellUI.CLI.csproj -c Release -o "$TMPDIR/nupkgs" --no-build
-        dotnet tool install --tool-path "$TMPDIR/tools" --add-source "$TMPDIR/nupkgs" ShellUI.CLI --prerelease
+        # Without an exact version, a newer ShellUI.CLI on nuget.org wins over the one just packed.
+        CLI_VERSION=$(basename "$TMPDIR"/nupkgs/ShellUI.CLI.*.nupkg .nupkg | sed 's/^ShellUI\.CLI\.//')
+        rm -rf ~/.nuget/packages/shellui.cli
+        dotnet tool install --tool-path "$TMPDIR/tools" --add-source "$TMPDIR/nupkgs" ShellUI.CLI --version "$CLI_VERSION"
         export PATH="$TMPDIR/tools:$PATH"
 
         mkdir -p "$TMPDIR/app" && cd "$TMPDIR/app"
