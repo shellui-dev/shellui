@@ -246,7 +246,7 @@ public class ComponentInstaller
             if (componentName.Equals("shellui-js", StringComparison.OrdinalIgnoreCase) &&
                 !File.ReadAllText(componentPath).Contains(ShellUiJsSidebarApiMarker, StringComparison.Ordinal))
             {
-                if (existing?.IsCustomized == true)
+                if (existing != null && (existing.IsCustomized || ComponentManager.HasLocalChanges(existing, metadata, File.ReadAllText(componentPath), null)))
                 {
                     AnsiConsole.MarkupLine("[yellow]shellui.js is customized and does not expose the sidebar API; update it before installing Sidebar.[/]");
                     return InstallResult.Failed;
