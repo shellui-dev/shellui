@@ -51,7 +51,7 @@ public static class VersionHelper
             return _cachedVersion;
         }
 
-        return "0.4.1";
+        return "0.4.2";
     }
 
     private static string? FindSolutionRoot()
