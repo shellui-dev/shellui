@@ -102,6 +102,7 @@ public class MarkdownTests
         Assert.Contains("font-medium", md.Find("th").ClassName);
         Assert.Equal("2", md.FindAll("td")[1].TextContent);
         Assert.Equal(2, md.FindAll("input[type=checkbox]").Count);
+        Assert.Contains("list-none", md.Find("ul").ClassName);
     }
 
     [Fact]

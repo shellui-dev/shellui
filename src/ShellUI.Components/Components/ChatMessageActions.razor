@@ -1,6 +1,6 @@
 @namespace ShellUI.Components
 
-<div class="@Shell.Cn("flex items-center gap-1", Class)" @attributes="AdditionalAttributes">
+<div class="@Shell.Cn("flex items-center gap-1 px-1.5", Class)" @attributes="AdditionalAttributes">
     @if (!string.IsNullOrEmpty(CopyText))
     {
         <CopyButton Text="@CopyText" aria-label="Copy message" Class="h-7 w-7 text-muted-foreground" />

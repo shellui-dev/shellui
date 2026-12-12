@@ -14,6 +14,7 @@
     <ShellUISafelistEntry Include="after:top-1/2" />
     <ShellUISafelistEntry Include="after:w-1" />
     <ShellUISafelistEntry Include="align-middle" />
+    <ShellUISafelistEntry Include="align-text-bottom" />
     <ShellUISafelistEntry Include="animate-bounce" />
     <ShellUISafelistEntry Include="animate-in" />
     <ShellUISafelistEntry Include="animate-pulse" />
@@ -40,6 +41,8 @@
     <ShellUISafelistEntry Include="bg-destructive" />
     <ShellUISafelistEntry Include="bg-destructive/10" />
     <ShellUISafelistEntry Include="bg-emerald-500/10" />
+    <ShellUISafelistEntry Include="bg-foreground/10" />
+    <ShellUISafelistEntry Include="bg-foreground/5" />
     <ShellUISafelistEntry Include="bg-green-50" />
     <ShellUISafelistEntry Include="bg-green-500" />
     <ShellUISafelistEntry Include="bg-green-500/20" />
@@ -70,7 +73,9 @@
     <ShellUISafelistEntry Include="border-collapse" />
     <ShellUISafelistEntry Include="border-dashed" />
     <ShellUISafelistEntry Include="border-destructive" />
+    <ShellUISafelistEntry Include="border-foreground/15" />
     <ShellUISafelistEntry Include="border-green-500" />
+    <ShellUISafelistEntry Include="border-inherit" />
     <ShellUISafelistEntry Include="border-input" />
     <ShellUISafelistEntry Include="border-l" />
     <ShellUISafelistEntry Include="border-l-2" />
@@ -365,6 +370,7 @@
     <ShellUISafelistEntry Include="min-h-10" />
     <ShellUISafelistEntry Include="min-h-7" />
     <ShellUISafelistEntry Include="min-h-8" />
+    <ShellUISafelistEntry Include="min-h-9" />
     <ShellUISafelistEntry Include="min-h-[80px]" />
     <ShellUISafelistEntry Include="min-h-svh" />
     <ShellUISafelistEntry Include="min-w-0" />
@@ -396,6 +402,8 @@
     <ShellUISafelistEntry Include="mx-3.5" />
     <ShellUISafelistEntry Include="mx-auto" />
     <ShellUISafelistEntry Include="my-1" />
+    <ShellUISafelistEntry Include="not-first:pt-1" />
+    <ShellUISafelistEntry Include="not-first:pt-2" />
     <ShellUISafelistEntry Include="object-contain" />
     <ShellUISafelistEntry Include="object-cover" />
     <ShellUISafelistEntry Include="one-time-code" />
@@ -471,6 +479,7 @@
     <ShellUISafelistEntry Include="resize-none" />
     <ShellUISafelistEntry Include="right-0" />
     <ShellUISafelistEntry Include="right-1" />
+    <ShellUISafelistEntry Include="right-1.5" />
     <ShellUISafelistEntry Include="right-2" />
     <ShellUISafelistEntry Include="right-4" />
     <ShellUISafelistEntry Include="right-full" />

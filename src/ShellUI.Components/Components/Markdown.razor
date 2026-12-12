@@ -1,5 +1,6 @@
 @namespace ShellUI.Components
 @using Markdig
+@using Markdig.Extensions.TaskLists
 @using Markdig.Renderers.Html
 @using Md = Markdig.Syntax
 @using MdInline = Markdig.Syntax.Inlines
@@ -15,7 +16,7 @@
         }
         else
         {
-            <CodeBlock Code="@part.Code" Language="@part.Language" ShowCopy="ShowCopy" />
+            <CodeBlock Code="@part.Code" Language="@part.Language" ShowCopy="ShowCopy" Class="border-foreground/15" />
         }
     }
 </div>
@@ -89,34 +90,39 @@
             case Md.HeadingBlock heading:
                 node.GetAttributes().AddClass(heading.Level switch
                 {
-                    1 => "text-2xl font-semibold tracking-tight",
-                    2 => "text-xl font-semibold tracking-tight",
-                    3 => "text-lg font-semibold",
+                    1 => "not-first:pt-2 text-2xl font-semibold tracking-tight",
+                    2 => "not-first:pt-2 text-xl font-semibold tracking-tight",
+                    3 => "not-first:pt-1 text-lg font-semibold",
                     _ => "font-semibold"
                 });
                 break;
             case Md.ListBlock list:
-                node.GetAttributes().AddClass(list.IsOrdered ? "list-decimal space-y-1 pl-6" : "list-disc space-y-1 pl-6");
+                // Checkboxes take the place of the bullets in a task list.
+                var isTaskList = list.OfType<Md.ListItemBlock>().Any(item => (item.FirstOrDefault() as Md.LeafBlock)?.Inline?.FirstChild is TaskList);
+                node.GetAttributes().AddClass(isTaskList ? "list-none space-y-1" : list.IsOrdered ? "list-decimal space-y-1 pl-6" : "list-disc space-y-1 pl-6");
+                break;
+            case TaskList:
+                node.GetAttributes().AddClass("mr-2 h-4 w-4 align-text-bottom");
                 break;
             case Md.QuoteBlock:
-                node.GetAttributes().AddClass("border-l-2 border-border pl-4 text-muted-foreground");
+                node.GetAttributes().AddClass("border-l-2 border-foreground/15 pl-4 text-muted-foreground");
                 break;
             case Md.ThematicBreakBlock:
-                node.GetAttributes().AddClass("border-border");
+                node.GetAttributes().AddClass("border-foreground/15");
                 break;
             case Md.CodeBlock:
                 // Code blocks nested in a list or quote stay HTML.
-                node.GetAttributes().AddClass("overflow-x-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-sm");
+                node.GetAttributes().AddClass("overflow-x-auto rounded-lg border border-foreground/15 bg-muted/40 p-3 font-mono text-sm");
                 break;
             case MdTables.Table:
                 node.GetAttributes().AddClass("block w-full overflow-x-auto border-collapse text-sm");
                 break;
             case MdTables.TableCell cell:
                 var header = cell.Parent is MdTables.TableRow { IsHeader: true };
-                node.GetAttributes().AddClass(header ? "border border-border bg-muted px-3 py-1.5 text-left font-medium" : "border border-border px-3 py-1.5 text-left");
+                node.GetAttributes().AddClass(header ? "border border-foreground/15 bg-foreground/5 px-3 py-1.5 text-left font-medium" : "border border-foreground/15 px-3 py-1.5 text-left");
                 break;
             case MdInline.CodeInline:
-                node.GetAttributes().AddClass("rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em]");
+                node.GetAttributes().AddClass("rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-[0.85em]");
                 break;
             case MdInline.LinkInline link:
                 link.Url = SafeUrl(link.Url);
