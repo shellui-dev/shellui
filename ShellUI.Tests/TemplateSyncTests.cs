@@ -15,16 +15,13 @@ public class TemplateSyncTests
     // Templates that keep their own copy of a package file, and why. Any other template with a package file must read it.
     private static readonly Dictionary<string, string> HandWritten = new()
     {
-        ["command-palette"] = "JS interop: the package imports the shellui.js module; the template calls the window.ShellUI global.",
-        ["copy-button"] = "JS interop: the package imports the shellui.js module; the template calls the window.ShellUI global.",
-        ["sidebar-provider"] = "JS interop: the package imports shellui-sidebar.js; the template calls window.ShellUI.initSidebar, since a dynamic import 404s once compiled into a consumer's class library.",
         ["app-sidebar"] = "The template is the dashboard block that init rewrites with the app's routes; the package copy is a sample.",
         ["sonner"] = "Installs with sonner-variants into YourProjectNamespace.Components, not Components.UI.",
         ["sonner-variants"] = "Installs into YourProjectNamespace.Components, not Components.UI."
     };
 
-    // Hand-written templates whose @code differs on purpose (the JS interop above); their markup is still compared.
-    private static readonly HashSet<string> CodeDiffers = new() { "command-palette", "copy-button", "sidebar-provider", "app-sidebar" };
+    // Hand-written templates whose @code differs on purpose ; their markup is still compared.
+    private static readonly HashSet<string> CodeDiffers = new() { "app-sidebar" };
 
     // app-sidebar's markup is the block init fills with the app's routes, not the package's sample.
     private static readonly HashSet<string> MarkupDiffers = new() { "app-sidebar" };

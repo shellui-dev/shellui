@@ -159,6 +159,36 @@ Object.assign(window.ShellUI, {
         }
     },
 
+    // Here rather than in shellui-sidebar.js: a dynamic import 404s once compiled into a consumer's RCL.
+    _sidebarHandlers: new Map(),
+    initSidebar: function (handle, dotNetRef) {
+        this.disposeSidebar(handle);
+
+        const media = window.matchMedia("(max-width: 767px)");
+        const notify = (isMobile) => {
+            dotNetRef.invokeMethodAsync("OnMobileChanged", isMobile).catch(() => {});
+        };
+        const handleChange = () => notify(media.matches);
+        const handleKeydown = (e) => {
+            if ((e.key === "b" || e.key === "B") && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault();
+                dotNetRef.invokeMethodAsync("OnToggle").catch(() => {});
+            }
+        };
+
+        notify(media.matches);
+        media.addEventListener("change", handleChange);
+        document.addEventListener("keydown", handleKeydown);
+        this._sidebarHandlers.set(handle, { media, handleChange, handleKeydown });
+    },
+    disposeSidebar: function (handle) {
+        const h = this._sidebarHandlers.get(handle);
+        if (!h) return;
+        h.media.removeEventListener("change", h.handleChange);
+        document.removeEventListener("keydown", h.handleKeydown);
+        this._sidebarHandlers.delete(handle);
+    },
+
     // The browser moves the panels during a drag or key press and reports the sizes once, so it never waits on the server.
     _resizeHandles: new Map(),
     initResizeHandle: function (handle, element, dotNetRef) {
@@ -249,6 +279,19 @@ Object.assign(window.ShellUI, {
     }
 });
 
+// No component uses these; they stay for apps that call them.
+Object.assign(window.ShellUI, {
+    focusBody: function () { document.body.focus(); },
+    toggleClassOnDocument: function (className) { document.documentElement.classList.toggle(className); },
+    openUrl: function (url, target) { window.open(url, target || "_blank"); },
+    assignFilesToInput: function (input, dataTransfer) {
+        if (!input || !dataTransfer || !dataTransfer.files) return false;
+        input.files = dataTransfer.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+    }
+});
+
 // Enhanced navigation copies the server's <html> attributes over the page's, which drops the dark class; put the stored theme back.
 if (!window.ShellUI._themeOnNavigation) {
     window.ShellUI._themeOnNavigation = true;
@@ -300,7 +343,7 @@ if (!window.ShellUI._maskedInputs) {
     }, true);
 }
 
-// ES module re-exports so consumers who import this file dynamically still work.
+// ES module re-exports so consumers who import this file dynamically still work. The CLI installs the file without them.
 export function copyToClipboard(text) { return window.ShellUI.copyToClipboard(text); }
 export function focusElement(elementId) { return window.ShellUI.focusElement(elementId); }
 export function addClassToDocument(className) { return window.ShellUI.addClassToDocument(className); }

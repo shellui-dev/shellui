@@ -198,11 +198,19 @@ public class SidebarInteropTests
     public void Shortcuts_AcceptCtrlOrMetaRatherThanBoth()
     {
         const string either = "(ctrl && e.ctrlKey) || (meta && e.metaKey)";
-        var template = ComponentRegistry.GetComponentContent("shellui-js");
-        var package = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "src", "ShellUI.Components", "wwwroot", "shellui.js"));
+        Assert.Contains(either, ComponentRegistry.GetComponentContent("shellui-js")!);
+    }
 
-        Assert.Contains(either, template!);
-        Assert.Contains(either, package);
+    // A classic script can't have exports, and the module's exports are the only lines the CLI leaves out.
+    [Fact]
+    public void ShellUiJs_IsThePackageFileWithoutItsExports()
+    {
+        var template = ComponentRegistry.GetComponentContent("shellui-js")!.Replace("\r\n", "\n").TrimEnd();
+        var package = File.ReadAllText(Path.Combine(FindRepositoryRoot(), "src", "ShellUI.Components", "wwwroot", "shellui.js")).Replace("\r\n", "\n");
+
+        Assert.DoesNotMatch(@"(?m)^export ", template);
+        Assert.StartsWith(template, package);
+        Assert.All(package[template.Length..].Split('\n', StringSplitOptions.RemoveEmptyEntries), line => Assert.Matches(@"^(//|export |    return |\})", line));
     }
 
     [Fact]
@@ -221,17 +229,13 @@ public class SidebarInteropTests
     }
 
     [Fact]
-    public void PackageSidebarProvider_RetainsItsRclStaticAsset()
+    public void Package_RetainsTheLegacySidebarScript()
     {
         var repositoryRoot = FindRepositoryRoot();
-        var providerPath = Path.Combine(repositoryRoot, "src", "ShellUI.Components", "Components", "SidebarProvider.razor");
         var assetPath = Path.Combine(repositoryRoot, "src", "ShellUI.Components", "wwwroot", "shellui-sidebar.js");
 
-        var provider = File.ReadAllText(providerPath);
         var asset = File.ReadAllText(assetPath);
 
-        Assert.Contains("./_content/ShellUI.Components/shellui-sidebar.js", provider);
-        Assert.DoesNotContain("\"./shellui-sidebar.js\"", provider);
         Assert.Contains("export function initSidebar", asset);
     }
 
