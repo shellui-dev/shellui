@@ -5,7 +5,7 @@
 | Area | Current fact |
 |---|---|
 | Version | See `Directory.Build.props`; `main` is heading to 0.5.0 |
-| Latest release | `0.4.1`, from `release/v0.4` |
+| Latest release | `0.4.2`, from `release/v0.4` |
 | Framework | .NET 8 and .NET 10 (`net8.0;net10.0`); `ShellUI.Components` also `net9.0` and `net11.0` |
 | Tailwind CSS | `4.3.2` |
 | Solution | `ShellUI.slnx` with six projects |

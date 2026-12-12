@@ -1,5 +1,20 @@
 # ShellUI Release Notes
 
+# ShellUI v0.4.2
+
+> A security patch for `ShellUI.Components` on .NET 10. The components and CLI commands are the same as in 0.4.1. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
+
+## 🔒 Security
+
+- **`Microsoft.Extensions.Validation` raised to 10.0.16 on .NET 10.** `ShellUI.Components` brought in an older version through `Microsoft.AspNetCore.Components.Web`, which has a high-severity denial-of-service vulnerability ([CVE-2026-136568](https://github.com/advisories/GHSA-rqwp-67g9-2w53)). Class libraries and WebAssembly apps on .NET 10 got the `NU1903` warning on restore. .NET 8 and 9 don't use the package.
+
+**Web apps on .NET 10 also need the ASP.NET Core 10.0.16 runtime** or later on the server. They use the copy in the runtime, which no NuGet update changes.
+
+## ⬆️ Upgrading from 0.4.1
+
+- **NuGet:** update `ShellUI.Components` to `0.4.2`. If restore then fails with `NU1605`, your project references `Microsoft.Extensions.Options` or `Microsoft.Extensions.DependencyInjection.Abstractions` below 10.0.16; raise that reference to 10.0.16.
+- **CLI:** nothing to change in your project. `dotnet tool update -g ShellUI.CLI` keeps the CLI on the same version.
+
 # ShellUI v0.4.1
 
 > A bug-fix release for 0.4: one-time codes can be pasted and autofilled, the dark theme survives page navigation, and npm mode works on macOS and Linux. Nothing to change in your pages. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).

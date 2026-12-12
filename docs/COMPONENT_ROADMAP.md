@@ -65,6 +65,10 @@ Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 - [x] **Focus ring offset in dark mode** — Carousel, LinkCard and PrevNextNav
 - [x] Fixes already on main: npm Tailwind mode on macOS and Linux, Carousel dots, the `--style` option that did nothing
 
+### 0.4.2 (from `release/v0.4`)
+
+- [x] **Security** — `Microsoft.Extensions.Validation` raised to 10.0.16 on .NET 10 (CVE-2026-136568)
+
 ### 0.5.0
 
 - [ ] **VirtualList** — wrapper over Blazor `Virtualize` with ShellUI styling
