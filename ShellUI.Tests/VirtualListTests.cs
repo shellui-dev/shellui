@@ -64,6 +64,22 @@ public class VirtualListTests
     }
 
     [Fact]
+    public async Task ItemsProvider_ShowsLoadingRowsUntilTheFirstLoad()
+    {
+        using var ctx = new BunitContext();
+        var first = new TaskCompletionSource<ItemsProviderResult<string>>();
+        var list = ctx.Render<VirtualList<string>>(p => p
+            .Add(c => c.ItemsProvider, _ => new ValueTask<ItemsProviderResult<string>>(first.Task))
+            .Add(c => c.ChildContent, Row));
+        Assert.Equal(3, list.FindAll(".animate-pulse").Count);
+
+        await list.InvokeAsync(() => first.SetResult(new ItemsProviderResult<string>(new[] { "Ann" }, 1)));
+
+        list.WaitForAssertion(() => Assert.Equal("Ann", Assert.Single(list.FindAll("[role=listitem]")).TextContent));
+        Assert.Empty(list.FindAll(".animate-pulse"));
+    }
+
+    [Fact]
     public async Task RefreshAsync_LoadsFromTheProviderAgain()
     {
         using var ctx = new BunitContext();

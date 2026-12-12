@@ -404,6 +404,7 @@
     <ShellUISafelistEntry Include="my-1" />
     <ShellUISafelistEntry Include="not-first:pt-1" />
     <ShellUISafelistEntry Include="not-first:pt-2" />
+    <ShellUISafelistEntry Include="nth-last-2:border-b-0" />
     <ShellUISafelistEntry Include="object-contain" />
     <ShellUISafelistEntry Include="object-cover" />
     <ShellUISafelistEntry Include="one-time-code" />

@@ -401,6 +401,7 @@ mx-auto
 my-1
 not-first:pt-1
 not-first:pt-2
+nth-last-2:border-b-0
 object-contain
 object-cover
 one-time-code
