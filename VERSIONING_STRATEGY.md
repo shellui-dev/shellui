@@ -6,11 +6,12 @@ ShellUI uses one centralized version for the source templates, CLI tool, and pac
 
 | Scope | Value |
 |---|---|
-| Version | `0.4.0` (stable; previous stable `0.3.6`) |
+| Version on `main` | `0.4.0` in `Directory.Build.props`, heading to `0.5.0` |
+| Latest release | `0.4.1`, from `release/v0.4` (previous stable `0.3.6`) |
 | Target framework | .NET 8 and .NET 10 (`ShellUI.Components` also .NET 9 and 11) |
 | Tailwind version | `4.3.2` |
 
-`0.3.0-rc.1` was the last release built only for .NET 9. `0.3.0-rc.2` through `0.3.6` and the 0.4 prereleases need .NET 10; `0.4.0` supports .NET 8, 9 and 10.
+`0.3.0-rc.1` was the last release built only for .NET 9. `0.3.0-rc.2` through `0.3.6` and the 0.4 prereleases need .NET 10; `0.4.0` and `0.4.1` support .NET 8, 9 and 10. `main` adds .NET 11 for 0.5.0.
 
 ## Single Source of Truth
 

@@ -1,5 +1,25 @@
 # ShellUI Release Notes
 
+# ShellUI v0.4.1
+
+> A bug-fix release for 0.4: one-time codes can be pasted and autofilled, the dark theme survives page navigation, and npm mode works on macOS and Linux. Nothing to change in your pages. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
+
+## 🐛 Fixes
+
+- **InputOTP: paste and autofill.** Pasting a code, or letting the phone or password manager fill it, used to put one digit in one box. Now the first box offers the code (`autocomplete="one-time-code"`), and a code typed, pasted or filled into any box spreads across the boxes; a whole code fills them from the first.
+- **InputOTP: `OnComplete` once per code.** It was raised again on every edit of a full code, so a form that signs in on complete could submit twice. It's now raised when the boxes fill up, and again only for a different code.
+- **InputOTP: names and focus.** The group and each box have names for screen readers ("Digit 2 of 6"), a letter typed into a box doesn't stay there, and the focus ring's gap follows the theme.
+- **Dark theme kept on navigation.** Blazor's enhanced navigation copies the server's `<html>` attributes over the page, which removed the `dark` class and turned the page light. `shellui.js` now puts the stored theme back after each navigation.
+- **Focus rings in dark mode.** Carousel's buttons, LinkCard and PrevNextNav drew a white gap around the focus ring.
+- **Carousel dots** went one slide past the last instead of to their own slide.
+- **`init --tailwind npm` on macOS and Linux.** It started npm through `cmd`, which only exists on Windows. On Windows, npm now gets the documented `^4.3.2` range instead of pinning `4.3.2`.
+- **`--style` is hidden.** `init --style` and `theme init --style` never changed anything. The option is still accepted, so scripts keep working.
+
+## ⬆️ Upgrading from 0.4.0
+
+- **NuGet:** update `ShellUI.Components` to `0.4.1`.
+- **CLI:** `dotnet tool update -g ShellUI.CLI`, then `shellui update` in your project to get the fixed components and `wwwroot/shellui.js`. `update` skips files you've edited and says so; if your `shellui.js` is one of them, copy the theme listener at the end of the new file into yours.
+
 # ShellUI v0.4.0
 
 > The 0.4 stable release. Compared with 0.3 it adds 19 components and three sign-in page blocks, compositional parts for eight more, `shellui add all`, `doctor` and `migrate`, .NET 8 and 9 support, and a CLI that keeps your changes on `update`. This section sums up the whole 0.4 line; the alpha sections below have the details. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).

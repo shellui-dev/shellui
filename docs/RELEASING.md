@@ -18,7 +18,7 @@ Then run one release. When it has published, finish the switch:
 
 4. **Delete the old `NUGET_API_KEY` secret** from the repository, and **revoke that key** on nuget.org (your username → API Keys).
 
-The `release/v0.3` branch has its own copy of `release.yml`, and a tag runs the workflow from the tagged commit. Bring the same change to `release/v0.3` before deleting the old key, or the next 0.3.x tag can't publish.
+The `release/v0.3` and `release/v0.4` branches have their own copy of `release.yml`, and a tag runs the workflow from the tagged commit. Bring the same change to `release/v0.3` before deleting the old key, or the next patch tag can't publish.
 
 If a run fails at **NuGet login**, check in this order: the `NUGET_USER` secret is missing or wrong; the policy's Workflow File has a path in it; the policy's Environment doesn't match `environment: release`.
 
@@ -65,6 +65,10 @@ git push origin v0.4.0
 
 Watch the **Release** workflow in the Actions tab. If it fails before **Publish to NuGet**, fix it, delete the tag (`git push --delete origin v0.4.0`, `git tag -d v0.4.0`) and tag again. Once a version is on nuget.org it can't be reused, only unlisted.
 
-## 0.3.x patches
+## Patch releases
 
-0.3 lives on `release/v0.3`, which is never merged into `main`. For a patch: branch `fix/v0.3.N` off `release/v0.3`, cherry-pick the fixes from `main`, bump the version and add a `# ShellUI v0.3.N` section to that branch's release notes, open the pull request **into `release/v0.3`**, and tag the merge commit there. The same workflow publishes it as a stable release.
+0.3 lives on `release/v0.3` and 0.4 on `release/v0.4`; neither is ever merged into `main`. For a patch: branch `fix/v0.4.N` off `release/v0.4`, cherry-pick the fixes from `main` (the release branch has no `ComponentSource`, so the CLI templates there are literal copies of the components), bump the version and add a `# ShellUI v0.4.N` section to that branch's release notes, open the pull request **into `release/v0.4`**, and tag the merge commit there. The same workflow publishes it as a stable release.
+
+Then bring the new release-notes section to `main`, and name the patch as the latest stable in `README.md`, `docs/CLI_INSTALLATION.md` and `docs/FAQ.md`. `main` keeps its own version.
+
+The smoke tests in `release/v0.4`'s `ci.yml` pin the .NET 10 SDK in their temporary app folders, because the runners also have .NET 11, whose `dotnet new blazor` makes apps 0.4 doesn't support.

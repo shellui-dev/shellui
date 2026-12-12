@@ -1,6 +1,6 @@
 # ShellUI CLI Syntax
 
-This reference covers CLI `0.4.0`: it runs on .NET 8 or later, sets up Blazor projects on .NET 8, 9, 10 and 11, uses Tailwind CSS `4.3.2`, and has 98 direct component targets. For 0.3, see the [v0.3.6 reference](https://github.com/shellui-dev/shellui/blob/v0.3.6/docs/CLI_SYNTAX.md).
+This reference covers CLI `0.4.1`: it runs on .NET 8 or later, sets up Blazor projects on .NET 8, 9 and 10, uses Tailwind CSS `4.3.2`, and has 98 direct component targets. `main` adds .NET 11 projects and three targets for 0.5.0, and the `ClassName` migration below. For 0.3, see the [v0.3.6 reference](https://github.com/shellui-dev/shellui/blob/v0.3.6/docs/CLI_SYNTAX.md).
 
 ## Command prefix
 
@@ -207,7 +207,7 @@ It reads the project's `.razor` and `.cs` files (not the installed components un
 | `time-picker` | the same for `<TimePicker>`'s `SelectedTime` (0.4.0-alpha.3) |
 | `pagination` | `OnPageChange` → `CurrentPageChanged`, except on a tag that already uses `@bind-CurrentPage` (0.4.0-alpha.3) |
 | `calendar` | Reports handlers of `Calendar.SelectedDateChanged` that take a `DateTime`; they need a `DateTime?` since 0.4.0-alpha.1. Nothing is rewritten. |
-| `checkbox`, `date-picker`, `date-range-picker`, `radio-group`, `radio-group-item`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `table-body`, `table-cell`, `table-head`, `table-header`, `table-row`, `time-picker`, `toast`, `tooltip` | `ClassName` → `Class` on that component's tags. The CLI templates' deprecated `ClassName` alias was removed in 0.5.0. A tag that sets both is left alone and reported, to merge by hand. |
+| `checkbox`, `date-picker`, `date-range-picker`, `radio-group`, `radio-group-item`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `table-body`, `table-cell`, `table-head`, `table-header`, `table-row`, `time-picker`, `toast`, `tooltip` | `ClassName` → `Class` on that component's tags. On `main`, for 0.5.0, which removes the CLI templates' deprecated `ClassName` alias. A tag that sets both is left alone and reported, to merge by hand. |
 
 Commit first, then build the app afterwards.
 
@@ -305,7 +305,7 @@ Representative fields look like this:
   "InstalledComponents": [
     {
       "Name": "button",
-      "Version": "0.4.0",
+      "Version": "0.4.1",
       "InstalledAt": "2026-01-01T00:00:00Z",
       "IsCustomized": false,
       "Hash": "3b1f9c0e7a52d84f6e2c19ab07d4e5f8c6a3b2d1e0f9a8b7c6d5e4f3a2b1c0d9"
