@@ -90,6 +90,7 @@ public class DashboardSetupTests
     [InlineData("net11", "NavMenu.razor")]
     [InlineData("net11", "NavMenu.razor.css")]
     [InlineData("net11", "NavMenu.razor.js")]
+    [InlineData("net11.0.1", "NavMenu.razor")]
     public void IsStockContent_RecognizesTemplateOutput_ForAnyProjectName(string framework, string file)
     {
         foreach (var name in new[] { "Contoso.Shop", "A", "App" })
