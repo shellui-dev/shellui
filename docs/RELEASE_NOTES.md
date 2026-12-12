@@ -1,5 +1,24 @@
 # ShellUI Release Notes
 
+# ShellUI v0.4.2
+
+> A security patch for `ShellUI.Components` on .NET 10, and a CLI fix for sign-in pages made with the latest .NET updates. The components are the same as in 0.4.1. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
+
+## 🔒 Security
+
+- **`Microsoft.Extensions.Validation` raised to 10.0.16 on .NET 10.** `ShellUI.Components` brought in an older version through `Microsoft.AspNetCore.Components.Web`, which has a high-severity denial-of-service vulnerability ([CVE-2026-136568](https://github.com/advisories/GHSA-rqwp-67g9-2w53)). Class libraries and WebAssembly apps on .NET 10 got the `NU1903` warning on restore. .NET 8 and 9 don't use the package.
+
+**Web apps on .NET 10 also need the ASP.NET Core 10.0.16 runtime** or later on the server. They use the copy in the runtime, which no NuGet update changes.
+
+## 🐛 Fixes
+
+- **Sign-in pages from the latest .NET updates.** The .NET 8.0.34, 9.0.23 and 10.0.16 templates changed ForgotPassword, ResendEmailConfirmation and, on .NET 10, Passkeys. `add auth-01` took them for pages you had edited and left them on Bootstrap. It now restyles them.
+
+## ⬆️ Upgrading from 0.4.1
+
+- **NuGet:** update `ShellUI.Components` to `0.4.2`. If restore then fails with `NU1605`, your project references `Microsoft.Extensions.Options` or `Microsoft.Extensions.DependencyInjection.Abstractions` below 10.0.16; raise that reference to 10.0.16.
+- **CLI:** `dotnet tool update -g ShellUI.CLI`. If `add auth-01` (or `auth-02`, `auth-03`) left one of those pages on Bootstrap, run it again; it skips the block itself and the pages you edited.
+
 # ShellUI v0.4.1
 
 > A bug-fix release for 0.4: one-time codes can be pasted and autofilled, the dark theme survives page navigation, and npm mode works on macOS and Linux. Nothing to change in your pages. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
