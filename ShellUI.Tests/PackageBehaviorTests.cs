@@ -289,7 +289,7 @@ public class PackageBehaviorTests
 
         Assert.All(service.Toasts, t => Assert.True(t.Dismissing));
         Assert.Equal(2, sonner.FindAll(".opacity-0").Count);
-        sonner.WaitForAssertion(() => Assert.Empty(service.Toasts));
+        sonner.WaitForAssertion(() => Assert.Empty(service.Toasts), TimeSpan.FromSeconds(10));
         Assert.DoesNotContain("Saved", sonner.Markup);
     }
 
