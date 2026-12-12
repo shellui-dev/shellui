@@ -68,6 +68,7 @@ Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 ### 0.4.2 (from `release/v0.4`)
 
 - [x] **Security** — `Microsoft.Extensions.Validation` raised to 10.0.16 on .NET 10 (CVE-2026-136568)
+- [x] **Sign-in pages** — `add auth-01` restyles the pages changed by the .NET 8.0.34, 9.0.23 and 10.0.16 templates
 
 ### 0.5.0
 
