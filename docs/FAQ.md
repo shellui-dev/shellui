@@ -213,6 +213,27 @@ dotnet build
 
 Review the changes to `Components/App.razor`, `Components/_Imports.razor`, the project file, and the generated Tailwind files before committing them.
 
+### Do components work on static pages?
+
+Pages without interactivity, such as Identity's `Account/` pages, can show any component, but `@onclick` and `@bind` do nothing there. These components also work there, because `shellui.js` runs them:
+
+- InputOTP and MaskedInput, which post their value when you set `name`
+- CopyButton, and CodeBlock's copy button
+- ThemeToggle
+- Sidebar: the trigger, the rail, Ctrl/Cmd+B and the menu on phones
+
+Components that open, close or switch, such as Dialog, Dropdown and Tabs, need an interactive page.
+
+The server doesn't know that a visitor closed the sidebar on a static page, so the next page opens it again. To keep it closed, pass the cookie that `shellui.js` writes from the layout:
+
+```razor
+<SidebarProvider DefaultOpen="@(HttpContext?.Request.Cookies["sidebar_state"] != "false")">
+
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+}
+```
+
 ### The command is not found
 
 Use the prefix that matches the installation:
