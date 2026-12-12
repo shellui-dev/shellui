@@ -66,7 +66,7 @@ public class ComponentMetadata
         if (assemblyVersion != null)
             return assemblyVersion.InformationalVersion.Split('+')[0];
 
-        return "0.4.1";
+        return "0.4.2";
     }
 }
 
