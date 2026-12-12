@@ -6,15 +6,15 @@
 
 ## Current inventory
 
-`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **259 entries**:
+`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **260 entries**:
 
-- **101 direct CLI targets** shown by `shellui list`
+- **102 direct CLI targets** shown by `shellui list`
 - **158 hidden entries** for sub-components, variants, models, services, and support assets
 - **Packable projects:** `ShellUI.CLI` and `ShellUI.Components`
 
 Hidden entries are not counted as direct targets. They can still be installed recursively when a parent target declares them.
 
-### Implemented direct targets (101)
+### Implemented direct targets (102)
 
 The following categories describe the direct targets in the current registry, not a promise about future scope.
 
@@ -23,7 +23,7 @@ The following categories describe the direct targets in the current registry, no
 - [x] **Feedback (9):** Alert, Callout, EmptyState, Loading, Progress, Skeleton, Sonner, Toast, Tooltip
 - [x] **Overlay (9):** AlertDialog, Command, CommandPalette, Dialog, Drawer, Dropdown, HoverCard, Popover, Sheet
 - [x] **Navigation (8):** ContextMenu, Menubar, NavigationMenu, Pagination, PrevNextNav, Stepper, Tabs, TreeView
-- [x] **Data Display (28):** AreaChart, Avatar, Badge, BarChart, Calendar, Carousel, Chart, ChartSeries, Chat, ChatMessage, ChatMessageActions, CodeBlock, DataTable, DonutChart, JsonViewer, LineChart, Markdown, MultiSeriesChart, PieChart, PromptSuggestions, QrCode, RadarChart, RadialChart, Reasoning, StatCard, Table, Timeline, ToolCall
+- [x] **Data Display (29):** AreaChart, Avatar, Badge, BarChart, Calendar, Carousel, Chart, ChartSeries, Chat, ChatMessage, ChatMessageActions, CodeBlock, DataTable, DonutChart, JsonViewer, LineChart, Markdown, MultiSeriesChart, PieChart, PromptSuggestions, QrCode, RadarChart, RadialChart, Reasoning, StatCard, Table, Timeline, ToolCall, VirtualList
 - [x] **Typography (1):** Kbd
 - [x] **Media (1):** ImageViewer
 - [x] **Utility (2):** CopyButton, ThemeToggle
@@ -53,6 +53,7 @@ The following categories describe the direct targets in the current registry, no
 - [x] **CodeBlock** — code with a language label, optional filename, copy button and optional line wrapping
 - [x] **ChatMessageActions** — Copy and Regenerate buttons for a message, plus your own as `ChatMessageAction`
 - [x] **ChatInput attachments** — `AllowAttachments`: an attach button, removable file chips, size and count limits; `OnSend` gets the text and files
+- [x] **VirtualList** — a scrolling list that renders only the rows in view (Blazor's `Virtualize`), from memory or loaded as you scroll, with loading rows and an empty state
 
 ## Planned
 
@@ -72,7 +73,6 @@ Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 
 ### 0.5.0
 
-- [ ] **VirtualList** — wrapper over Blazor `Virtualize` with ShellUI styling
 - [ ] **MaskedInput** — input with a pattern such as a phone number, date or card number
 - [ ] **Static SSR pages** — InputOTP, SidebarTrigger, ThemeToggle and CopyButton work on pages without interactivity (Identity's `Account/` pages) through `shellui.js`, and InputOTP posts its value with the form
 - [ ] **Blocks** — settings page, CRUD list page, 404 and error pages, sign-up variant

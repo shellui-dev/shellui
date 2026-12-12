@@ -50,7 +50,7 @@ The CLI supports the implemented commands `init`, `add`, `list`, `remove`, `upda
 The precompiled CSS and safelist are generated as part of the CI workflow. When changing component CSS, variant helpers, or safelist inputs, regenerate the safelist and then build the bundle:
 
 ```bash
-dotnet run --project tools/ShellUI.SafelistGenerator -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
+dotnet run --project tools/ShellUI.SafelistGenerator -f net10.0 -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
 bash scripts/rebuild-precompiled-css.sh
 ```
 
@@ -91,7 +91,7 @@ For a component change:
 
 1. Change the component in `src/ShellUI.Components/`. For a new component, add its template with `public static string Content => ComponentSource.Read("Components/Name.razor");`, and the files it needs.
 2. Update registry metadata, dependencies, `FilePath`, variants, and NuGet dependencies when the public contract changes.
-3. Preserve the distinction between direct targets and hidden dependency entries. The current registry has 259 entries, including 101 direct targets and 158 hidden entries.
+3. Preserve the distinction between direct targets and hidden dependency entries. The current registry has 260 entries, including 102 direct targets and 158 hidden entries.
 4. Use the Tailwind `4.3.2` variable and utility conventions already used by the project.
 5. Add or update tests that exercise the changed registry, template, or CLI behavior.
 6. Review keyboard and assistive-technology behavior without claiming a blanket accessibility conformance level that the repository does not test.

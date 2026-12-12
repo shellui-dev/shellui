@@ -45,9 +45,9 @@ theme update
 
 ### Registry and components
 
-`ComponentRegistry` has 259 entries:
+`ComponentRegistry` has 260 entries:
 
-- 101 direct targets with `IsAvailable = true`.
+- 102 direct targets with `IsAvailable = true`.
 - 158 hidden entries with `IsAvailable = false`, generally installed as dependencies or assets.
 
 The direct-target count is the number shown by the normal public list. The hidden count is not a second public library; it represents the sub-components, variants, models, services, and assets needed to make the direct targets work.
@@ -100,7 +100,7 @@ dotnet pack ShellUI.slnx --no-build --configuration Release
 Run the safelist generator when component CSS, variant helpers, or safelist inputs change, then build the bundle:
 
 ```bash
-dotnet run --project tools/ShellUI.SafelistGenerator -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
+dotnet run --project tools/ShellUI.SafelistGenerator -f net10.0 -- src/ShellUI.Components/Components src/ShellUI.Components/wwwroot/shellui-classes.txt src/ShellUI.Components/build/ShellUI.Components.targets
 bash scripts/rebuild-precompiled-css.sh
 ```
 
