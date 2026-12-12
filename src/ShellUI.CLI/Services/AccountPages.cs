@@ -31,6 +31,9 @@ public static class AccountPages
         {
             "5053ecbb6b9d836388491fdda1d5d7a1534a31224eaa32e83b6b0f15d2954e8d",
             "6bf4a0ab8ffd045a645ba45d813aa8d3a78c80c909959b10c4d99917a22538da",
+            "6db47993a6f0f6a38a5c1aab4e23c19e63efca53b5012ae75fe6cd8634e346e1",
+            "74ee979f72e714caa6a706074a458e11bb20172162a2420f8590289c2b5c5096",
+            "c2622d802e9d86c31172ca7e445ebc217351cfac33c060081453422be323e325",
             "e63a3097ff744175ec91c7059ecb540a355484b4c708fdb1546dd6aac74b2f36"
         },
         ["Pages/ForgotPasswordConfirmation.razor"] = new(StringComparer.Ordinal)
@@ -112,7 +115,11 @@ public static class AccountPages
             "4dfb4be606a212b18620ca5f499069d63ea0b138b43915a37c2c9298b0cf489e",
             "7029a2d3a766e569d30050ea7a1fa35c622f8f9082090963e080944de1e63800"
         },
-        ["Pages/Manage/Passkeys.razor"] = new(StringComparer.Ordinal) { "2887ff8db7f40fbd207763942b0ac0c4286d7a6094d12ccc37e25f5941d94f4f" },
+        ["Pages/Manage/Passkeys.razor"] = new(StringComparer.Ordinal)
+        {
+            "2887ff8db7f40fbd207763942b0ac0c4286d7a6094d12ccc37e25f5941d94f4f",
+            "38a5bb9a8e077c7cb7c87a82da1d15bea107a61dd89b104e82236dca0098ae18"
+        },
         ["Pages/Manage/PersonalData.razor"] = new(StringComparer.Ordinal)
         {
             "049f1eee3d298f4a75a006c10869500d34be195d5bd5e2b57aba79849c795c9d",
@@ -151,8 +158,11 @@ public static class AccountPages
         ["Pages/ResendEmailConfirmation.razor"] = new(StringComparer.Ordinal)
         {
             "12b33198dc0e38618cd889e9f475891bb7738d969350da42828006bfc3f81697",
+            "2c02f05d5748ad07ccd31f8153dad3bf1af4d9d63080f7bba886f813d14cfe4e",
             "32a07c6d44c0c64fd7d07fca7f79af25c46e25e2cc0eacbb8cb0477f4367733a",
-            "40955af96e0ba7064fcec07493fd1116fbebab30c8472bfae31cfcd2187a9b34"
+            "40955af96e0ba7064fcec07493fd1116fbebab30c8472bfae31cfcd2187a9b34",
+            "98ad685b6d715be8475a93bef2eed9dc7574ce38ae02c05d89700b3c84450638",
+            "a41ba7051109b0d0737ac9b13cd5fe2b2943d3caa3e039ed6e0e38da84dd572a"
         },
         ["Pages/ResetPassword.razor"] = new(StringComparer.Ordinal)
         {
