@@ -52,7 +52,7 @@
                   disabled="@Disabled"
                   @oninput="HandleInputAsync"
                   @onkeydown="HandleKeyDownAsync"
-                  class="max-h-48 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"></textarea>
+                  class="max-h-48 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-sm placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"></textarea>
         <button type="submit" aria-label="Send" disabled="@(!CanSubmit)"
                 class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50">
             @if (IsLoading)

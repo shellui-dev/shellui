@@ -32,9 +32,9 @@ The global tool command is `shellui`; a local .NET tool is invoked as `dotnet sh
 
 ## Template inventory
 
-The registry contains **260 entries**:
+The registry contains **261 entries**:
 
-- **102 direct install targets** displayed by `shellui list`
+- **103 direct install targets** displayed by `shellui list`
 - **158 hidden dependency entries** installed recursively and omitted from the direct list
 
 Each entry provides content plus metadata used by the CLI, including its display name, category, description, target path, version, dependencies, and optional NuGet dependencies. The catalog also includes hidden subcomponents, variants, models, services, JavaScript, and stylesheet assets required by direct targets.

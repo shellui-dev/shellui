@@ -5,7 +5,7 @@
     {
         <div class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-xs font-medium">@Avatar</div>
     }
-    <div class="@Shell.Cn("flex max-w-[80%] flex-col gap-1", IsUser ? "items-end" : "items-start")">
+    <div class="@Shell.Cn("flex min-w-0 max-w-[80%] flex-col gap-1", IsUser ? "items-end" : "items-start")">
         @if (!string.IsNullOrEmpty(Name) || !string.IsNullOrEmpty(Timestamp))
         {
             <div class="flex items-center gap-2 text-xs text-muted-foreground">
@@ -19,7 +19,7 @@
                 }
             </div>
         }
-        <div class="@Shell.Cn("break-words rounded-lg px-3 py-2 text-sm leading-relaxed", BubbleClass)">
+        <div class="@Shell.Cn("max-w-full break-words rounded-lg px-3 py-2 text-sm leading-relaxed", BubbleClass)">
             @if (Text != null)
             {
                 <span class="whitespace-pre-line">@Text</span>

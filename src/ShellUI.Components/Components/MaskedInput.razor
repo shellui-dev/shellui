@@ -1,0 +1,116 @@
+@namespace ShellUI.Components
+@using System.Text
+
+<input type="text"
+       inputmode="@(Tokens.All(t => t.Slot is null or '#') ? "numeric" : "text")"
+       placeholder="@(Placeholder ?? string.Concat(Tokens.Select(t => t.Slot is null ? t.Literal : '_')))"
+       disabled="@Disabled"
+       readonly="@ReadOnly"
+       data-shellui-mask="@Mask"
+       class="@InputVariants.Get(Variant, Class)"
+       @attributes="AdditionalAttributes"
+       @bind:get="_text"
+       @bind:set="SetTextAsync"
+       @bind:event="oninput"
+       @onfocus="OnFocus"
+       @onblur="OnBlur" />
+
+@code {
+    // # is a digit, a is a letter, * is either; a backslash makes the next character literal. For example "+27 ## ### ####".
+    [Parameter, EditorRequired] public string Mask { get; set; } = "";
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    // Value holds only the characters typed into the mask, for example "821234567".
+    [Parameter] public bool Unmasked { get; set; }
+    // The mask with _ for each character when not set.
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public InputVariant Variant { get; set; } = InputVariant.Default;
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public EventCallback<FocusEventArgs> OnFocus { get; set; }
+    [Parameter] public EventCallback<FocusEventArgs> OnBlur { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    // One per character of the formatted text: a literal, or a slot for what is typed.
+    private readonly record struct Token(char Literal, char? Slot);
+
+    private List<Token> Tokens = new();
+    private string? _mask;
+    private string _text = "";
+
+    protected override void OnParametersSet()
+    {
+        var value = Value ?? "";
+        var sameMask = _mask == Mask;
+        if (!sameMask)
+        {
+            _mask = Mask;
+            Tokens = Parse(Mask);
+        }
+        // Keeps a separator that was typed but isn't in an unmasked Value.
+        if (sameMask && value == ToValue(_text)) return;
+        _text = Format(value, raw: Unmasked);
+    }
+
+    private async Task SetTextAsync(string? text)
+    {
+        _text = Format(text ?? "", raw: false);
+        var value = ToValue(_text);
+        if (value == (Value ?? "")) return;
+        Value = value;
+        await ValueChanged.InvokeAsync(value);
+    }
+
+    private string ToValue(string text) =>
+        Unmasked ? string.Concat(text.Where((_, i) => Tokens[i].Slot is not null)) : text;
+
+    private static List<Token> Parse(string mask)
+    {
+        var tokens = new List<Token>();
+        for (var i = 0; i < mask.Length; i++)
+        {
+            if (mask[i] == '\\' && i + 1 < mask.Length) tokens.Add(new Token(mask[++i], null));
+            else if (mask[i] is '#' or 'a' or '*') tokens.Add(new Token(default, mask[i]));
+            else tokens.Add(new Token(mask[i], null));
+        }
+        return tokens;
+    }
+
+    private static bool Accepts(char slot, char c) => slot switch
+    {
+        '#' => char.IsAsciiDigit(c),
+        'a' => char.IsLetter(c),
+        _ => char.IsLetter(c) || char.IsAsciiDigit(c)
+    };
+
+    // shellui.js formats the same way while typing, so the caret stays in place; keep the two in step.
+    // `raw` text has no literals in it, so a digit that equals one in the mask isn't taken for it.
+    private string Format(string text, bool raw)
+    {
+        var result = new StringBuilder();
+        var literals = new StringBuilder();
+        var matched = raw ? -1 : 0;
+        var next = 0;
+        foreach (var token in Tokens)
+        {
+            if (token.Slot is null)
+            {
+                if (matched == literals.Length && next < text.Length && text[next] == token.Literal)
+                {
+                    matched++;
+                    next++;
+                }
+                literals.Append(token.Literal);
+                continue;
+            }
+            while (next < text.Length && !Accepts(token.Slot.Value, text[next])) next++;
+            if (next == text.Length) return result.Append(literals, 0, Math.Max(matched, 0)).ToString();
+            result.Append(literals).Append(text[next++]);
+            literals.Clear();
+            matched = raw ? -1 : 0;
+        }
+        return result.Append(literals).ToString();
+    }
+}

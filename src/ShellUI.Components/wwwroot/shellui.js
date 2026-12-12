@@ -262,6 +262,44 @@ if (!window.ShellUI._themeOnNavigation) {
     else listen();
 }
 
+// MaskedInput: formats the text before Blazor sees the event, and keeps the caret next to the same character.
+// The component formats the same way in C#; keep the two in step.
+if (!window.ShellUI._maskedInputs) {
+    window.ShellUI._maskedInputs = true;
+    const slots = { "#": /[0-9]/, "a": /\p{L}/u, "*": /[\p{L}0-9]/u };
+    const parse = (mask) => [...mask.matchAll(/\\(.)|(.)/gs)].map(([, escaped, char]) =>
+        escaped === undefined && slots[char] ? { slot: slots[char] } : { literal: escaped ?? char });
+    const format = (tokens, text, closing) => {
+        let result = "", literals = "", matched = 0, next = 0;
+        for (const { slot, literal } of tokens) {
+            if (!slot) {
+                if (matched === literals.length && text[next] === literal) { matched++; next++; }
+                literals += literal;
+                continue;
+            }
+            while (next < text.length && !slot.test(text[next])) next++;
+            if (next === text.length) return result + literals.slice(0, matched);
+            result += literals + text[next++];
+            literals = "";
+            matched = 0;
+        }
+        return result + (closing ? literals : literals.slice(0, matched));
+    };
+    document.addEventListener("input", (e) => {
+        const input = e.target;
+        const mask = input.dataset?.shelluiMask;
+        if (!mask || e.isComposing) return;
+        const tokens = parse(mask);
+        const formatted = format(tokens, input.value, true);
+        if (formatted === input.value) return;
+        let caret = format(tokens, input.value.slice(0, input.selectionStart), false).length;
+        // Delete on a separator steps over it, or it would come back each time.
+        if (e.inputType === "deleteContentForward") while (tokens[caret]?.literal) caret++;
+        input.value = formatted;
+        input.setSelectionRange(caret, caret);
+    }, true);
+}
+
 // ES module re-exports so consumers who import this file dynamically still work.
 export function copyToClipboard(text) { return window.ShellUI.copyToClipboard(text); }
 export function focusElement(elementId) { return window.ShellUI.focusElement(elementId); }

@@ -5,26 +5,28 @@
 @{
     // Virtualize has ItemComparer from .NET 11 on, so VirtualizeAttributes passes it.
 #pragma warning disable BL0011
+    RenderFragment loadingRow =
+        @<div aria-hidden="true" style="@RowStyle" class="@RowClass">
+            @if (Placeholder is not null)
+            {
+                @Placeholder
+            }
+            else
+            {
+                <div class="h-4 w-2/3 animate-pulse rounded-md bg-muted"></div>
+            }
+        </div>;
 }
 
 <div role="list" tabindex="0" style="height: @Height"
      class="@Shell.Cn("relative w-full overflow-auto rounded-md border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", Class)"
      @attributes="AdditionalAttributes">
-    <Virtualize @ref="_virtualize" TItem="TItem" Items="Items" ItemsProvider="ItemsProvider" ItemSize="ItemSize" OverscanCount="OverscanCount" @attributes="VirtualizeAttributes">
+    <Virtualize @ref="_virtualize" TItem="TItem" Items="Items" ItemsProvider="@(ItemsProvider is null ? null : LoadAsync)" ItemSize="ItemSize" OverscanCount="OverscanCount" @attributes="VirtualizeAttributes">
         <ItemContent>
             <div role="listitem" style="@RowStyle" class="@RowClass">@ChildContent?.Invoke(context)</div>
         </ItemContent>
         <Placeholder>
-            <div aria-hidden="true" style="@RowStyle" class="@RowClass">
-                @if (Placeholder is not null)
-                {
-                    @Placeholder
-                }
-                else
-                {
-                    <div class="h-4 w-2/3 animate-pulse rounded-md bg-muted"></div>
-                }
-            </div>
+            @loadingRow
         </Placeholder>
         <EmptyContent>
             @if (EmptyContent is not null)
@@ -33,14 +35,25 @@
             }
             else
             {
-                <div role="listitem" class="py-6 text-center text-sm text-muted-foreground">@EmptyText</div>
+                <div role="listitem" class="flex h-full items-center justify-center px-4 py-6 text-center text-sm text-muted-foreground">@EmptyText</div>
             }
         </EmptyContent>
     </Virtualize>
+    @* Virtualize shows nothing until the first load says how many items there are. *@
+    @if (ItemsProvider is not null && !_loaded)
+    {
+        for (var i = 0; i < 3; i++)
+        {
+            @loadingRow
+        }
+        @* Stands in for the spacer after Virtualize's rows, so only the last row has no line. *@
+        <div></div>
+    }
 </div>
 
 @code {
     private Virtualize<TItem>? _virtualize;
+    private bool _loaded;
 
     // Set Items for a list in memory, or ItemsProvider to load each page as it scrolls into view.
     [Parameter] public ICollection<TItem>? Items { get; set; }
@@ -75,7 +88,18 @@
     }
 
     private string RowStyle => string.Create(CultureInfo.InvariantCulture, $"height: {ItemSize}px");
-    private string RowClass => Shell.Cn("flex items-center overflow-hidden border-b border-border px-4 text-sm", ItemClass);
+    private string RowClass => Shell.Cn("flex items-center overflow-hidden border-b border-border px-4 text-sm nth-last-2:border-b-0", ItemClass);
+
+    private async ValueTask<ItemsProviderResult<TItem>> LoadAsync(ItemsProviderRequest request)
+    {
+        var result = await ItemsProvider!(request);
+        if (!_loaded)
+        {
+            _loaded = true;
+            StateHasChanged();
+        }
+        return result;
+    }
 
     // Asks for the visible rows again, for example after the data behind ItemsProvider changes.
     public async Task RefreshAsync()

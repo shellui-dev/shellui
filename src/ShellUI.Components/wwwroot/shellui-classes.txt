@@ -11,6 +11,7 @@ after:md:hidden
 after:top-1/2
 after:w-1
 align-middle
+align-text-bottom
 animate-bounce
 animate-in
 animate-pulse
@@ -37,6 +38,8 @@ bg-current
 bg-destructive
 bg-destructive/10
 bg-emerald-500/10
+bg-foreground/10
+bg-foreground/5
 bg-green-50
 bg-green-500
 bg-green-500/20
@@ -67,7 +70,9 @@ border-border/40
 border-collapse
 border-dashed
 border-destructive
+border-foreground/15
 border-green-500
+border-inherit
 border-input
 border-l
 border-l-2
@@ -362,6 +367,7 @@ min-h-0
 min-h-10
 min-h-7
 min-h-8
+min-h-9
 min-h-[80px]
 min-h-svh
 min-w-0
@@ -393,6 +399,9 @@ mx-2
 mx-3.5
 mx-auto
 my-1
+not-first:pt-1
+not-first:pt-2
+nth-last-2:border-b-0
 object-contain
 object-cover
 one-time-code
@@ -468,6 +477,7 @@ py-6
 resize-none
 right-0
 right-1
+right-1.5
 right-2
 right-4
 right-full
