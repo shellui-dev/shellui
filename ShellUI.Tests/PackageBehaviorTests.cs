@@ -407,6 +407,31 @@ public class PackageBehaviorTests
         Assert.Equal("Email is required.", field.Find("p.text-destructive").TextContent.Trim());
     }
 
+    private sealed class Person
+    {
+        public string? Name { get; set; }
+        public Person? Manager { get; set; }
+    }
+
+    [Fact]
+    public void FieldAndFormField_RenderWhenTheirModelBecomesNull()
+    {
+        using var ctx = new BunitContext();
+        Person? person = new() { Manager = new Person() };
+
+        var field = ctx.Render<Field>(p => p.Add(c => c.For, () => person!.Name));
+        var nested = ctx.Render<Field>(p => p.Add(c => c.For, () => person!.Manager!.Name));
+        var formField = ctx.Render<FormField>(p => p.Add(c => c.For, () => person!.Name));
+        Assert.Equal("Name", formField.Instance.Field.FieldName);
+
+        person = null;
+        field.Render();
+        nested.Render();
+        formField.Render();
+
+        Assert.Null(formField.Instance.Field.Model);
+    }
+
     [Fact]
     public void JsonViewer_RendersTheTreeAndCollapsesBeyondExpandDepth()
     {

@@ -14,6 +14,13 @@
 
     // The field FormMessage reports on: from For, or from Name on the EditForm model.
     public FieldIdentifier Field => For != null
-        ? FieldIdentifier.Create(For)
+        ? Identify(For)
         : EditContext != null && !string.IsNullOrEmpty(Name) ? new FieldIdentifier(EditContext.Model, Name) : default;
+
+    // A form in a dialog renders once more after its model is set to null, before the dialog removes it.
+    private static FieldIdentifier Identify(Expression<Func<object?>> accessor)
+    {
+        try { return FieldIdentifier.Create(accessor); }
+        catch (Exception e) when (e is ArgumentNullException or NullReferenceException) { return default; }
+    }
 }
