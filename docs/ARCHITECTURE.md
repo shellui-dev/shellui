@@ -11,7 +11,7 @@ This document describes the ShellUI source tree.
 | Tailwind CSS | `4.3.2` |
 | Solution | `ShellUI.slnx` |
 | Solution projects | 6 |
-| Registry | 261 entries: 103 direct targets and 158 hidden dependency entries |
+| Registry | 266 entries: 108 direct targets and 158 hidden dependency entries |
 
 ShellUI is a CLI-first Blazor component library. The CLI copies source into a consumer project, while `ShellUI.Components` is an independent Razor class library (RCL) for consumers who prefer NuGet.
 
@@ -91,13 +91,13 @@ The implemented command tree is:
 
 ## Registry Model and Counts
 
-`ComponentRegistry` contains 261 metadata entries:
+`ComponentRegistry` contains 266 metadata entries:
 
 | Registry classification | Count | Meaning |
 |---|---:|---|
-| Direct targets | 103 | Entries with `IsAvailable = true`; these are the normal targets shown by `shellui list`. |
+| Direct targets | 108 | Entries with `IsAvailable = true`; these are the normal targets shown by `shellui list`. |
 | Hidden entries | 158 | Entries with `IsAvailable = false`; these are generally installed through a parent target. |
-| **Total** | **261** | All registered templates, sub-components, variants, models, services, and assets. |
+| **Total** | **266** | All registered templates, sub-components, variants, models, services, and assets. |
 
 A dependency entry is still real source and is written to the consumer project when the dependency walk reaches it. The two counts describe registry visibility, not two different component libraries.
 
@@ -107,12 +107,12 @@ A dependency entry is still real source and is written to the consumer project w
 2. It detects the consumer project and parses the requested names, accepting space- and comma-separated input.
 3. Each requested name is looked up in `ComponentRegistry`. A missing name produces an error and a closest-match suggestion when one exists.
 4. The installer walks `Dependencies` recursively before writing the requested target. Hidden entries are installed through this walk rather than being presented as normal public targets.
-5. The installer retrieves the template content, substitutes the consumer namespace, and writes it according to the metadata `FilePath` under `Components/UI`, `Components/Layout`, or a project `wwwroot` path.
+5. The installer retrieves the template content, substitutes the consumer namespace, and writes it according to the metadata `FilePath` under `Components/UI`, `Components/Layout` (layout blocks), `Components/Pages` (page blocks), or a project `wwwroot` path.
 6. Required NuGet dependencies are collected during the walk and added once per package after source files are written. CSS assets are linked into the host when applicable.
 7. The installer records each installed name, computed version, installation time, customization state, and a hash of the written file in `shellui.json`.
 8. The generated MSBuild integration runs Tailwind during the consumer build, producing the configured CSS output.
 
-`remove` deletes the selected installed file and removes its record. For a layout block it deletes the file from `Components/Layout` and lists the `.razor` files that still reference the layout; it does not undo the layout wiring. `update` rewrites selected source from the current registry and records the installed version. Theme commands use a separate managed CSS region and write `shellui.theme.lock`; theme updates re-fetch the recorded source rather than changing the component version.
+`remove` deletes the selected installed file and removes its record. For a layout block it deletes the file from `Components/Layout` and lists the `.razor` files that still reference the layout; it does not undo the layout wiring. For a page block it lists the files that still mention the page, such as a sidebar link. `update` rewrites selected source from the current registry and records the installed version. Theme commands use a separate managed CSS region and write `shellui.theme.lock`; theme updates re-fetch the recorded source rather than changing the component version.
 
 ## Build and Test Flow
 
