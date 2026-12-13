@@ -116,6 +116,14 @@ public static class StockPages
         return Replacements.Aggregate(content, (text, r) => text.Replace(r.From, r.To));
     }
 
+    // As `dotnet new` wrote it, or as init restyled it and a dashboard pointed it at its layout.
+    internal static bool IsUnedited(string fileName, string content)
+    {
+        if (IsStock(fileName, content)) return true;
+        var original = Replacements.Aggregate(content, (text, r) => text.Replace(r.To, r.From));
+        return IsStock(fileName, Regex.Replace(original, @"(?m)^@layout[ \t]+[\w.:]+", "@layout MainLayout"));
+    }
+
     internal static bool UsesBootstrap(string content) => BootstrapClass.IsMatch(content);
 
     public static Result Apply(string cwd, IEnumerable<string> skipDirs)

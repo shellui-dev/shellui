@@ -57,7 +57,7 @@ public class ComponentInstaller
             }
         }
         if (addAll)
-            AnsiConsole.MarkupLine($"[blue]Adding all {componentList.Count} components[/] [dim](layout blocks such as dashboard-02 and auth-01 are left out; add them by name)[/]");
+            AnsiConsole.MarkupLine($"[blue]Adding all {componentList.Count} components[/] [dim](blocks such as dashboard-02 and settings-01 are left out; add them by name)[/]");
         if (componentList.Any(DashboardSetup.Layouts.ContainsKey) && DashboardSetup.IsIdentityApp(Directory.GetCurrentDirectory()))
             componentList.Add("sidebar-account");
 
@@ -115,6 +115,7 @@ public class ComponentInstaller
         {
             await AuthSetup.WireAsync(auth, projectInfo, config);
         }
+        PageSetup.Wire(componentList.Where(c => installedSet.Contains(c) && config.InstalledComponents.Any(i => i.Name == c)), config);
 
         var updatedJson = JsonSerializer.Serialize(config, new JsonSerializerOptions
         {
@@ -143,10 +144,10 @@ public class ComponentInstaller
         return dependencies.Any(d => names.Contains(d) || DependsOnAny(d, names, seen));
     }
 
-    // What `add all` installs: every target `list` shows except the layout blocks, which rewire the app.
+    // What `add all` installs: every target `list` shows except the blocks, which change the app itself.
     internal static IEnumerable<string> LibraryComponents() =>
         ComponentRegistry.Components.Values
-            .Where(m => m.IsAvailable && !m.IsLayoutBlock)
+            .Where(m => m.IsAvailable && !m.IsBlock)
             .Select(m => m.Name)
             .OrderBy(name => name, StringComparer.Ordinal);
 
@@ -242,7 +243,27 @@ public class ComponentInstaller
         var componentPath = InstalledFilePath(metadata, config);
         var existing = config.InstalledComponents.FirstOrDefault(c => c.Name == componentName);
 
-        if (File.Exists(componentPath) && !force)
+        if (componentName == "error-01" && PageSetup.IsWebAssembly(projectInfo))
+        {
+            AnsiConsole.MarkupLine("[red]error-01 is for apps with a server.[/] A WebAssembly app shows errors in the bar in wwwroot/index.html.");
+            return InstallResult.Failed;
+        }
+
+        var replaceStockPage = false;
+        if (metadata.IsPageBlock && File.Exists(componentPath))
+        {
+            var current = File.ReadAllText(componentPath);
+            content = PageSetup.KeepLayout(current, content);
+            replaceStockPage = existing == null && StockPages.IsUnedited(Path.GetFileName(componentPath), current);
+            if (existing == null && !replaceStockPage && !force)
+            {
+                // Not recorded as installed, so remove can't delete a page ShellUI didn't write.
+                AnsiConsole.MarkupLine($"[yellow]Kept {Markup.Escape(Path.GetRelativePath(Directory.GetCurrentDirectory(), componentPath))}[/] [dim](it's your own page; --force replaces it)[/]");
+                return InstallResult.Skipped;
+            }
+        }
+
+        if (File.Exists(componentPath) && !force && !replaceStockPage)
         {
             if (componentName.Equals("shellui-js", StringComparison.OrdinalIgnoreCase) &&
                 !File.ReadAllText(componentPath).Contains(ShellUiJsMarker, StringComparison.Ordinal))
@@ -282,8 +303,8 @@ public class ComponentInstaller
     internal static string InstalledFilePath(ComponentMetadata metadata, ShellUIConfig config, string? root = null)
     {
         root ??= Directory.GetCurrentDirectory();
-        var basePath = metadata.IsLayoutBlock
-            ? Path.Combine(root, config.LayoutPath ?? "Components/Layout")
+        var basePath = metadata.IsLayoutBlock ? Path.Combine(root, config.LayoutPath ?? "Components/Layout")
+            : metadata.IsPageBlock ? PageSetup.PagesFolder(root)
             : Path.Combine(root, config.ComponentsPath);
         return Path.GetFullPath(Path.Combine(basePath, metadata.FilePath));
     }

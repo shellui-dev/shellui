@@ -162,6 +162,12 @@ public static class ComponentManager
                 foreach (var file in FilesReferencing(layout))
                     AnsiConsole.MarkupLine($"[yellow]Note:[/] {Markup.Escape(file)} still uses {layout}; point it at another layout.");
             }
+            else if (metadata.IsPageBlock)
+            {
+                var page = Path.GetFileNameWithoutExtension(metadata.FilePath);
+                foreach (var file in FilesReferencing(page))
+                    AnsiConsole.MarkupLine($"[yellow]Note:[/] {Markup.Escape(file)} still mentions {page}; remove the link or reference.");
+            }
         }
 
         UpdateConfig(installed);
@@ -299,7 +305,7 @@ public static class ComponentManager
 
     // Blocks apps are told to edit. Entries from before hashes were recorded can only be compared with the current template.
     private static bool IsEditableBlock(ComponentMetadata metadata) =>
-        metadata.IsLayoutBlock || metadata.Name is "app-sidebar" or "sidebar-account";
+        metadata.IsBlock || metadata.Name is "app-sidebar" or "sidebar-account";
 
     public static bool HasLocalChanges(InstalledComponent entry, ComponentMetadata metadata, string current, string? template)
     {

@@ -6,16 +6,17 @@ namespace ShellUI.Tests;
 public class AddAllTests
 {
     [Fact]
-    public void LibraryComponents_IsEveryListedTargetExceptLayoutBlocks()
+    public void LibraryComponents_IsEveryListedTargetExceptBlocks()
     {
         var all = ComponentInstaller.LibraryComponents().ToList();
         var listed = ComponentRegistry.Components.Values.Where(m => m.IsAvailable).ToList();
 
-        Assert.Equal(listed.Count(m => !m.IsLayoutBlock), all.Count);
+        Assert.Equal(listed.Count(m => !m.IsBlock), all.Count);
         Assert.Contains("button", all);
         Assert.Contains("chart", all);
         Assert.DoesNotContain("dashboard-02", all);
         Assert.DoesNotContain("auth-01", all);
+        Assert.DoesNotContain("settings-01", all);
         Assert.DoesNotContain("sidebar-account", all);
         Assert.DoesNotContain("tab-models", all);
     }
