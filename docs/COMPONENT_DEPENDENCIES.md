@@ -4,10 +4,10 @@
 
 ## Registry snapshot
 
-- **261** total registry entries
-- **103** direct CLI targets (`IsAvailable = true`)
+- **266** total registry entries
+- **108** direct CLI targets (`IsAvailable = true`)
 - **158** hidden entries (`IsAvailable = false`)
-- `shellui list` displays the 103 direct targets; hidden sub-components, variants, models, services, and support assets are omitted from the public list.
+- `shellui list` displays the 108 direct targets; hidden sub-components, variants, models, services, and support assets are omitted from the public list.
 
 `Dependencies` contains registry-declared source/template dependencies. `NuGetDependencies` is separate and is used by the installer to add package references. A relationship visible in rendered markup is not automatically a registry dependency, so do not infer a dependency graph from component names or visual composition.
 
@@ -40,6 +40,7 @@ The following table summarizes the non-empty `Dependencies` declared by the curr
 | `command-palette` | `command`, `shellui-js` | — |
 | `context-menu` | `context-menu-models`, `context-menu-trigger`, `context-menu-content`, `context-menu-option` | — |
 | `copy-button` | `shellui-js` | — |
+| `crud-01` | `alert-dialog`, `badge`, `button`, `dialog`, `empty-state`, `field`, `input`, `select`, `table` | — |
 | `dashboard-01` | `sidebar`, `breadcrumb`, `separator`, `theme-toggle`, `app-sidebar` | — |
 | `dashboard-02` | `sidebar`, `breadcrumb`, `separator`, `theme-toggle`, `app-sidebar` | — |
 | `data-table` | `data-table-models` | `System.Linq.Dynamic.Core` `1.7.1` |
@@ -48,6 +49,7 @@ The following table summarizes the non-empty `Dependencies` declared by the curr
 | `drawer` | `drawer-variants`, `drawer-trigger`, `drawer-content`, `drawer-header`, `drawer-title`, `drawer-description`, `drawer-footer`, `drawer-close` | — |
 | `dropdown` | `dropdown-trigger`, `dropdown-content`, `dropdown-item` | — |
 | `empty-state` | `button` | — |
+| `error-01` | `button` | — |
 | `field` | `form-message` | — |
 | `file-upload` | `shellui-js` | — |
 | `form` | `label`, `input`, `button`, `form-field`, `form-item`, `form-label`, `form-control`, `form-description`, `form-message` | — |
@@ -61,6 +63,7 @@ The following table summarizes the non-empty `Dependencies` declared by the curr
 | `menubar` | `menubar-item`, `menubar-menu`, `menubar-trigger`, `menubar-content`, `menubar-separator` | — |
 | `multi-series-chart` | `chart`, `chart-series` | — |
 | `navigation-menu` | `navigation-menu-item`, `nav-list`, `nav-item`, `nav-trigger`, `nav-content` | — |
+| `not-found-01` | `button` | — |
 | `pagination` | `pagination-content`, `pagination-item`, `pagination-link`, `pagination-previous`, `pagination-next`, `pagination-ellipsis` | — |
 | `pie-chart` | `chart` | — |
 | `popover` | `popover-trigger`, `popover-content` | — |
@@ -70,6 +73,7 @@ The following table summarizes the non-empty `Dependencies` declared by the curr
 | `radio-group` | `radio-group-item` | — |
 | `resizable` | `resizable-panel`, `resizable-handle`, `shellui-js` | — |
 | `select` | `select-trigger`, `select-content`, `select-item` | — |
+| `settings-01` | `alert-dialog`, `button`, `card`, `field`, `input`, `switch`, `textarea`, `theme-toggle` | — |
 | `sheet` | `sheet-variants`, `sheet-trigger`, `sheet-content`, `sheet-header`, `sheet-title`, `sheet-description`, `sheet-footer`, `sheet-close` | — |
 | `sidebar` | `shell`, `sidebar-models`, `sidebar-provider`, `sidebar-header`, `sidebar-content`, `sidebar-footer`, `sidebar-group`, `sidebar-group-label`, `sidebar-group-content`, `sidebar-menu`, `sidebar-menu-item`, `sidebar-menu-button`, `sidebar-menu-sub`, `sidebar-menu-sub-item`, `sidebar-menu-sub-button`, `sidebar-menu-action`, `sidebar-menu-badge`, `sidebar-separator`, `sidebar-trigger`, `sidebar-inset`, `sidebar-rail` | — |
 | `sonner` | `sonner-variants`, `sonner-service` | — |

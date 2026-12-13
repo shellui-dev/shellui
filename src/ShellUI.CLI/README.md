@@ -39,7 +39,7 @@ dotnet watch
 |---|---|
 | `init` | Set up ShellUI and Tailwind in the current project |
 | `add <names...>` | Install components and their dependencies (`add all` for the whole library) |
-| `list` | List the 103 components and blocks, with `--installed` or `--available` filters |
+| `list` | List the 108 components and blocks, with `--installed` or `--available` filters |
 | `remove <names...>` | Delete installed component files |
 | `update [names...]` | Rewrite installed components from the current templates (all of them when no names are given) |
 | `doctor` | Check the project's ShellUI setup and say how to fix each problem |
@@ -56,7 +56,7 @@ dotnet watch
 - `--dashboard 02|01|none` sets up a dashboard layout (sticky or scrolling header) and makes it the default layout. Without the option, `init` asks; `--yes` alone means none.
 - `--replace-layout` switches to the dashboard even when the app has a custom layout.
 
-`add` accepts names separated by spaces or commas, and `--force` overwrites existing files. `add all` installs every component except the layout blocks (`dashboard-*`, `auth-*`), and `--except <names...>` leaves out components and everything that needs them. `update` skips files you have changed since the CLI wrote them; `update --force` and `add --force` overwrite your copies, so commit customized components first. After `update`, `migrate` rewrites your own pages for template API changes (`--dry-run` to only show them, `--yes` to skip the prompt). `add dashboard-01` or `add dashboard-02` also makes the dashboard the default layout and builds its sidebar links from your pages. `remove` deletes a layout block's file from `Components/Layout/` and lists the files that still use it, such as `Routes.razor`.
+`add` accepts names separated by spaces or commas, and `--force` overwrites existing files. `add all` installs every component except the blocks (`dashboard-*`, `auth-*`, `settings-01`, `crud-01`, `not-found-01`, `error-01`), and `--except <names...>` leaves out components and everything that needs them. `update` skips files you have changed since the CLI wrote them; `update --force` and `add --force` overwrite your copies, so commit customized components first. After `update`, `migrate` rewrites your own pages for template API changes (`--dry-run` to only show them, `--yes` to skip the prompt). `add dashboard-01` or `add dashboard-02` also makes the dashboard the default layout and builds its sidebar links from your pages. `remove` deletes a layout block's file from `Components/Layout/` and lists the files that still use it, such as `Routes.razor`.
 
 ## Generated files
 

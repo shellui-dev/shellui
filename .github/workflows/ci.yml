@@ -137,6 +137,11 @@ jobs:
         test ! -e Components/Layout/NavMenu.razor.js || (echo "stock NavMenu.razor.js (.NET 11) was not removed"; exit 1)
         grep -q 'id="blazor-error-ui"' Components/App.razor || (echo "the error bar was not added to App.razor"; exit 1)
         grep -q '"/counter"' Components/UI/AppSidebar.razor || (echo "AppSidebar links were not built from the pages"; exit 1)
+        shellui add settings-01 crud-01 not-found-01 error-01
+        grep -q '"/settings"' Components/UI/AppSidebar.razor || (echo "AppSidebar has no link to the settings page"; exit 1)
+        grep -q 'Page not found' Components/Pages/NotFound.razor || (echo "the stock NotFound.razor was not replaced"; exit 1)
+        grep -q '@layout DashboardLayout02' Components/Pages/NotFound.razor || (echo "NotFound.razor lost its layout"; exit 1)
+        grep -q 'Something went wrong' Components/Pages/Error.razor || (echo "the stock Error.razor was not replaced"; exit 1)
         dotnet build -c Debug
 
         cd "$TMPDIR/app"

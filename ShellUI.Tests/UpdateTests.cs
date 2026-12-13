@@ -68,6 +68,7 @@ public class UpdateLocalChangesTests
     [InlineData("app-sidebar")]
     [InlineData("dashboard-02")]
     [InlineData("auth-01")]
+    [InlineData("settings-01")]
     public void OlderInstall_EditableBlockThatDiffersFromTheTemplate_HasLocalChanges(string name)
     {
         Assert.True(ComponentManager.HasLocalChanges(Entry(name, null), ComponentRegistry.GetMetadata(name)!, "edited", Template));

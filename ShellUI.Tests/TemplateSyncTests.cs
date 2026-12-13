@@ -29,7 +29,7 @@ public class TemplateSyncTests
     // Registry entries with a ShellUI.Components file of the same name: template name, path inside the package.
     public static IEnumerable<object[]> PackageBacked() =>
         ComponentRegistry.Components.Values
-            .Where(m => !m.IsLayoutBlock)
+            .Where(m => !m.IsBlock)
             .Select(m => (m.Name, Path: PackagePath(Path.GetFileName(m.FilePath))))
             .Where(t => t.Path != null)
             .Select(t => new object[] { t.Name, t.Path! });

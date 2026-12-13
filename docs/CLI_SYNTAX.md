@@ -87,7 +87,7 @@ shellui add all --except chart,qr-code
 
 `--force` overwrites an existing component file. Dependencies are installed automatically; there is no separate dependency option.
 
-`shellui add all` installs the whole component library: every target `shellui list` shows except the layout blocks (`dashboard-01`, `dashboard-02`, `auth-01`, `auth-02`, `auth-03`), which rewire the app and are added by name. Components already installed are skipped. `--except` leaves components out (space or comma-separated), along with anything that needs them: `--except chart` also leaves out `bar-chart`, `line-chart` and the other charts, so `Blazor-ApexCharts` isn't added.
+`shellui add all` installs the whole component library: every target `shellui list` shows except the blocks (`dashboard-*`, `auth-*`, `settings-01`, `crud-01`, `not-found-01`, `error-01`), which change the app itself and are added by name. Components already installed are skipped. `--except` leaves components out (space or comma-separated), along with anything that needs them: `--except chart` also leaves out `bar-chart`, `line-chart` and the other charts, so `Blazor-ApexCharts` isn't added.
 
 Some components need a NuGet package (`chart` needs `Blazor-ApexCharts`, `data-table` needs `System.Linq.Dynamic.Core`, `qr-code` needs `QRCoder`). `add` references it if the project doesn't, and raises an older version to the one ShellUI needs. A version that is already the same or newer is left as it is (including one set in `Directory.Packages.props`), as are floating versions such as `7.*`, ranges, and references whose version ShellUI can't find.
 
@@ -108,13 +108,14 @@ Running the command again is safe. It prints a summary of what changed.
 
 ### Auth layouts
 
-For apps that use ASP.NET Core Identity (`dotnet new blazor --auth Individual`), three blocks style the sign-in, sign-up and account recovery pages:
+For apps that use ASP.NET Core Identity (`dotnet new blazor --auth Individual`), four blocks style the sign-in, sign-up and account recovery pages:
 
 | Block | Design |
 |---|---|
 | `auth-01` | Centered card on a muted background |
 | `auth-02` | Split screen: the form beside a brand panel |
 | `auth-03` | Minimal centered form |
+| `auth-04` | Wide card: the form beside a brand panel |
 
 ```bash
 shellui add auth-01
@@ -127,6 +128,25 @@ Adding one:
 
 The layouts show a placeholder logo and "My App"; edit the installed `AuthLayout0x.razor` to brand them.
 
+### Page blocks
+
+These add whole pages to `Components/Pages` (`Pages` in a standalone WebAssembly app):
+
+| Block | Page |
+|---|---|
+| `settings-01` | `/settings`: a profile form with validation, theme and notification settings, and account deletion with a confirmation |
+| `crud-01` | `/customers`: a list with search, add and edit in a dialog, and delete with a confirmation |
+| `not-found-01` | `/not-found`: the page for addresses that don't exist |
+| `error-01` | `/Error`: the page for unhandled server errors, with the request ID. Not for WebAssembly apps, which have no server page |
+
+```bash
+shellui add settings-01 crud-01 not-found-01 error-01
+```
+
+- `settings-01` and `crud-01` show sample data. Connect your own in the methods at the bottom of the page, and rename the page and its route to fit your app. If the app has a ShellUI `AppSidebar`, they get a link in it.
+- `not-found-01` and `error-01` replace the template's pages if you haven't edited them, and keep the page's `@layout`. A page you edited or wrote yourself is kept; `--force` replaces it.
+- The .NET 10 and 11 templates already show `/not-found` for unknown addresses. On .NET 8 and 9 the CLI prints the line to add to `Program.cs`.
+
 ## `list`
 
 Lists the direct targets and their installation status.
@@ -137,7 +157,7 @@ shellui list --installed
 shellui list --available
 ```
 
-There are 103 direct targets. Registry entries used only as dependencies are not counted as direct targets. Choose either `--installed` or `--available` to filter the output.
+There are 108 direct targets. Registry entries used only as dependencies are not counted as direct targets. Choose either `--installed` or `--available` to filter the output.
 
 ## `remove`
 

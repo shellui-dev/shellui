@@ -29,7 +29,7 @@ dotnet shellui --version
 
 `ShellUI.Components` is a NuGet package. It provides compiled Razor components in the `ShellUI.Components` namespace and is updated by changing the package version and restoring the project.
 
-The CLI copies source templates into the application. Components go in `Components/UI/`, and layout blocks go in `Components/Layout/`. You own and edit those files.
+The CLI copies source templates into the application. Components go in `Components/UI/`, layout blocks go in `Components/Layout/`, and page blocks such as `settings-01` go in `Components/Pages/`. You own and edit those files.
 
 ```bash
 dotnet add package ShellUI.Components
@@ -49,7 +49,7 @@ shellui add button,input,card
 shellui add button,card dialog
 ```
 
-Use the exact names printed by `shellui list`. Dependency-only entries are installed automatically and are not counted among the 103 direct targets.
+Use the exact names printed by `shellui list`. Dependency-only entries are installed automatically and are not counted among the 108 direct targets.
 
 ### Which names should I use?
 
@@ -87,7 +87,7 @@ shellui list --installed
 shellui list --available
 ```
 
-There are 103 direct targets. Use the command output as the authoritative name list.
+There are 108 direct targets. Use the command output as the authoritative name list.
 
 ### What happens when I update a component?
 

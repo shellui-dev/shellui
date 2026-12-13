@@ -6,20 +6,20 @@
 
 ## Current inventory
 
-`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **261 entries**:
+`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **266 entries**:
 
-- **103 direct CLI targets** shown by `shellui list`
+- **108 direct CLI targets** shown by `shellui list`
 - **158 hidden entries** for sub-components, variants, models, services, and support assets
 - **Packable projects:** `ShellUI.CLI` and `ShellUI.Components`
 
 Hidden entries are not counted as direct targets. They can still be installed recursively when a parent target declares them.
 
-### Implemented direct targets (103)
+### Implemented direct targets (108)
 
 The following categories describe the direct targets in the current registry, not a promise about future scope.
 
 - [x] **Form (28):** Button, ButtonGroup, ChatInput, Checkbox, Combobox, DataPicker, DatePicker, DateRangePicker, Field, FileUpload, Form, Input, InputGroup, InputOTP, Label, MaskedInput, MultiSelect, NumberInput, RadioGroup, Select, Slider, Switch, TagInput, Textarea, TimePicker, Toggle, ToggleGroup, TypedSelect
-- [x] **Layout (16):** Accordion, AspectRatio, AuthLayout01, AuthLayout02, AuthLayout03, Breadcrumb, Card, Collapsible, DashboardLayout01, DashboardLayout02, LinkCard, Navbar, Resizable, ScrollArea, Separator, Sidebar
+- [x] **Layout (21):** Accordion, AspectRatio, AuthLayout01, AuthLayout02, AuthLayout03, AuthLayout04, Breadcrumb, Card, Collapsible, Customers (`crud-01`), DashboardLayout01, DashboardLayout02, Error (`error-01`), LinkCard, Navbar, NotFound (`not-found-01`), Resizable, ScrollArea, Separator, Settings (`settings-01`), Sidebar
 - [x] **Feedback (9):** Alert, Callout, EmptyState, Loading, Progress, Skeleton, Sonner, Toast, Tooltip
 - [x] **Overlay (9):** AlertDialog, Command, CommandPalette, Dialog, Drawer, Dropdown, HoverCard, Popover, Sheet
 - [x] **Navigation (8):** ContextMenu, Menubar, NavigationMenu, Pagination, PrevNextNav, Stepper, Tabs, TreeView
@@ -56,6 +56,8 @@ The following categories describe the direct targets in the current registry, no
 - [x] **VirtualList** — a scrolling list that renders only the rows in view (Blazor's `Virtualize`), from memory or loaded as you scroll, with loading rows and an empty state
 - [x] **MaskedInput** — formats as you type with a mask such as `+27 ## ### ####` or `##/##/####`, on static pages too; `Unmasked` gives only the typed characters
 - [x] **Static SSR pages** — InputOTP, CopyButton, ThemeToggle and the Sidebar (trigger, rail, Ctrl/Cmd+B, phone menu) work on pages without interactivity, such as Identity's `Account/` pages, and InputOTP posts its value with the form
+- [x] **Page blocks** — `settings-01`, `crud-01`, `not-found-01` and `error-01` install whole pages into the app's pages folder; the last two replace the template's pages if you haven't edited them
+- [x] **auth-04** — sign-in and sign-up pages as a wide card with the form beside a brand panel
 
 ## Planned
 
@@ -75,7 +77,6 @@ Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 
 ### 0.5.0
 
-- [ ] **Blocks** — settings page, CRUD list page, 404 and error pages, sign-up variant
 - [ ] Release notes: run `shellui migrate` after `update`, because an old `ClassName=` no longer applies its classes and doesn't fail the build
 - [ ] Release notes: InputOTP is one input now, so `Value` has no gaps and extra attributes such as `name` and `id` go to that input
 

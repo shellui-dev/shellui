@@ -396,6 +396,18 @@ public static class DashboardSetup
         return rewritten == sidebar ? null : rewritten;
     }
 
+    // Adds a link after the ones already there, or returns null when the page is linked or the list is gone.
+    internal static string? AddSidebarLink(string sidebar, PageLink link)
+    {
+        var match = LinksPattern.Match(sidebar);
+        if (!match.Success || match.Groups[2].Value.Contains($"\"{link.Href}\"", StringComparison.OrdinalIgnoreCase)) return null;
+
+        var newline = sidebar.Contains("\r\n") ? "\r\n" : "\n";
+        var end = match.Groups[2].Index + match.Groups[2].Length;
+        var comma = match.Groups[2].Value.TrimEnd() is { Length: > 0 } links && !links.EndsWith(',') ? "," : "";
+        return sidebar.Insert(end, $"{comma}{newline}        new(\"{Escape(link.Title)}\", \"{Escape(link.Href)}\", \"{link.Icon}\"),");
+    }
+
     private static string Escape(string value) => value.Replace("\\", "\\\\").Replace("\"", "\\\"");
 
     private static async Task UpdateSidebarLinksAsync(string cwd, ShellUIConfig config, List<string> changes)

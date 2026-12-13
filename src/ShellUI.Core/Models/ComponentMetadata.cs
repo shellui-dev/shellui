@@ -15,11 +15,16 @@ public class ComponentMetadata
     // NuGet packages the component needs; the CLI runs `dotnet add package` for each.
     public List<NuGetDependency> NuGetDependencies { get; set; } = new();
 
-    // Relative to Components/UI folder (or LayoutPath when IsLayoutBlock is true)
+    // Relative to Components/UI (LayoutPath for a layout block, the pages folder for a page block)
     public required string FilePath { get; set; }
 
     // When true, file is written to LayoutPath instead of ComponentsPath.
     public bool IsLayoutBlock { get; set; }
+
+    // A whole page, written to Components/Pages (Pages in a standalone WebAssembly app).
+    public bool IsPageBlock { get; set; }
+
+    public bool IsBlock => IsLayoutBlock || IsPageBlock;
 
     public bool IsAvailable { get; set; } = true;
 
