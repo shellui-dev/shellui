@@ -10,10 +10,11 @@ public static class AuthSetup
     {
         ["auth-01"] = "AuthLayout01",
         ["auth-02"] = "AuthLayout02",
-        ["auth-03"] = "AuthLayout03"
+        ["auth-03"] = "AuthLayout03",
+        ["auth-04"] = "AuthLayout04"
     };
 
-    internal const string Hint = "Style the Identity pages under Components/Account with a block: shellui add auth-01 (centered card), auth-02 (split screen) or auth-03 (minimal).";
+    internal const string Hint = "Style the Identity pages under Components/Account with a block: shellui add auth-01 (centered card), auth-02 (split screen), auth-03 (minimal) or auth-04 (wide card).";
 
     private static readonly Regex LayoutDirective = new(@"^([ \t]*@layout[ \t]+)([\w.:]+)([ \t]*)\r?$", RegexOptions.Compiled | RegexOptions.Multiline);
 
