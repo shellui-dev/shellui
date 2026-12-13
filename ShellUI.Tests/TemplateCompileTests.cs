@@ -192,6 +192,18 @@ public class TemplateCompileTests
         Assert.True(offenders.Count == 0, "Templates referencing ShellUI.* namespaces:\n  " + string.Join("\n  ", offenders));
     }
 
+    // The .NET 8 SDK's Razor compiler reads a line of code that starts with "<", such as "< 1024 => ...", as a tag.
+    [Fact]
+    public void NoTemplate_StartsALineOfCodeWithLessThan()
+    {
+        var lessThan = new Regex(@"^\s*<[\s=\d]", RegexOptions.Multiline);
+        var offenders = ComponentRegistry.Components
+            .Where(c => c.Value.FilePath.EndsWith(".razor") && lessThan.IsMatch(ComponentRegistry.GetComponentContent(c.Key) ?? ""))
+            .Select(c => c.Key)
+            .ToList();
+        Assert.True(offenders.Count == 0, "Templates the .NET 8 SDK can't build:\n  " + string.Join("\n  ", offenders));
+    }
+
     private static readonly (string Namespace, string Package)[] ThirdPartyNamespaces =
     {
         ("ApexCharts", "Blazor-ApexCharts"),

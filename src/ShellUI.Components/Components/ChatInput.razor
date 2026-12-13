@@ -125,12 +125,10 @@
         _fileInputKey++;
     }
 
-    private static string FormatSize(long bytes) => bytes switch
-    {
-        < 1024 => $"{bytes} B",
-        < 1024 * 1024 => $"{bytes / 1024.0:0.#} KB",
-        _ => $"{bytes / (1024.0 * 1024):0.#} MB"
-    };
+    private static string FormatSize(long bytes) => 
+        bytes < 1024 ? $"{bytes} B"
+        : bytes < 1024 * 1024 ? $"{bytes / 1024.0:0.#} KB"
+        : $"{bytes / (1024.0 * 1024):0.#} MB";
 
     // Enter sends; the browser's newline still arrives as the next input event, so it is dropped and the textarea re-created.
     private async Task HandleKeyDownAsync(KeyboardEventArgs e)
