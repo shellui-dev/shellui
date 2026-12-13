@@ -77,8 +77,8 @@ Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 
 ### 0.5.0
 
-- [ ] Release notes: run `shellui migrate` after `update`, because an old `ClassName=` no longer applies its classes and doesn't fail the build
-- [ ] Release notes: InputOTP is one input now, so `Value` has no gaps and extra attributes such as `name` and `id` go to that input
+- [x] Release notes: run `shellui migrate` after `update`, because an old `ClassName=` no longer applies its classes and doesn't fail the build
+- [x] Release notes: InputOTP is one input now, so `Value` has no gaps and extra attributes such as `name` and `id` go to that input
 
 ### 0.6.0: Motion
 
