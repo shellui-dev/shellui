@@ -38,7 +38,7 @@ dotnet add package ShellUI.Components
      <link href="_content/ShellUI.Components/shellui-all.css" rel="stylesheet" />
      ```
 
-   - **Your own Tailwind build.** On build, the package writes the class names it uses to `wwwroot/shellui-classes.txt`. Add it as a source in your input stylesheet, and copy the theme variables from the package's `shellui-theme.css` into the same file:
+   - **Your own Tailwind build.** On build, the package writes the class names it uses to `wwwroot/shellui-classes.txt`. Add it as a source in your input stylesheet, and copy the contents of the package's `shellui-theme.css` (the theme variables and the `dark` variant) into the same file:
 
      ```css
      @import "tailwindcss";

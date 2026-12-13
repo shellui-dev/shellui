@@ -52,6 +52,7 @@ InputOTP, CopyButton, ThemeToggle and the Sidebar used to show up but do nothing
 
 - **Switch, Checkbox and RadioGroupItem** never told screen readers whether they were on.
 - **Field and FormField** crashed the page when a form in a dialog was saved by setting its model to `null`.
+- **Dark colours in the NuGet package's stylesheet** (`shellui-all.css`) followed the system theme instead of the app's. This showed in Alert, Callout, Toast, Sonner, StatCard, ToolCall and JsonViewer.
 - **ChatMessage:** a long line of code pushed the bubble past the edge of a phone screen. It now scrolls inside.
 - **ChatInput:** the text and the send button were slightly out of line.
 - **FileUpload** no longer throws when `shellui.js` is missing. Clicking still opens the file picker.
@@ -83,7 +84,11 @@ dotnet build
 
 `update` skips files you've edited and names them. If `shellui.js` is one of them, the new InputOTP and the other static-page components need the new file: run `shellui update shellui-js --force`, then put your own changes back.
 
-**NuGet:** update `ShellUI.Components` to `0.5.0`. It now brings in Markdig. Check any InputOTP you style or test by its inputs.
+**NuGet:** update `ShellUI.Components` to `0.5.0`. It now brings in Markdig. Check any InputOTP you style or test by its inputs. If you build Tailwind yourself, your input stylesheet needs this line, or the theme toggle's icon follows the system theme:
+
+```css
+@custom-variant dark (&:is(.dark *));
+```
 
 ## 📦 Installation
 
