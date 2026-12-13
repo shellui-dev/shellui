@@ -3,7 +3,7 @@
 <button
     type="button"
     role="switch"
-    aria-checked="@Checked"
+    aria-checked="@(Checked ? "true" : "false")"
     @onclick="HandleClick"
     disabled="@Disabled"
     class="@ComputedClass"
