@@ -20,7 +20,7 @@
 <MaskedInput Mask="+27 ## ### ####" @bind-Value="phone" Unmasked />
 ```
 
-**`chat-input` takes files.** `AllowAttachments` adds an attach button and removable file chips, with `Accept`, `MaxFiles` (5) and `MaxFileSize` (10 MB). The new `OnSend` gets the text and the files; `OnSubmit` still works.
+**`chat-input` takes files.** `AllowAttachments` adds an attach button and removable file chips, with `Accept`, `MaxFiles` (5) and `MaxFileSize` (10 MB). The new `OnSend` gets the text and the files as a `ChatSubmission` (with NuGet, add `@using ShellUI.Components.Models`); `OnSubmit` still works.
 
 ## 🧱 Blocks
 

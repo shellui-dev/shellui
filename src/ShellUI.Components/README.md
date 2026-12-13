@@ -22,6 +22,8 @@ dotnet add package ShellUI.Components
    @using ShellUI.Components
    ```
 
+   Data types such as `DataTableColumn` and `ChatSubmission` are in `ShellUI.Components.Models`.
+
 2. Make the app interactive. Components with state or events (dialogs, dropdowns, tabs) need an interactive render mode, for example in `Components/App.razor`:
 
    ```razor
