@@ -1,5 +1,102 @@
 # ShellUI Release Notes
 
+# ShellUI v0.5.0
+
+> Five new components, whole-page blocks, .NET 11, and components that work on pages without interactivity. **If you use the CLI, run `shellui migrate` after `shellui update`:** the templates' old `ClassName` parameter is gone, and a leftover `ClassName` doesn't fail the build. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
+
+## ✨ New components
+
+- **`markdown`** renders Markdown such as a model's reply, in the theme's styles: headings, lists, task lists, tables, links and code blocks with a copy button. It's safe for text you don't control: raw HTML is shown as text, and links such as `javascript:` are dropped. Uses [Markdig](https://github.com/xoofx/markdig).
+- **`code-block`** shows code with a language label or file name and a copy button. There's no syntax colouring yet.
+- **`chat-message-actions`** puts Copy and Regenerate under a chat message, with room for your own buttons.
+- **`virtual-list`** scrolls through thousands of items and renders only the rows in view, from memory (`Items`) or loaded as you scroll (`ItemsProvider`).
+- **`masked-input`** formats a phone number, date or card number as it's typed. `Unmasked` gives you only the typed characters.
+
+```razor
+<ChatMessage Role="assistant"><Markdown Content="@reply" /></ChatMessage>
+
+<VirtualList Items="people" Context="p" Height="400px" aria-label="People">@p.Name</VirtualList>
+
+<MaskedInput Mask="+27 ## ### ####" @bind-Value="phone" Unmasked />
+```
+
+**`chat-input` takes files.** `AllowAttachments` adds an attach button and removable file chips, with `Accept`, `MaxFiles` (5) and `MaxFileSize` (10 MB). The new `OnSend` gets the text and the files; `OnSubmit` still works.
+
+## 🧱 Blocks
+
+`shellui add` can now install whole pages:
+
+| Block | Page |
+|---|---|
+| `settings-01` | `/settings`: profile form, theme and notification settings, account deletion |
+| `crud-01` | `/customers`: a list with search, add, edit and delete |
+| `not-found-01` | The page for addresses that don't exist |
+| `error-01` | The page for unhandled server errors, with the request ID |
+
+`settings-01` and `crud-01` show sample data until you connect your own. `not-found-01` and `error-01` replace the template's pages only if you haven't edited them. [Page blocks](https://github.com/shellui-dev/shellui/blob/main/docs/CLI_SYNTAX.md#page-blocks) has the details.
+
+**`auth-04`** is a fourth design for the Identity sign-in and sign-up pages: a wide card with the form beside a brand panel.
+
+## 🌐 Pages without interactivity
+
+InputOTP, CopyButton, ThemeToggle and the Sidebar used to show up but do nothing on static pages, such as Identity's `Account/` pages. `shellui.js` now runs them there, and InputOTP and MaskedInput post their value with the form when you set `name`. Components that open or switch, such as Dialog and Tabs, still need an interactive page. [The FAQ](https://github.com/shellui-dev/shellui/blob/main/docs/FAQ.md#do-components-work-on-static-pages) has the list.
+
+## 🛠️ .NET 11
+
+- `ShellUI.Components` also targets .NET 11.
+- The CLI sets up .NET 11 apps: `init`, the dashboards and the sign-in blocks recognise the new template's pages.
+
+.NET 8, 9 and 10 are still supported.
+
+## 🐛 Fixes
+
+- **Switch, Checkbox and RadioGroupItem** never told screen readers whether they were on.
+- **Field and FormField** crashed the page when a form in a dialog was saved by setting its model to `null`.
+- **ChatMessage:** a long line of code pushed the bubble past the edge of a phone screen. It now scrolls inside.
+- **ChatInput:** the text and the send button were slightly out of line.
+- **FileUpload** no longer throws when `shellui.js` is missing. Clicking still opens the file picker.
+- **`add` overwrote a `shellui.js` you had edited** when a component needed a newer one. It now keeps yours and says how to update it.
+
+## ⚠️ Breaking changes
+
+- **CLI templates: `ClassName` is gone; use `Class`.** It affects Checkbox, DatePicker, DateRangePicker, RadioGroup, RadioGroupItem, ScrollArea, Separator, Skeleton, Slider, Switch, Table and its parts, TimePicker, Toast and Tooltip. Your app still builds with `ClassName`, but those classes stop applying. `shellui migrate` renames it for you, and lists any tag that sets both for you to merge. The NuGet package never had `ClassName`.
+- **InputOTP is one input instead of one per digit** (CLI and NuGet):
+  - `Value` has no gaps. Clearing a digit in the middle moves the later ones up.
+  - Extra attributes such as `id` and `name` go to the input, not the element around it. `Class` still styles the outside.
+  - CSS or tests that look for one `<input>` per digit need changing.
+
+## ⬆️ Upgrading from 0.4
+
+**CLI:** commit first, then update the tool:
+
+```bash
+dotnet tool update -g ShellUI.CLI
+```
+
+In each project:
+
+```bash
+shellui update
+shellui migrate
+dotnet build
+```
+
+`update` skips files you've edited and names them. If `shellui.js` is one of them, the new InputOTP and the other static-page components need the new file: run `shellui update shellui-js --force`, then put your own changes back.
+
+**NuGet:** update `ShellUI.Components` to `0.5.0`. It now brings in Markdig. Check any InputOTP you style or test by its inputs.
+
+## 📦 Installation
+
+```bash
+dotnet tool install -g ShellUI.CLI
+```
+
+```bash
+dotnet add package ShellUI.Components
+```
+
+**Full Changelog**: https://github.com/shellui-dev/shellui/compare/v0.4.2...v0.5.0
+
 # ShellUI v0.4.2
 
 > A security patch for `ShellUI.Components` on .NET 10, and a CLI fix for sign-in pages made with the latest .NET updates. The components are the same as in 0.4.1. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
