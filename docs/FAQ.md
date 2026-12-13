@@ -234,6 +234,26 @@ The server doesn't know that a visitor closed the sidebar on a static page, so t
 }
 ```
 
+### My page crashes when a form in a dialog is saved
+
+Setting the form's model to `null` to close the dialog makes Blazor render the form once more, and an input bound to `_editing.Name` then reads a null object. Keep the model and close the dialog with its own flag:
+
+```razor
+<Dialog @bind-Open="_open">
+    <DialogContent>
+        <EditForm Model="_form" OnValidSubmit="() => _open = false">
+            <Input @bind-Value="_form.Name" />
+            <Button Type="submit">Save</Button>
+        </EditForm>
+    </DialogContent>
+</Dialog>
+
+@code {
+    private Person _form = new();
+    private bool _open;
+}
+```
+
 ### The command is not found
 
 Use the prefix that matches the installation:
