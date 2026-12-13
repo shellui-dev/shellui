@@ -47,6 +47,7 @@ jobs:
         grep -Fq 'state=open' "$BUNDLE" || (echo "ERROR: data-[state=open] arbitrary value not compiled"; exit 1)
         grep -Fq 'px-2\.5' "$BUNDLE" || (echo "ERROR: Badge padding class px-2.5 missing (variant .cs helpers not scanned?)"; exit 1)
         grep -Fq 'border-transparent' "$BUNDLE" || (echo "ERROR: border-transparent missing (variant .cs helpers not scanned?)"; exit 1)
+        ! grep -Fq 'prefers-color-scheme' "$BUNDLE" || (echo "ERROR: dark: styles follow the system theme, not the .dark class"; exit 1)
 
         # Above the current bundle, below an accidental full Tailwind build.
         size=$(wc -c < "$BUNDLE")
@@ -166,12 +167,16 @@ jobs:
         PY
         )
         # The CLI's source must build in .NET 8, 9 and 10 projects too, and hyphenated names test the namespace sanitizing.
-        # The .NET 11 SDK's template only creates net11.0 apps, so the older ones use the .NET 10 SDK.
+        # The .NET 11 SDK's template only creates net11.0 apps, so 9 and 10 use the .NET 10 SDK.
+        # .NET 8 uses its own SDK, whose Razor compiler rejects some code the newer ones accept.
         for fw in net11.0 net10.0 net9.0 net8.0; do
           mkdir -p "$TMPDIR/app/$fw" && cd "$TMPDIR/app/$fw"
-          if [ "$fw" != net11.0 ]; then
-            echo '{ "sdk": { "version": "10.0.100", "rollForward": "latestFeature" } }' > global.json
-          fi
+          case "$fw" in
+            net8.0) sdk=8.0.100 ;;
+            net11.0) sdk=11.0.100 ;;
+            *) sdk=10.0.100 ;;
+          esac
+          echo "{ \"sdk\": { \"version\": \"$sdk\", \"rollForward\": \"latestFeature\" } }" > global.json
           dotnet new blazor -o "AllApp-$fw" -f "$fw" --no-restore
           cd "AllApp-$fw"
           shellui init --tailwind standalone --yes

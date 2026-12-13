@@ -32,12 +32,20 @@ public class ColorSchemeTests
     [Fact]
     public void PackageTheme_SetsColorSchemeForBothThemes()
     {
-        var root = new DirectoryInfo(System.AppContext.BaseDirectory);
-        while (root != null && !File.Exists(Path.Combine(root.FullName, "ShellUI.slnx"))) root = root.Parent;
-        var css = File.ReadAllText(Path.Combine(root!.FullName, "src", "ShellUI.Components", "wwwroot", "shellui-theme.css"));
+        var css = PackageTheme();
 
         Assert.Contains("color-scheme: light;", css);
         Assert.Contains("color-scheme: dark;", css);
+    }
+
+    // Without it, Tailwind's dark: follows the system theme instead of the app's.
+    [Fact]
+    public void Themes_TieDarkStylesToTheDarkClass()
+    {
+        const string variant = "@custom-variant dark (&:is(.dark *));";
+
+        Assert.Contains(variant, CssTemplates.InputCss);
+        Assert.Contains(variant, PackageTheme());
     }
 
     // Enhanced navigation drops the dark class from <html>; shellui.js puts the stored theme back.
@@ -48,5 +56,12 @@ public class ColorSchemeTests
 
         Assert.Contains("addEventListener?.(\"enhancedload\", applyStoredTheme)", js);
         Assert.Contains("classList.toggle(\"dark\", theme === \"dark\")", js);
+    }
+
+    private static string PackageTheme()
+    {
+        var root = new DirectoryInfo(System.AppContext.BaseDirectory);
+        while (root != null && !File.Exists(Path.Combine(root.FullName, "ShellUI.slnx"))) root = root.Parent;
+        return File.ReadAllText(Path.Combine(root!.FullName, "src", "ShellUI.Components", "wwwroot", "shellui-theme.css"));
     }
 }
