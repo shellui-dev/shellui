@@ -1,20 +1,19 @@
 @namespace ShellUI.Components
+@using Microsoft.JSInterop
 @inject IJSRuntime JSRuntime
 
-<button type="button"
-        class="@Shell.Cn("inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 w-9", Class)"
-        disabled="@(!_canCopy)"
-        @onclick="CopyAsync"
-        title="@(_copied ? "Copied!" : "Copy to clipboard")"
+@* shellui.js copies the text and shows the tick, so this works on pages without interactivity too. *@
+<button type="button" @ref="_button"
+        class="@Shell.Cn("group/copy inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 w-9", Class)"
+        disabled="@string.IsNullOrEmpty(Text)"
+        data-shellui-copy="@Text"
+        @onclick="@(OnCopied.HasDelegate ? EventCallback.Factory.Create<MouseEventArgs>(this, RaiseCopiedAsync) : default)"
+        title="Copy to clipboard"
         @attributes="AdditionalAttributes">
-    @if (_copied)
-    {
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-    }
-    else
-    {
+    <svg class="hidden group-data-copied/copy:block" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span class="contents group-data-copied/copy:hidden">
         @if (ChildContent != null)
         {
             @ChildContent
@@ -26,7 +25,7 @@
                 <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
             </svg>
         }
-    }
+    </span>
 </button>
 
 @code {
@@ -37,41 +36,14 @@
     [Parameter(CaptureUnmatchedValues = true)]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
-    private bool _copied;
-    private bool _canCopy = true;
+    private ElementReference _button;
 
-    protected override void OnParametersSet()
+    private async Task RaiseCopiedAsync()
     {
-        _canCopy = !string.IsNullOrEmpty(Text);
-    }
-
-    private async Task CopyAsync()
-    {
-        if (string.IsNullOrEmpty(Text)) return;
-
-        try
-        {
-            try
-            {
-                var module = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./_content/ShellUI.Components/shellui.js");
-                await module.InvokeVoidAsync("copyToClipboard", Text);
-            }
-            catch
-            {
-                await JSRuntime.InvokeVoidAsync("ShellUI.copyToClipboard", Text);
-            }
-            _copied = true;
-            await OnCopied.InvokeAsync();
-            _ = Task.Run(async () =>
-            {
-                await Task.Delay(2000);
-                _copied = false;
-                await InvokeAsync(StateHasChanged);
-            });
-        }
-        catch
-        {
-            _canCopy = false;
-        }
+        var copied = false;
+        try { copied = await JSRuntime.InvokeAsync<bool>("ShellUI.copied", _button); }
+        catch (JSException) { }
+        catch (JSDisconnectedException) { }
+        if (copied) await OnCopied.InvokeAsync();
     }
 }

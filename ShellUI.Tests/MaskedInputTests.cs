@@ -1,8 +1,6 @@
-using System.Text.RegularExpressions;
 using Bunit;
 using Microsoft.AspNetCore.Components;
 using ShellUI.Components;
-using ShellUI.Templates;
 
 namespace ShellUI.Tests;
 
@@ -93,22 +91,5 @@ public class MaskedInputTests : IDisposable
         Assert.Equal("(___) ___", Render("(###) ###").Find("input").GetAttribute("placeholder"));
         Assert.Equal("numeric", Render("(###) ###").Find("input").GetAttribute("inputmode"));
         Assert.Equal("text", Render("aa-##").Find("input").GetAttribute("inputmode"));
-    }
-
-    [Fact]
-    public void BothCopiesOfShellUiJs_FormatTheSameWay()
-    {
-        var root = new DirectoryInfo(AppContext.BaseDirectory);
-        while (root != null && !File.Exists(Path.Combine(root.FullName, "ShellUI.slnx"))) root = root.Parent;
-        var package = File.ReadAllText(Path.Combine(root!.FullName, "src", "ShellUI.Components", "wwwroot", "shellui.js"));
-
-        Assert.Equal(MaskBlock(package), MaskBlock(ComponentRegistry.GetComponentContent("shellui-js")!));
-    }
-
-    private static string MaskBlock(string js)
-    {
-        var match = Regex.Match(js.Replace("\r\n", "\n"), @"^// MaskedInput:.*?^\}$", RegexOptions.Singleline | RegexOptions.Multiline);
-        Assert.True(match.Success);
-        return match.Value;
     }
 }

@@ -55,6 +55,7 @@ The following categories describe the direct targets in the current registry, no
 - [x] **ChatInput attachments** — `AllowAttachments`: an attach button, removable file chips, size and count limits; `OnSend` gets the text and files
 - [x] **VirtualList** — a scrolling list that renders only the rows in view (Blazor's `Virtualize`), from memory or loaded as you scroll, with loading rows and an empty state
 - [x] **MaskedInput** — formats as you type with a mask such as `+27 ## ### ####` or `##/##/####`, on static pages too; `Unmasked` gives only the typed characters
+- [x] **Static SSR pages** — InputOTP, CopyButton, ThemeToggle and the Sidebar (trigger, rail, Ctrl/Cmd+B, phone menu) work on pages without interactivity, such as Identity's `Account/` pages, and InputOTP posts its value with the form
 
 ## Planned
 
@@ -74,9 +75,24 @@ Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 
 ### 0.5.0
 
-- [ ] **Static SSR pages** — InputOTP, SidebarTrigger, ThemeToggle and CopyButton work on pages without interactivity (Identity's `Account/` pages) through `shellui.js`, and InputOTP posts its value with the form
 - [ ] **Blocks** — settings page, CRUD list page, 404 and error pages, sign-up variant
 - [ ] Release notes: run `shellui migrate` after `update`, because an old `ClassName=` no longer applies its classes and doesn't fail the build
+- [ ] Release notes: InputOTP is one input now, so `Value` has no gaps and extra attributes such as `name` and `id` go to that input
+
+### 0.6.0: Motion
+
+Text and layout effects for landing pages, like those in Magic UI, Motion Primitives and 21st.dev. They are CSS animations plus a small scroll observer in `shellui.js`: no animation library, they run on static pages, and all of them stay still under `prefers-reduced-motion`.
+
+- [ ] **Reveal** — fades, slides or blurs its content in when it scrolls into view, with an optional stagger
+- [ ] **NumberTicker** — counts up to a value, for StatCard
+- [ ] **Marquee** — a looping row or column of logos or quotes that pauses on hover
+- [ ] **TextEffect** — reveals text by word or letter
+- [ ] **TypingText** — types one or more phrases in turn
+- [ ] **ShinyText** — a light that sweeps across text, for "Thinking…" in chat
+- [ ] **BorderBeam** — a light that runs around a card's border
+- [ ] **AnimatedList** — items slide in as they're added, for notifications
+- [ ] **ScrollProgress** — a reading bar at the top of the page
+- [ ] **Backgrounds** — dot and grid patterns
 
 ## ShellDocs (done)
 
@@ -177,21 +193,6 @@ Charts are drawn in SVG by ShellCharts, a separate package; ShellUI's chart comp
 ### Rich content
 
 - [ ] **RichTextEditor** — WYSIWYG editor
-
-### Motion
-
-Text and layout effects for landing pages, like those in Magic UI, Motion Primitives and 21st.dev. They are CSS animations plus a small scroll observer in `shellui.js`: no animation library, they run on static pages, and all of them stay still under `prefers-reduced-motion`.
-
-- [ ] **Reveal** — fades, slides or blurs its content in when it scrolls into view, with an optional stagger
-- [ ] **NumberTicker** — counts up to a value, for StatCard
-- [ ] **Marquee** — a looping row or column of logos or quotes that pauses on hover
-- [ ] **TextEffect** — reveals text by word or letter
-- [ ] **TypingText** — types one or more phrases in turn
-- [ ] **ShinyText** — a light that sweeps across text, for "Thinking…" in chat
-- [ ] **BorderBeam** — a light that runs around a card's border
-- [ ] **AnimatedList** — items slide in as they're added, for notifications
-- [ ] **ScrollProgress** — a reading bar at the top of the page
-- [ ] **Backgrounds** — dot and grid patterns
 
 ## Roadmap maintenance
 

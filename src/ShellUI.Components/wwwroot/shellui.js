@@ -7,6 +7,11 @@ Object.assign(window.ShellUI, {
         return navigator.clipboard.writeText(text);
     },
 
+    // Whether the last click on a CopyButton copied its text.
+    copied: function (button) {
+        return button?._shelluiCopied ?? false;
+    },
+
     focusElement: function (elementId) {
         const element = document.getElementById(elementId);
         if (element) element.focus();
@@ -159,6 +164,38 @@ Object.assign(window.ShellUI, {
         }
     },
 
+    // Here rather than in shellui-sidebar.js: a dynamic import 404s once compiled into a consumer's RCL.
+    _sidebarHandlers: new Map(),
+    initSidebar: function (handle, dotNetRef, element) {
+        this.disposeSidebar(handle);
+        // Blazor toggles this one, so the static-page code below leaves it alone.
+        if (element) element._shelluiInteractive = true;
+
+        const media = window.matchMedia("(max-width: 767px)");
+        const notify = (isMobile) => {
+            dotNetRef.invokeMethodAsync("OnMobileChanged", isMobile).catch(() => {});
+        };
+        const handleChange = () => notify(media.matches);
+        const handleKeydown = (e) => {
+            if ((e.key === "b" || e.key === "B") && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault();
+                dotNetRef.invokeMethodAsync("OnToggle").catch(() => {});
+            }
+        };
+
+        notify(media.matches);
+        media.addEventListener("change", handleChange);
+        document.addEventListener("keydown", handleKeydown);
+        this._sidebarHandlers.set(handle, { media, handleChange, handleKeydown });
+    },
+    disposeSidebar: function (handle) {
+        const h = this._sidebarHandlers.get(handle);
+        if (!h) return;
+        h.media.removeEventListener("change", h.handleChange);
+        document.removeEventListener("keydown", h.handleKeydown);
+        this._sidebarHandlers.delete(handle);
+    },
+
     // The browser moves the panels during a drag or key press and reports the sizes once, so it never waits on the server.
     _resizeHandles: new Map(),
     initResizeHandle: function (handle, element, dotNetRef) {
@@ -249,6 +286,19 @@ Object.assign(window.ShellUI, {
     }
 });
 
+// No component uses these; they stay for apps that call them.
+Object.assign(window.ShellUI, {
+    focusBody: function () { document.body.focus(); },
+    toggleClassOnDocument: function (className) { document.documentElement.classList.toggle(className); },
+    openUrl: function (url, target) { window.open(url, target || "_blank"); },
+    assignFilesToInput: function (input, dataTransfer) {
+        if (!input || !dataTransfer || !dataTransfer.files) return false;
+        input.files = dataTransfer.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+    }
+});
+
 // Enhanced navigation copies the server's <html> attributes over the page's, which drops the dark class; put the stored theme back.
 if (!window.ShellUI._themeOnNavigation) {
     window.ShellUI._themeOnNavigation = true;
@@ -300,7 +350,131 @@ if (!window.ShellUI._maskedInputs) {
     }, true);
 }
 
-// ES module re-exports so consumers who import this file dynamically still work.
+// Components that work without interactivity: static pages, and interactive ones before Blazor has started.
+if (!window.ShellUI._staticPages) {
+    window.ShellUI._staticPages = true;
+
+    const toggleTheme = () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+    };
+
+    const copy = (button) => {
+        const done = () => {
+            if (button.dataset.copied === undefined) button._shelluiTitle = button.title;
+            button.dataset.copied = "";
+            button.title = "Copied!";
+            clearTimeout(button._shelluiTimer);
+            button._shelluiTimer = setTimeout(() => {
+                delete button.dataset.copied;
+                button.title = button._shelluiTitle;
+            }, 2000);
+            return true;
+        };
+        // No clipboard on pages served over plain http.
+        button._shelluiCopied = navigator.clipboard?.writeText(button.dataset.shelluiCopy).then(done, () => false) ?? false;
+    };
+
+    // Sidebars Blazor isn't running. The server doesn't know they were toggled, so a cookie keeps the state for DefaultOpen.
+    const toggleSidebar = (provider) => {
+        if (!provider || provider._shelluiInteractive) return false;
+        const mobile = window.matchMedia("(max-width: 767px)").matches;
+        for (const sidebar of provider.querySelectorAll("[data-collapsible-mode]")) {
+            const collapsed = sidebar.dataset.state === "collapsed";
+            if (mobile) sidebar.toggleAttribute("data-mobile-open");
+            if (mobile && !collapsed) continue;
+            sidebar.dataset.state = collapsed ? "expanded" : "collapsed";
+            sidebar.dataset.collapsible = collapsed ? "" : sidebar.dataset.collapsibleMode;
+            for (const part of sidebar.querySelectorAll("[data-toggled-style]")) {
+                const style = part.getAttribute("style");
+                part.setAttribute("style", part.dataset.toggledStyle);
+                part.dataset.toggledStyle = style;
+            }
+            if (!mobile) document.cookie = `sidebar_state=${collapsed}; path=/; max-age=604800; samesite=lax`;
+        }
+        return true;
+    };
+
+    document.addEventListener("click", (e) => {
+        const target = e.target.closest?.("[data-shellui-theme-toggle], [data-shellui-copy], [data-sidebar=trigger], [data-sidebar=rail], [data-sidebar=backdrop]");
+        if (!target || target.disabled) return;
+        if (target.dataset.shelluiThemeToggle !== undefined) toggleTheme();
+        else if (target.dataset.shelluiCopy !== undefined) copy(target);
+        else toggleSidebar(target.closest("[data-shellui-sidebar]"));
+    }, true);
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "b" && (e.metaKey || e.ctrlKey)) {
+            if (toggleSidebar(document.querySelector("[data-shellui-sidebar]"))) e.preventDefault();
+        } else if (e.key === "Escape") {
+            document.querySelectorAll("[data-mobile-open]").forEach(s => s.removeAttribute("data-mobile-open"));
+        }
+    });
+
+    // InputOTP: one input lies over the boxes. The digit at the caret is kept selected, so typing replaces it.
+    const codeBoxes = (input) => input?.closest?.("[data-shellui-otp]");
+    const showCode = (input) => {
+        const active = document.activeElement === input;
+        const { value, selectionStart: start, selectionEnd: end } = input;
+        codeBoxes(input).querySelectorAll("[data-otp-slot]").forEach((slot, i) => {
+            if (slot.dataset.char !== value[i]) {
+                if (i < value.length) slot.dataset.char = value[i];
+                else delete slot.dataset.char;
+            }
+            slot.toggleAttribute("data-active", active && (start === end ? i === start : i >= start && i < end));
+        });
+    };
+    const selectDigit = (input, index) => {
+        const last = codeBoxes(input).dataset.shelluiOtp - 1;
+        index = Math.max(0, Math.min(index, input.value.length, last));
+        input.setSelectionRange(index, index + 1);
+        showCode(input);
+    };
+
+    // Capture phase: the code is cleaned up before Blazor reads it.
+    document.addEventListener("input", (e) => {
+        const boxes = codeBoxes(e.target);
+        if (!boxes) return;
+        const input = e.target;
+        const digits = (text) => text.replace(/[^0-9]/g, "").slice(0, boxes.dataset.shelluiOtp);
+        let caret = digits(input.value.slice(0, input.selectionStart)).length;
+        if (input.value !== digits(input.value)) input.value = digits(input.value);
+        // Backspace inside the code goes on to the digit before.
+        if (e.inputType === "deleteContentBackward" && caret < input.value.length) caret--;
+        selectDigit(input, caret);
+    }, true);
+    document.addEventListener("keydown", (e) => {
+        if (!codeBoxes(e.target) || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+        const input = e.target;
+        const index = { ArrowLeft: input.selectionStart - 1, ArrowRight: input.selectionStart + 1, Home: 0, End: input.value.length }[e.key];
+        if (index === undefined) return;
+        e.preventDefault();
+        selectDigit(input, index);
+    });
+    document.addEventListener("click", (e) => {
+        const boxes = codeBoxes(e.target);
+        if (!boxes || e.target.tagName !== "INPUT") return;
+        const slots = [...boxes.querySelectorAll("[data-otp-slot]")];
+        const index = slots.findIndex(slot => e.clientX <= slot.getBoundingClientRect().right);
+        selectDigit(e.target, index < 0 ? slots.length : index);
+    });
+    // Blazor changes the boxes too, for example when the app clears a wrong code.
+    const boxObserver = new MutationObserver(() => { if (codeBoxes(document.activeElement)) showCode(document.activeElement); });
+    document.addEventListener("focusin", (e) => {
+        const boxes = codeBoxes(e.target);
+        if (!boxes) return;
+        selectDigit(e.target, e.target.value.length);
+        boxObserver.observe(boxes, { subtree: true, attributeFilter: ["data-char"] });
+    });
+    document.addEventListener("focusout", (e) => {
+        if (!codeBoxes(e.target)) return;
+        boxObserver.disconnect();
+        showCode(e.target);
+    });
+    document.addEventListener("selectionchange", () => { if (codeBoxes(document.activeElement)) showCode(document.activeElement); });
+}
+
+// ES module re-exports so consumers who import this file dynamically still work. The CLI installs the file without them.
 export function copyToClipboard(text) { return window.ShellUI.copyToClipboard(text); }
 export function focusElement(elementId) { return window.ShellUI.focusElement(elementId); }
 export function addClassToDocument(className) { return window.ShellUI.addClassToDocument(className); }

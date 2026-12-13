@@ -25,6 +25,7 @@
     <ShellUISafelistEntry Include="backdrop-blur-md" />
     <ShellUISafelistEntry Include="backdrop-blur-sm" />
     <ShellUISafelistEntry Include="bars-vertical" />
+    <ShellUISafelistEntry Include="before:content-[attr(data-char)]" />
     <ShellUISafelistEntry Include="bg-accent" />
     <ShellUISafelistEntry Include="bg-accent/30" />
     <ShellUISafelistEntry Include="bg-accent/50" />
@@ -82,7 +83,6 @@
     <ShellUISafelistEntry Include="border-muted" />
     <ShellUISafelistEntry Include="border-primary" />
     <ShellUISafelistEntry Include="border-r" />
-    <ShellUISafelistEntry Include="border-ring" />
     <ShellUISafelistEntry Include="border-sidebar-border" />
     <ShellUISafelistEntry Include="border-t" />
     <ShellUISafelistEntry Include="border-transparent" />
@@ -99,11 +99,14 @@
     <ShellUISafelistEntry Include="cursor-not-allowed" />
     <ShellUISafelistEntry Include="cursor-pointer" />
     <ShellUISafelistEntry Include="cursor-row-resize" />
+    <ShellUISafelistEntry Include="cursor-text" />
     <ShellUISafelistEntry Include="dark:bg-blue-900/30" />
     <ShellUISafelistEntry Include="dark:bg-green-900/20" />
     <ShellUISafelistEntry Include="dark:bg-green-900/30" />
     <ShellUISafelistEntry Include="dark:bg-yellow-900/20" />
     <ShellUISafelistEntry Include="dark:bg-yellow-900/30" />
+    <ShellUISafelistEntry Include="dark:block" />
+    <ShellUISafelistEntry Include="dark:hidden" />
     <ShellUISafelistEntry Include="dark:text-amber-400" />
     <ShellUISafelistEntry Include="dark:text-blue-100" />
     <ShellUISafelistEntry Include="dark:text-emerald-400" />
@@ -133,6 +136,11 @@
     <ShellUISafelistEntry Include="data-[state=open]:text-muted-foreground" />
     <ShellUISafelistEntry Include="data-[state=open]:zoom-in-95" />
     <ShellUISafelistEntry Include="data-[state=selected]:bg-muted" />
+    <ShellUISafelistEntry Include="data-active:border-ring" />
+    <ShellUISafelistEntry Include="data-active:ring-2" />
+    <ShellUISafelistEntry Include="data-active:ring-offset-2" />
+    <ShellUISafelistEntry Include="data-active:ring-ring" />
+    <ShellUISafelistEntry Include="data-mobile-open:block" />
     <ShellUISafelistEntry Include="disabled:cursor-not-allowed" />
     <ShellUISafelistEntry Include="disabled:opacity-40" />
     <ShellUISafelistEntry Include="disabled:opacity-50" />
@@ -199,7 +207,6 @@
     <ShellUISafelistEntry Include="focus:bg-accent" />
     <ShellUISafelistEntry Include="focus:bg-destructive/10" />
     <ShellUISafelistEntry Include="focus:bg-primary" />
-    <ShellUISafelistEntry Include="focus:border-ring" />
     <ShellUISafelistEntry Include="focus:outline-none" />
     <ShellUISafelistEntry Include="focus:ring-1" />
     <ShellUISafelistEntry Include="focus:ring-2" />
@@ -247,6 +254,8 @@
     <ShellUISafelistEntry Include="group-data-[variant=floating]:border-sidebar-border" />
     <ShellUISafelistEntry Include="group-data-[variant=floating]:rounded-lg" />
     <ShellUISafelistEntry Include="group-data-[variant=floating]:shadow" />
+    <ShellUISafelistEntry Include="group-data-copied/copy:block" />
+    <ShellUISafelistEntry Include="group-data-copied/copy:hidden" />
     <ShellUISafelistEntry Include="group-first:top-3.5" />
     <ShellUISafelistEntry Include="group-focus-within/menu-item:opacity-100" />
     <ShellUISafelistEntry Include="group-hover/menu-item:opacity-100" />
@@ -255,6 +264,7 @@
     <ShellUISafelistEntry Include="group-last:bottom-auto" />
     <ShellUISafelistEntry Include="group-last:h-3.5" />
     <ShellUISafelistEntry Include="group-only:hidden" />
+    <ShellUISafelistEntry Include="group/copy" />
     <ShellUISafelistEntry Include="group/menu-item" />
     <ShellUISafelistEntry Include="group/sidebar-wrapper" />
     <ShellUISafelistEntry Include="h-1.5" />
@@ -340,6 +350,10 @@
     <ShellUISafelistEntry Include="max-h-[90vh]" />
     <ShellUISafelistEntry Include="max-h-[min(360px,55vh)]" />
     <ShellUISafelistEntry Include="max-h-screen" />
+    <ShellUISafelistEntry Include="max-md:group-data-mobile-open:block" />
+    <ShellUISafelistEntry Include="max-md:group-data-mobile-open:flex" />
+    <ShellUISafelistEntry Include="max-md:group-data-mobile-open:z-50" />
+    <ShellUISafelistEntry Include="max-md:hidden" />
     <ShellUISafelistEntry Include="max-w-[80%]" />
     <ShellUISafelistEntry Include="max-w-[90vw]" />
     <ShellUISafelistEntry Include="max-w-full" />
@@ -490,7 +504,6 @@
     <ShellUISafelistEntry Include="ring-offset-2" />
     <ShellUISafelistEntry Include="ring-offset-background" />
     <ShellUISafelistEntry Include="ring-primary/20" />
-    <ShellUISafelistEntry Include="ring-ring" />
     <ShellUISafelistEntry Include="ring-sidebar-ring" />
     <ShellUISafelistEntry Include="rotate-180" />
     <ShellUISafelistEntry Include="rotate-90" />

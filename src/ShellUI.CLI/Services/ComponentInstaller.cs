@@ -8,7 +8,8 @@ namespace ShellUI.CLI.Services;
 
 public class ComponentInstaller
 {
-    private const string ShellUiJsSidebarApiMarker = "initSidebar: function (handle, dotNetRef)";
+    // In the newest shellui.js only. A file without it is too old for the components and gets replaced; move it on when they need a newer one.
+    internal const string ShellUiJsMarker = "window.ShellUI._staticPages = true";
 
     public static async Task<bool> InstallComponents(string[] components, bool force, LayoutSwitch layoutSwitch = LayoutSwitch.Ask, string[]? except = null)
     {
@@ -244,18 +245,18 @@ public class ComponentInstaller
         if (File.Exists(componentPath) && !force)
         {
             if (componentName.Equals("shellui-js", StringComparison.OrdinalIgnoreCase) &&
-                !File.ReadAllText(componentPath).Contains(ShellUiJsSidebarApiMarker, StringComparison.Ordinal))
+                !File.ReadAllText(componentPath).Contains(ShellUiJsMarker, StringComparison.Ordinal))
             {
-                if (existing?.IsCustomized == true)
+                if (existing != null && (existing.IsCustomized || ComponentManager.HasLocalChanges(existing, metadata, File.ReadAllText(componentPath), null)))
                 {
-                    AnsiConsole.MarkupLine("[yellow]shellui.js is customized and does not expose the sidebar API; update it before installing Sidebar.[/]");
+                    AnsiConsole.MarkupLine("[yellow]wwwroot/shellui.js is customized and too old for this component; update it with shellui update shellui-js --force first.[/]");
                     return InstallResult.Failed;
                 }
 
                 content = content.Replace("YourProjectNamespace", projectInfo.RootNamespace);
                 File.WriteAllText(componentPath, content);
                 RecordInstalledComponent(config, metadata, componentName, resetCustomization: true, ContentHash(content));
-                AnsiConsole.MarkupLine($"[green]Updated '{componentName}'[/] [dim](added sidebar interop)[/]");
+                AnsiConsole.MarkupLine($"[green]Updated '{componentName}'[/] [dim](the component needs the newer file)[/]");
                 return InstallResult.Success;
             }
 
@@ -562,7 +563,7 @@ public class ComponentInstaller
             var basePath = Path.Combine(Directory.GetCurrentDirectory(), config.ComponentsPath);
             var shellUiPath = Path.GetFullPath(Path.Combine(basePath, metadata.FilePath));
             return File.Exists(shellUiPath) &&
-                File.ReadAllText(shellUiPath).Contains(ShellUiJsSidebarApiMarker, StringComparison.Ordinal);
+                File.ReadAllText(shellUiPath).Contains(ShellUiJsMarker, StringComparison.Ordinal);
         }
         catch
         {

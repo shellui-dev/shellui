@@ -40,16 +40,20 @@ else if (SidebarProvider?.IsMobile == true && !Inline)
 }
 else
 {
-    <div class="group peer hidden text-sidebar-foreground md:block"
+    @* On pages without interactivity shellui.js swaps each style with its data-toggled-style, and opens the sidebar on phones with data-mobile-open. *@
+    <div class="group peer hidden text-sidebar-foreground data-mobile-open:block md:block"
          data-state="@state"
          data-collapsible="@collapsibleAttr"
+         data-collapsible-mode="@Collapsible.ToString().ToLowerInvariant()"
          data-variant="@variantValue"
          data-side="@sideValue">
 
         <!-- Reserves the sidebar width in the flex layout -->
-        <div class="@GapClass" style="@GapStyle"></div>
+        <div class="@GapClass" style="@GapStyle(isCollapsed)" data-toggled-style="@GapStyle(!isCollapsed)"></div>
 
-        <div class="@FixedClass" style="@FixedStyle" @attributes="AdditionalAttributes">
+        <div data-sidebar="backdrop" class="fixed inset-0 z-50 hidden bg-black/80 max-md:group-data-mobile-open:block"></div>
+
+        <div class="@FixedClass" style="@FixedStyle(isCollapsed)" data-toggled-style="@FixedStyle(!isCollapsed)" @attributes="AdditionalAttributes">
             <div data-sidebar="sidebar"
                  class="flex h-full w-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow">
                 @ChildContent
@@ -75,64 +79,53 @@ else
 
     // Widths as inline CSS variables; Tailwind arbitrary values for them are unreliable
 
-    private string GapStyle
+    private string GapStyle(bool isCollapsed)
     {
-        get
-        {
-            var state = SidebarProvider?.State ?? "expanded";
-            var isCollapsed = state == "collapsed";
-
-            if (isCollapsed && Collapsible == SidebarCollapsible.Offcanvas)
-                return "width: 0;";
-            if (isCollapsed && Collapsible == SidebarCollapsible.Icon)
-                return IsFloatingOrInset
-                    ? "width: calc(var(--sidebar-width-icon) + 1rem);"
-                    : "width: var(--sidebar-width-icon);";
-            return "width: var(--sidebar-width);";
-        }
+        if (isCollapsed && Collapsible == SidebarCollapsible.Offcanvas)
+            return "width: 0;";
+        if (isCollapsed && Collapsible == SidebarCollapsible.Icon)
+            return IsFloatingOrInset
+                ? "width: calc(var(--sidebar-width-icon) + 1rem);"
+                : "width: var(--sidebar-width-icon);";
+        return "width: var(--sidebar-width);";
     }
 
-    private string FixedStyle
+    private string FixedStyle(bool isCollapsed)
     {
-        get
+        var parts = new List<string>();
+
+        if (isCollapsed && Collapsible == SidebarCollapsible.Icon)
+            parts.Add(IsFloatingOrInset
+                ? "width: calc(var(--sidebar-width-icon) + 1rem + 2px)"
+                : "width: var(--sidebar-width-icon)");
+        else
+            parts.Add("width: var(--sidebar-width)");
+
+        if (Side == SidebarSide.Left)
         {
-            var state = SidebarProvider?.State ?? "expanded";
-            var isCollapsed = state == "collapsed";
-            var parts = new List<string>();
-
-            if (isCollapsed && Collapsible == SidebarCollapsible.Icon)
-                parts.Add(IsFloatingOrInset
-                    ? "width: calc(var(--sidebar-width-icon) + 1rem + 2px)"
-                    : "width: var(--sidebar-width-icon)");
-            else
-                parts.Add("width: var(--sidebar-width)");
-
-            if (Side == SidebarSide.Left)
-            {
-                parts.Add(isCollapsed && Collapsible == SidebarCollapsible.Offcanvas
-                    ? "left: calc(var(--sidebar-width) * -1)"
-                    : "left: 0");
-            }
-            else
-            {
-                parts.Add(isCollapsed && Collapsible == SidebarCollapsible.Offcanvas
-                    ? "right: calc(var(--sidebar-width) * -1)"
-                    : "right: 0");
-            }
-
-            return string.Join("; ", parts) + ";";
+            parts.Add(isCollapsed && Collapsible == SidebarCollapsible.Offcanvas
+                ? "left: calc(var(--sidebar-width) * -1)"
+                : "left: 0");
         }
+        else
+        {
+            parts.Add(isCollapsed && Collapsible == SidebarCollapsible.Offcanvas
+                ? "right: calc(var(--sidebar-width) * -1)"
+                : "right: 0");
+        }
+
+        return string.Join("; ", parts) + ";";
     }
 
     private string GapClass => Shell.Cn(
-        "relative bg-transparent transition-[width] ease-linear duration-200",
+        "relative bg-transparent max-md:hidden transition-[width] ease-linear duration-200",
         Inline ? "h-full" : "h-svh",
         Side == SidebarSide.Right ? "rotate-180" : null
     );
 
     private string FixedClass => Shell.Cn(
         Inline ? "absolute" : "fixed",
-        "inset-y-0 z-10 hidden transition-[left,right,width] ease-linear duration-200 md:flex",
+        "inset-y-0 z-10 hidden transition-[left,right,width] ease-linear duration-200 max-md:group-data-mobile-open:z-50 max-md:group-data-mobile-open:flex md:flex",
         Inline ? "h-full" : "h-svh",
         IsFloatingOrInset ? "p-2" : null,
         !IsFloatingOrInset && Side == SidebarSide.Left ? "border-r" : null,

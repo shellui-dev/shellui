@@ -24,7 +24,6 @@
     [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
 
     private bool _isOpen;
-    private IJSObjectReference? _module;
     private DotNetObjectReference<CommandPalette>? _selfRef;
     private readonly string _handle = Guid.NewGuid().ToString("N");
     private bool _lastIsOpen;
@@ -42,13 +41,9 @@
         _selfRef = DotNetObjectReference.Create(this);
         try
         {
-            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/ShellUI.Components/shellui.js");
-            await _module.InvokeVoidAsync("registerShortcut", _handle, HotkeyChar, UseCtrl, UseMeta, UseShift, UseAlt, _selfRef);
+            await JS.InvokeVoidAsync("ShellUI.registerShortcut", _handle, HotkeyChar, UseCtrl, UseMeta, UseShift, UseAlt, _selfRef);
         }
-        catch
-        {
-            try { await JS.InvokeVoidAsync("ShellUI.registerShortcut", _handle, HotkeyChar, UseCtrl, UseMeta, UseShift, UseAlt, _selfRef); } catch { }
-        }
+        catch { }
     }
 
     [JSInvokable]
@@ -72,19 +67,7 @@
 
     public async ValueTask DisposeAsync()
     {
-        try
-        {
-            if (_module is not null)
-            {
-                await _module.InvokeVoidAsync("unregisterShortcut", _handle);
-                await _module.DisposeAsync();
-            }
-            else
-            {
-                await JS.InvokeVoidAsync("ShellUI.unregisterShortcut", _handle);
-            }
-        }
-        catch { }
+        try { await JS.InvokeVoidAsync("ShellUI.unregisterShortcut", _handle); } catch { }
         _selfRef?.Dispose();
     }
 }

@@ -419,11 +419,11 @@ public class PackageBehaviorTests
 
         Assert.Contains("\"ShellUI\"", viewer.Markup);
         Assert.Contains("2 items", viewer.Markup);
-        Assert.DoesNotContain("42", viewer.Markup);
+        Assert.DoesNotContain("42", viewer.Find("div").TextContent);
 
         viewer.FindAll("button[aria-expanded]").Single(b => b.TextContent.Contains("meta")).Click();
 
-        Assert.Contains("42", viewer.Markup);
+        Assert.Contains("42", viewer.Find("div").TextContent);
     }
 
     private static IRenderedComponent<ResizablePanelGroup> RenderPanels(BunitContext ctx, string direction, Action<double[]>? onLayout = null) =>
