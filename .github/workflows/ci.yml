@@ -181,6 +181,9 @@ jobs:
           cd "AllApp-$fw"
           shellui init --tailwind standalone --yes
           shellui add $ALL
+          # .NET 11 has a Label of its own, so <Label For> is ambiguous there.
+          echo '@page "/label"' > Components/Pages/LabelSmoke.razor
+          echo '<Label HtmlFor="email">Email</Label>' >> Components/Pages/LabelSmoke.razor
           dotnet build -c Debug
         done
 

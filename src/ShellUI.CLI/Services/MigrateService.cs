@@ -40,6 +40,7 @@ public static class MigrateService
             text => RewriteTags(text, "Pagination", tag =>
                 // @bind-CurrentPage already sets CurrentPageChanged, so a tag with both can't be renamed.
                 Regex.IsMatch(tag, @"@bind-CurrentPage\b") ? tag : Regex.Replace(tag, @"(?<=\s)OnPageChange(?=\s*=)", "CurrentPageChanged"))),
+        new("label", "Label For → HtmlFor (0.5.0)", text => RewriteTags(text, "Label", RenameLabelFor)),
     }.Concat(ClassNameAlias.Select(c => new Migration(c.Component, $"{c.Tag} ClassName → Class (0.5.0)",
         // A tag that already sets Class needs the two merged by hand; Plan reports it.
         text => RewriteTags(text, c.Tag, tag => HasParameter(tag, "Class") ? tag : RenameParameter(tag, "ClassName", "Class")))))
@@ -102,6 +103,9 @@ public static class MigrateService
         var wanted = components?.ToList() is { Count: > 0 } list
             ? Migrations.Where(m => list.Contains(m.Component, StringComparer.OrdinalIgnoreCase)).ToList()
             : Migrations.ToList();
+        // An installed Label without HtmlFor (edited, so update skipped it) would lose its for attribute.
+        var label = Path.Combine(ComponentsDirectory(root), "Label.razor");
+        var oldLabel = File.Exists(label) && !File.ReadAllText(label).Contains("HtmlFor") && wanted.RemoveAll(m => m.Component == "label") > 0;
         var checkCalendar = components?.Any() != true || components.Contains("calendar", StringComparer.OrdinalIgnoreCase);
         var aliasTags = ClassNameAlias.Where(c => wanted.Any(m => m.Component == c.Component)).Select(c => c.Tag).Distinct().ToList();
 
@@ -122,12 +126,26 @@ public static class MigrateService
             if (after != before) edits.Add(new MigrationEdit(path, before, after, applied));
             if (checkCalendar) notes.AddRange(CalendarHandlerNotes(path, after));
             notes.AddRange(ClassNameNotes(path, after, aliasTags));
+            if (oldLabel && RewriteTags(after, "Label", RenameLabelFor) != after)
+                notes.Add(new MigrationNote(path, 1, "uses <Label For>, which doesn't build on .NET 11. Your Label.razor has no HtmlFor: run shellui update label --force, then migrate again."));
         }
         return new MigrationPlan(edits, notes);
     }
 
     // The app's own sources: not the installed components (update rewrites those) or build output.
     private static IEnumerable<string> SourceFiles(string root)
+    {
+        var skip = new[] { "bin", "obj", "node_modules", ".shellui", ".git" };
+        var componentsDir = ComponentsDirectory(root) + Path.DirectorySeparatorChar;
+
+        return Directory.EnumerateFiles(root, "*.*", SearchOption.AllDirectories)
+            .Where(p => p.EndsWith(".razor", StringComparison.OrdinalIgnoreCase) || p.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
+            .Where(p => !Path.GetRelativePath(root, p).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(part => skip.Contains(part, StringComparer.OrdinalIgnoreCase)))
+            .Where(p => !Path.GetFullPath(p).StartsWith(componentsDir, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(p => p, StringComparer.Ordinal);
+    }
+
+    private static string ComponentsDirectory(string root)
     {
         var componentsPath = "Components/UI";
         var configPath = Path.Combine(root, "shellui.json");
@@ -136,14 +154,7 @@ public static class MigrateService
             try { componentsPath = JsonSerializer.Deserialize<ShellUIConfig>(File.ReadAllText(configPath))?.ComponentsPath ?? componentsPath; }
             catch (JsonException) { }
         }
-        var skip = new[] { "bin", "obj", "node_modules", ".shellui", ".git" };
-        var componentsDir = Path.GetFullPath(Path.Combine(root, componentsPath)) + Path.DirectorySeparatorChar;
-
-        return Directory.EnumerateFiles(root, "*.*", SearchOption.AllDirectories)
-            .Where(p => p.EndsWith(".razor", StringComparison.OrdinalIgnoreCase) || p.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
-            .Where(p => !Path.GetRelativePath(root, p).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(part => skip.Contains(part, StringComparer.OrdinalIgnoreCase)))
-            .Where(p => !Path.GetFullPath(p).StartsWith(componentsDir, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(p => p, StringComparer.Ordinal);
+        return Path.GetFullPath(Path.Combine(root, componentsPath));
     }
 
     // Applies rewrite to every <Name …> opening tag, scanning to the closing > outside quotes.
@@ -179,6 +190,10 @@ public static class MigrateService
     // Renames Old, OldChanged, @bind-Old and @bind-Old:after (and so on) to the new name.
     private static string RenameParameter(string tag, string oldName, string newName) =>
         Regex.Replace(tag, $@"(?<=\s)(@bind-)?{oldName}(Changed)?(?=[\s:=])", m => m.Groups[1].Value + newName + m.Groups[2].Value);
+
+    // ASP.NET Core's Label<TValue> takes a lambda in For; those tags are left alone.
+    private static string RenameLabelFor(string tag) => HasParameter(tag, "HtmlFor") || HasParameter(tag, "TValue") ? tag :
+        Regex.Replace(tag, @"(?<=\s)(?i:for)(?=\s*=(?!\s*[""']?@?[\s(]*\)\s*=>))", "HtmlFor");
 
     private static bool HasParameter(string tag, string name) => Regex.IsMatch(tag, $@"(?<=\s){name}\s*=");
 

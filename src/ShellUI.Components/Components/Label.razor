@@ -1,13 +1,18 @@
 @namespace ShellUI.Components
 
 <label 
-    for="@For"
+    for="@(HtmlFor ?? For)"
     class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
     @attributes="AdditionalAttributes">
     @ChildContent
 </label>
 
 @code {
+    // The id of the input this labels.
+    [Parameter]
+    public string? HtmlFor { get; set; }
+
+    // Same as HtmlFor. In .NET 11 apps <Label For> doesn't compile, because ASP.NET Core's own Label<TValue> also has a For.
     [Parameter]
     public string? For { get; set; }
 

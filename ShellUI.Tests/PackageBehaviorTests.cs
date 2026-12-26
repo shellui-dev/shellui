@@ -293,6 +293,15 @@ public class PackageBehaviorTests
         Assert.DoesNotContain("Saved", sonner.Markup);
     }
 
+    [Fact]
+    public void Label_RendersHtmlForAndTheOlderForAsTheForAttribute()
+    {
+        using var ctx = new BunitContext();
+        Assert.Equal("email", ctx.Render<Label>(p => p.Add(c => c.HtmlFor, "email")).Find("label").GetAttribute("for"));
+        Assert.Equal("name", ctx.Render<Label>(p => p.Add(c => c.For, "name")).Find("label").GetAttribute("for"));
+        Assert.False(ctx.Render<Label>().Find("label").HasAttribute("for"));
+    }
+
     // A negative margin only fits toasts of one height and pushes shorter ones off the screen.
     [Theory]
     [InlineData(SonnerPosition.TopCenter)]
