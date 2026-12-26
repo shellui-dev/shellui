@@ -135,6 +135,33 @@ public class MigrateTests : IDisposable
     }
 
     [Fact]
+    public void Label_RenamesForButLeavesTheFrameworksLabelAlone()
+    {
+        Page("Login.razor",
+            "<Label For=\"email\">Email</Label>\n<Label Class=\"x\" for=\"@_id\">For = you</Label>\n<Label HtmlFor=\"a\">A</Label>\n" +
+            "<Label For=\"() => Model.Email\" />\n<Label For= \"@(() => Model.Name)\" />\n<Label TValue=\"string\" For=\"_field\" />\n<FormLabel for=\"b\">B</FormLabel>");
+
+        var edit = SingleEdit("label");
+
+        Assert.Equal(
+            "<Label HtmlFor=\"email\">Email</Label>\n<Label Class=\"x\" HtmlFor=\"@_id\">For = you</Label>\n<Label HtmlFor=\"a\">A</Label>\n" +
+            "<Label For=\"() => Model.Email\" />\n<Label For= \"@(() => Model.Name)\" />\n<Label TValue=\"string\" For=\"_field\" />\n<FormLabel for=\"b\">B</FormLabel>", edit.After);
+    }
+
+    [Fact]
+    public void Label_IsLeftAndReportedWhenTheInstalledLabelHasNoHtmlFor()
+    {
+        File.WriteAllText(Path.Combine(_root, "Components", "UI", "Label.razor"), "<label for=\"@For\"></label>");
+        Page("Login.razor", "<Label For=\"email\">Email</Label>");
+        Page("Home.razor", "<Label>Name</Label>");
+
+        var plan = MigrateService.Plan(_root);
+
+        Assert.Empty(plan.Edits);
+        Assert.EndsWith("Login.razor", Assert.Single(plan.Notes).Path);
+    }
+
+    [Fact]
     public void ClassName_OnlyTouchesTheChosenComponent()
     {
         Page("Orders.razor", "<Table ClassName=\"mt-4\">\n<TableRow ClassName=\"r\" />\n</Table>");

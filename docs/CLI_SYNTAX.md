@@ -226,6 +226,7 @@ It reads the project's `.razor` and `.cs` files (not the installed components un
 | `date-picker` | `SelectedDate`, `SelectedDateChanged` and `@bind-SelectedDate` → `Value`, `ValueChanged` and `@bind-Value`, on `<DatePicker>` only (0.4.0-alpha.3) |
 | `time-picker` | the same for `<TimePicker>`'s `SelectedTime` (0.4.0-alpha.3) |
 | `pagination` | `OnPageChange` → `CurrentPageChanged`, except on a tag that already uses `@bind-CurrentPage` (0.4.0-alpha.3) |
+| `label` | `For` → `HtmlFor`, which .NET 11 apps need (0.5.0). ASP.NET Core's own `<Label For="() => …">` is left alone. If your installed `Label` has no `HtmlFor`, nothing is renamed and the pages are reported. |
 | `calendar` | Reports handlers of `Calendar.SelectedDateChanged` that take a `DateTime`; they need a `DateTime?` since 0.4.0-alpha.1. Nothing is rewritten. |
 | `checkbox`, `date-picker`, `date-range-picker`, `radio-group`, `radio-group-item`, `scroll-area`, `separator`, `skeleton`, `slider`, `switch`, `table`, `table-body`, `table-cell`, `table-head`, `table-header`, `table-row`, `time-picker`, `toast`, `tooltip` | `ClassName` → `Class` on that component's tags (0.5.0, which removes the CLI templates' deprecated `ClassName` alias). A tag that sets both is left alone and reported, to merge by hand. |
 
