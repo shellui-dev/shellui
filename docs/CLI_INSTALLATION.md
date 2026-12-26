@@ -4,8 +4,8 @@
 
 | Context | Version |
 |---|---|
-| Latest stable (recommended) | `0.4.2` |
-| Previous stable | `0.3.6`, needs the .NET 10 runtime |
+| Latest stable (recommended) | `0.5.0` |
+| Previous stable | `0.4.2` |
 | Tailwind | `4.3.2` |
 
 The tool runs on .NET 8 or later (the 0.3 line and the 0.4 prereleases need the .NET 10 runtime). The projects it sets up can target .NET 8, 9, 10 or 11.
@@ -43,7 +43,7 @@ The manifest is `.config/dotnet-tools.json` and uses the installed package versi
   "isRoot": true,
   "tools": {
     "shellui.cli": {
-      "version": "0.4.2",
+      "version": "0.5.0",
       "commands": ["shellui"]
     }
   }

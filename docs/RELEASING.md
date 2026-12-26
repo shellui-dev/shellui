@@ -69,6 +69,6 @@ Watch the **Release** workflow in the Actions tab. If it fails before **Publish 
 
 0.3 lives on `release/v0.3` and 0.4 on `release/v0.4`; neither is ever merged into `main`. For a patch: branch `fix/v0.4.N` off `release/v0.4`, cherry-pick the fixes from `main` (the release branch has no `ComponentSource`, so the CLI templates there are literal copies of the components), bump the version and add a `# ShellUI v0.4.N` section to that branch's release notes, open the pull request **into `release/v0.4`**, and tag the merge commit there. The same workflow publishes it as a stable release.
 
-Then bring the new release-notes section to `main`, and name the patch as the latest stable in `README.md`, `docs/CLI_INSTALLATION.md` and `docs/FAQ.md`. `main` keeps its own version.
+Then bring the new release-notes section to `main` and name the patch in the README's version table. If the patch is for the newest line, also name it as the latest stable in `docs/CLI_INSTALLATION.md` and `docs/FAQ.md`. `main` keeps its own version.
 
 The smoke tests in `release/v0.4`'s `ci.yml` pin the .NET 10 SDK in their temporary app folders, because the runners also have .NET 11, whose `dotnet new blazor` makes apps 0.4 doesn't support.
