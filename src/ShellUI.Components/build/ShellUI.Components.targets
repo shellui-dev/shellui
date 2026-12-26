@@ -21,6 +21,7 @@
     <ShellUISafelistEntry Include="animate-spin" />
     <ShellUISafelistEntry Include="appearance-none" />
     <ShellUISafelistEntry Include="aspect-square" />
+    <ShellUISafelistEntry Include="auto-rows-max" />
     <ShellUISafelistEntry Include="backdrop-blur" />
     <ShellUISafelistEntry Include="backdrop-blur-md" />
     <ShellUISafelistEntry Include="backdrop-blur-sm" />
@@ -89,11 +90,13 @@
     <ShellUISafelistEntry Include="border-yellow-500" />
     <ShellUISafelistEntry Include="bottom-0" />
     <ShellUISafelistEntry Include="bottom-4" />
+    <ShellUISafelistEntry Include="bottom-[var(--stack-offset)]" />
     <ShellUISafelistEntry Include="bottom-full" />
     <ShellUISafelistEntry Include="bottom-left" />
     <ShellUISafelistEntry Include="bottom-right" />
     <ShellUISafelistEntry Include="break-words" />
     <ShellUISafelistEntry Include="caption-bottom" />
+    <ShellUISafelistEntry Include="col-start-1" />
     <ShellUISafelistEntry Include="cursor-col-resize" />
     <ShellUISafelistEntry Include="cursor-default" />
     <ShellUISafelistEntry Include="cursor-not-allowed" />
@@ -259,7 +262,10 @@
     <ShellUISafelistEntry Include="group-first:top-3.5" />
     <ShellUISafelistEntry Include="group-focus-within/menu-item:opacity-100" />
     <ShellUISafelistEntry Include="group-hover/menu-item:opacity-100" />
+    <ShellUISafelistEntry Include="group-hover:bottom-0" />
+    <ShellUISafelistEntry Include="group-hover:row-start-auto" />
     <ShellUISafelistEntry Include="group-hover:scale-105" />
+    <ShellUISafelistEntry Include="group-hover:top-0" />
     <ShellUISafelistEntry Include="group-label" />
     <ShellUISafelistEntry Include="group-last:bottom-auto" />
     <ShellUISafelistEntry Include="group-last:h-3.5" />
@@ -309,6 +315,7 @@
     <ShellUISafelistEntry Include="hover:bg-yellow-600" />
     <ShellUISafelistEntry Include="hover:border-border" />
     <ShellUISafelistEntry Include="hover:border-primary/50" />
+    <ShellUISafelistEntry Include="hover:gap-4" />
     <ShellUISafelistEntry Include="hover:opacity-100" />
     <ShellUISafelistEntry Include="hover:text-accent-foreground" />
     <ShellUISafelistEntry Include="hover:text-destructive" />
@@ -429,6 +436,7 @@
     <ShellUISafelistEntry Include="opacity-75" />
     <ShellUISafelistEntry Include="opacity-90" />
     <ShellUISafelistEntry Include="opacity:.12" />
+    <ShellUISafelistEntry Include="order-[var(--stack-order)]" />
     <ShellUISafelistEntry Include="origin-top-right" />
     <ShellUISafelistEntry Include="outline-none" />
     <ShellUISafelistEntry Include="overflow-auto" />
@@ -513,6 +521,7 @@
     <ShellUISafelistEntry Include="rounded-md" />
     <ShellUISafelistEntry Include="rounded-sm" />
     <ShellUISafelistEntry Include="rounded-xl" />
+    <ShellUISafelistEntry Include="row-start-1" />
     <ShellUISafelistEntry Include="scale-[1.02]" />
     <ShellUISafelistEntry Include="select-none" />
     <ShellUISafelistEntry Include="shadow-2xl" />
@@ -615,6 +624,7 @@
     <ShellUISafelistEntry Include="top-[15vh]" />
     <ShellUISafelistEntry Include="top-[1px]" />
     <ShellUISafelistEntry Include="top-[50%]" />
+    <ShellUISafelistEntry Include="top-[var(--stack-offset)]" />
     <ShellUISafelistEntry Include="top-full" />
     <ShellUISafelistEntry Include="top-right" />
     <ShellUISafelistEntry Include="touch-none" />
@@ -662,6 +672,7 @@
     <ShellUISafelistEntry Include="w-9" />
     <ShellUISafelistEntry Include="w-[100px]" />
     <ShellUISafelistEntry Include="w-[1px]" />
+    <ShellUISafelistEntry Include="w-[380px]" />
     <ShellUISafelistEntry Include="w-[70px]" />
     <ShellUISafelistEntry Include="w-[calc(100%-2rem)]" />
     <ShellUISafelistEntry Include="w-auto" />

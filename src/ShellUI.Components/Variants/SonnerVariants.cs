@@ -27,9 +27,15 @@ public static class SonnerVariants
     public static string GetContainerClasses(SonnerPosition position)
     {
         var (container, _) = PositionClasses.GetValueOrDefault(position, PositionClasses[SonnerPosition.TopCenter]);
+        return "fixed z-50 group " + container + " grid auto-rows-max max-h-screen w-[380px] gap-2 hover:gap-4 overflow-x-hidden overflow-y-auto transition-all duration-300 ease-out";
+    }
+
+    // Collapsed toasts share one grid cell, so the stack doesn't depend on their height; hovering gives each its own row.
+    public static string GetStackClasses(SonnerPosition position)
+    {
         var isTop = position is SonnerPosition.TopLeft or SonnerPosition.TopCenter or SonnerPosition.TopRight;
-        var flexDir = isTop ? "flex-col" : "flex-col-reverse";
-        return $"fixed z-50 group {container} flex {flexDir} max-h-screen w-[380px] gap-2 hover:gap-4 overflow-x-hidden overflow-y-auto transition-all duration-300 ease-out";
+        return "col-start-1 row-start-1 group-hover:row-start-auto "
+            + (isTop ? "top-[var(--stack-offset)] group-hover:top-0" : "order-[var(--stack-order)] bottom-[var(--stack-offset)] group-hover:bottom-0");
     }
 
     public static string GetToastAnimation(SonnerPosition position)

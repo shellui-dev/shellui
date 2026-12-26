@@ -18,6 +18,7 @@ animate-pulse
 animate-spin
 appearance-none
 aspect-square
+auto-rows-max
 backdrop-blur
 backdrop-blur-md
 backdrop-blur-sm
@@ -86,11 +87,13 @@ border-transparent
 border-yellow-500
 bottom-0
 bottom-4
+bottom-[var(--stack-offset)]
 bottom-full
 bottom-left
 bottom-right
 break-words
 caption-bottom
+col-start-1
 cursor-col-resize
 cursor-default
 cursor-not-allowed
@@ -256,7 +259,10 @@ group-data-copied/copy:hidden
 group-first:top-3.5
 group-focus-within/menu-item:opacity-100
 group-hover/menu-item:opacity-100
+group-hover:bottom-0
+group-hover:row-start-auto
 group-hover:scale-105
+group-hover:top-0
 group-label
 group-last:bottom-auto
 group-last:h-3.5
@@ -306,6 +312,7 @@ hover:bg-white/20
 hover:bg-yellow-600
 hover:border-border
 hover:border-primary/50
+hover:gap-4
 hover:opacity-100
 hover:text-accent-foreground
 hover:text-destructive
@@ -426,6 +433,7 @@ opacity-70
 opacity-75
 opacity-90
 opacity:.12
+order-[var(--stack-order)]
 origin-top-right
 outline-none
 overflow-auto
@@ -510,6 +518,7 @@ rounded-lg
 rounded-md
 rounded-sm
 rounded-xl
+row-start-1
 scale-[1.02]
 select-none
 shadow-2xl
@@ -612,6 +621,7 @@ top-8
 top-[15vh]
 top-[1px]
 top-[50%]
+top-[var(--stack-offset)]
 top-full
 top-right
 touch-none
@@ -659,6 +669,7 @@ w-8
 w-9
 w-[100px]
 w-[1px]
+w-[380px]
 w-[70px]
 w-[calc(100%-2rem)]
 w-auto

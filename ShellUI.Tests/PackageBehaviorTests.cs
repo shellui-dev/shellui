@@ -293,6 +293,29 @@ public class PackageBehaviorTests
         Assert.DoesNotContain("Saved", sonner.Markup);
     }
 
+    // A negative margin only fits toasts of one height and pushes shorter ones off the screen.
+    [Theory]
+    [InlineData(SonnerPosition.TopCenter)]
+    [InlineData(SonnerPosition.BottomRight)]
+    public async Task Sonner_StacksToastsInOneCell_WithoutNegativeMargins(SonnerPosition position)
+    {
+        using var ctx = new BunitContext();
+        ctx.Services.AddShellUISonner();
+        var service = ctx.Services.GetRequiredService<ShellUI.Components.Services.SonnerService>();
+        var sonner = ctx.Render<Sonner>(p => p.Add(c => c.Position, position));
+
+        for (var i = 0; i < 5; i++)
+            await sonner.InvokeAsync(() => service.Show("Saved", duration: TimeSpan.Zero));
+
+        var toasts = sonner.FindAll("div[style]");
+        Assert.Equal(5, toasts.Count);
+        Assert.All(toasts, t => Assert.Contains("row-start-1", t.ClassList));
+        Assert.DoesNotContain(toasts, t => t.ClassList.Any(c => c.StartsWith("-m")));
+        // The offset stops growing, so a long stack can't make the container scroll.
+        Assert.Contains("--stack-offset: 0px", toasts[2].GetAttribute("style"));
+        Assert.EndsWith("--stack-offset: 8px", toasts[4].GetAttribute("style"));
+    }
+
     [Fact]
     public void ContextMenuOption_Destructive_ReplacesTheAccentColours()
     {
