@@ -5,7 +5,7 @@
     <div class="relative inline-block text-left" @oncontextmenu="OnContextMenu" @oncontextmenu:preventDefault="true">
         @if (IsOpen)
         {
-            <div class="fixed inset-0 z-40" @onclick="CloseAsync" @oncontextmenu="CloseAsync" @oncontextmenu:preventDefault="true" @oncontextmenu:stopPropagation="true"></div>
+            <div class="fixed inset-0 m-0 z-40" @onclick="CloseAsync" @oncontextmenu="CloseAsync" @oncontextmenu:preventDefault="true" @oncontextmenu:stopPropagation="true"></div>
         }
         @if (UseCompositional)
         {

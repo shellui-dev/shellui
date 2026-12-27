@@ -22,7 +22,7 @@ public static class SheetVariants
 
     public static string Get(SheetSide side = SheetSide.Right, string? className = null)
     {
-        var baseClasses = "fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out animate-in duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500";
+        var baseClasses = "fixed z-50 m-0 gap-4 bg-background p-6 shadow-lg transition ease-in-out animate-in duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500";
         return Shell.Cn(baseClasses, SideClasses.GetValueOrDefault(side, SideClasses[SheetSide.Right]), className);
     }
 }

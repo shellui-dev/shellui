@@ -351,6 +351,7 @@
     <ShellUISafelistEntry Include="list-decimal" />
     <ShellUISafelistEntry Include="list-disc" />
     <ShellUISafelistEntry Include="list-none" />
+    <ShellUISafelistEntry Include="m-0" />
     <ShellUISafelistEntry Include="max-h-48" />
     <ShellUISafelistEntry Include="max-h-60" />
     <ShellUISafelistEntry Include="max-h-[300px]" />

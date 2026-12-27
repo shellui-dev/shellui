@@ -21,7 +21,7 @@ else if (SidebarProvider?.IsMobile == true && !Inline)
 {
     @if (SidebarProvider.MobileOpen)
     {
-        <div class="fixed inset-0 z-50 bg-black/80 animate-in fade-in-0"
+        <div class="fixed inset-0 m-0 z-50 bg-black/80 animate-in fade-in-0"
              @onclick="SidebarProvider.CloseMobileSidebar"></div>
 
         <div class="@Shell.Cn(
@@ -51,7 +51,7 @@ else
         <!-- Reserves the sidebar width in the flex layout -->
         <div class="@GapClass" style="@GapStyle(isCollapsed)" data-toggled-style="@GapStyle(!isCollapsed)"></div>
 
-        <div data-sidebar="backdrop" class="fixed inset-0 z-50 hidden bg-black/80 max-md:group-data-mobile-open:block"></div>
+        <div data-sidebar="backdrop" class="fixed inset-0 m-0 z-50 hidden bg-black/80 max-md:group-data-mobile-open:block"></div>
 
         <div class="@FixedClass" style="@FixedStyle(isCollapsed)" data-toggled-style="@FixedStyle(!isCollapsed)" @attributes="AdditionalAttributes">
             <div data-sidebar="sidebar"
