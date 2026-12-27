@@ -442,12 +442,26 @@ if (!window.ShellUI._staticPages) {
         return true;
     };
 
+    const togglePassword = (button) => {
+        const input = button.closest("[data-shellui-password]")?.querySelector("input");
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        button.setAttribute("aria-pressed", show);
+    };
+
     document.addEventListener("click", (e) => {
-        const target = e.target.closest?.("[data-shellui-theme-toggle], [data-shellui-copy], [data-sidebar=trigger], [data-sidebar=rail], [data-sidebar=backdrop]");
+        const target = e.target.closest?.("[data-shellui-theme-toggle], [data-shellui-copy], [data-shellui-password-toggle], [data-sidebar=trigger], [data-sidebar=rail], [data-sidebar=backdrop]");
         if (!target || target.disabled) return;
         if (target.dataset.shelluiThemeToggle !== undefined) toggleTheme();
         else if (target.dataset.shelluiCopy !== undefined) copy(target);
+        else if (target.dataset.shelluiPasswordToggle !== undefined) togglePassword(target);
         else toggleSidebar(target.closest("[data-shellui-sidebar]"));
+    }, true);
+
+    // Browsers save a password, and keep other text for autocomplete, by the type the input has when the form is sent.
+    document.addEventListener("submit", (e) => {
+        e.target.querySelectorAll("[data-shellui-password-toggle][aria-pressed=true]").forEach(togglePassword);
     }, true);
 
     document.addEventListener("keydown", (e) => {

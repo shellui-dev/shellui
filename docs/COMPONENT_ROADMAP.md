@@ -6,19 +6,19 @@
 
 ## Current inventory
 
-`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **267 entries**:
+`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **269 entries**:
 
-- **108 direct CLI targets** shown by `shellui list`
-- **159 hidden entries** for sub-components, variants, models, services, and support assets
+- **109 direct CLI targets** shown by `shellui list`
+- **160 hidden entries** for sub-components, variants, models, services, and support assets
 - **Packable projects:** `ShellUI.CLI` and `ShellUI.Components`
 
 Hidden entries are not counted as direct targets. They can still be installed recursively when a parent target declares them.
 
-### Implemented direct targets (108)
+### Implemented direct targets (109)
 
 The following categories describe the direct targets in the current registry, not a promise about future scope.
 
-- [x] **Form (28):** Button, ButtonGroup, ChatInput, Checkbox, Combobox, DataPicker, DatePicker, DateRangePicker, Field, FileUpload, Form, Input, InputGroup, InputOTP, Label, MaskedInput, MultiSelect, NumberInput, RadioGroup, Select, Slider, Switch, TagInput, Textarea, TimePicker, Toggle, ToggleGroup, TypedSelect
+- [x] **Form (29):** Button, ButtonGroup, ChatInput, Checkbox, Combobox, DataPicker, DatePicker, DateRangePicker, Field, FileUpload, Form, Input, InputGroup, InputOTP, Label, MaskedInput, MultiSelect, NumberInput, PasswordInput, RadioGroup, Select, Slider, Switch, TagInput, Textarea, TimePicker, Toggle, ToggleGroup, TypedSelect
 - [x] **Layout (21):** Accordion, AspectRatio, AuthLayout01, AuthLayout02, AuthLayout03, AuthLayout04, Breadcrumb, Card, Collapsible, Customers (`crud-01`), DashboardLayout01, DashboardLayout02, Error (`error-01`), LinkCard, Navbar, NotFound (`not-found-01`), Resizable, ScrollArea, Separator, Settings (`settings-01`), Sidebar
 - [x] **Feedback (9):** Alert, Callout, EmptyState, Loading, Progress, Skeleton, Sonner, Toast, Tooltip
 - [x] **Overlay (9):** AlertDialog, Command, CommandPalette, Dialog, Drawer, Dropdown, HoverCard, Popover, Sheet
@@ -67,6 +67,7 @@ The following categories describe the direct targets in the current registry, no
 - [x] **Menus, popovers, pickers and tooltips** stay inside the left and right of the window
 - [x] **Light theme** has a darker red, readable as text
 - [x] **`shellui init`** sets up standalone WebAssembly apps
+- [x] **PasswordInput** — password box with a show/hide button, on static pages too; the `auth` blocks add the button to the Identity pages
 
 ## Planned
 
@@ -162,7 +163,6 @@ These are unscheduled ideas. They are not current registry targets, and no date 
 
 ### Sign-in and accounts
 
-- [ ] **PasswordInput** — password box with a show/hide button, working on static pages too
 - [ ] **RecoveryCodes** — codes in a grid with Copy all, Download .txt and an "I've saved them" button
 - [ ] **DownloadButton** — saves text as a file (a data URI on static pages, a blob when interactive)
 - [ ] **Two-factor blocks** — set-up (QR code, key in groups of four, InputOTP to confirm, recovery codes) and the sign-in step, used by `init --auth Individual`

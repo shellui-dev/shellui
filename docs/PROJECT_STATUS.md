@@ -45,10 +45,10 @@ theme update
 
 ### Registry and components
 
-`ComponentRegistry` has 267 entries:
+`ComponentRegistry` has 269 entries:
 
-- 108 direct targets with `IsAvailable = true`.
-- 159 hidden entries with `IsAvailable = false`, generally installed as dependencies or assets.
+- 109 direct targets with `IsAvailable = true`.
+- 160 hidden entries with `IsAvailable = false`, generally installed as dependencies or assets.
 
 The direct-target count is the number shown by the normal public list. The hidden count is not a second public library; it represents the sub-components, variants, models, services, and assets needed to make the direct targets work.
 

@@ -97,6 +97,7 @@
     <ShellUISafelistEntry Include="break-words" />
     <ShellUISafelistEntry Include="caption-bottom" />
     <ShellUISafelistEntry Include="col-start-1" />
+    <ShellUISafelistEntry Include="current-password" />
     <ShellUISafelistEntry Include="cursor-col-resize" />
     <ShellUISafelistEntry Include="cursor-default" />
     <ShellUISafelistEntry Include="cursor-not-allowed" />
@@ -200,6 +201,7 @@
     <ShellUISafelistEntry Include="focus-visible:ring-1" />
     <ShellUISafelistEntry Include="focus-visible:ring-2" />
     <ShellUISafelistEntry Include="focus-visible:ring-destructive" />
+    <ShellUISafelistEntry Include="focus-visible:ring-inset" />
     <ShellUISafelistEntry Include="focus-visible:ring-offset-1" />
     <ShellUISafelistEntry Include="focus-visible:ring-offset-2" />
     <ShellUISafelistEntry Include="focus-visible:ring-offset-background" />
@@ -236,6 +238,8 @@
     <ShellUISafelistEntry Include="grid-cols-5" />
     <ShellUISafelistEntry Include="grid-cols-7" />
     <ShellUISafelistEntry Include="grid-rows-[0fr]" />
+    <ShellUISafelistEntry Include="group-aria-pressed/password:block" />
+    <ShellUISafelistEntry Include="group-aria-pressed/password:hidden" />
     <ShellUISafelistEntry Include="group-content" />
     <ShellUISafelistEntry Include="group-data-[collapsible=icon]:!bg-sidebar-primary" />
     <ShellUISafelistEntry Include="group-data-[collapsible=icon]:!flex" />
@@ -272,6 +276,7 @@
     <ShellUISafelistEntry Include="group-only:hidden" />
     <ShellUISafelistEntry Include="group/copy" />
     <ShellUISafelistEntry Include="group/menu-item" />
+    <ShellUISafelistEntry Include="group/password" />
     <ShellUISafelistEntry Include="group/sidebar-wrapper" />
     <ShellUISafelistEntry Include="h-1.5" />
     <ShellUISafelistEntry Include="h-1/2" />
@@ -424,6 +429,7 @@
     <ShellUISafelistEntry Include="mx-3.5" />
     <ShellUISafelistEntry Include="mx-auto" />
     <ShellUISafelistEntry Include="my-1" />
+    <ShellUISafelistEntry Include="new-password" />
     <ShellUISafelistEntry Include="not-first:pt-1" />
     <ShellUISafelistEntry Include="not-first:pt-2" />
     <ShellUISafelistEntry Include="nth-last-2:border-b-0" />
@@ -477,6 +483,7 @@
     <ShellUISafelistEntry Include="placeholder:text-muted-foreground" />
     <ShellUISafelistEntry Include="pointer-events-auto" />
     <ShellUISafelistEntry Include="pointer-events-none" />
+    <ShellUISafelistEntry Include="pr-10" />
     <ShellUISafelistEntry Include="pr-2" />
     <ShellUISafelistEntry Include="pr-2.5" />
     <ShellUISafelistEntry Include="pr-3" />

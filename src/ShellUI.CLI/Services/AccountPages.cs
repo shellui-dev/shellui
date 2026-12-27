@@ -326,6 +326,8 @@ public static class AccountPages
     private static readonly Regex TagStart = new(@"<(h[1-4]|hr|p|kbd|td|a)(?=[\s/>])", RegexOptions.Compiled);
     private static readonly Regex ClassAttribute = new(@"\sclass=""", RegexOptions.Compiled);
 
+    private static readonly Regex PasswordField = new(@"^([ \t]*)(<InputText type=""password""[^>]*/>)", RegexOptions.Compiled | RegexOptions.Multiline);
+
     public record Result(List<string> Restyled, List<string> Notes);
 
     internal static string Normalize(string content, string rootNamespace)
@@ -370,6 +372,12 @@ public static class AccountPages
     {
         // Razor reads `@` in markup as code; `@@` writes a literal `@`, and Tailwind still finds the class.
         var text = StaticClass.Replace(content, m => MapClasses(m.Value).Replace("@", "@@"));
+        text = PasswordField.Replace(text, m =>
+        {
+            var (indent, newline) = (m.Groups[1].Value, content.Contains("\r\n") ? "\r\n" : "\n");
+            var field = ClassAttribute.Replace(m.Groups[2].Value, c => $"{c.Value}pr-10 [&::-ms-reveal]:hidden ", 1);
+            return $"{indent}<div class=\"relative\" data-shellui-password>{newline}{indent}    {field}{newline}{indent}    <PasswordToggle />{newline}{indent}</div>";
+        });
         text = text
             .Replace("? \"danger\" : \"success\"", "? \"text-destructive\" : \"text-green-700 dark:text-green-400\"")
             .Replace("class=\"alert alert-@statusMessageClass\"", $"class=\"{Alert} @statusMessageClass\"");

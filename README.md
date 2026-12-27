@@ -37,7 +37,7 @@ ShellUI is pre-1.0, so APIs and generated output can still change between minor 
 ## Capabilities
 
 - The CLI commands are `init`, `add`, `list`, `remove`, `update`, `doctor` and `migrate`, plus `theme init`, `theme apply`, and `theme update`.
-- The component registry has **266 entries**: **108 direct install targets** and **158 hidden dependency entries** (267 and 159 on `main`). `list` shows direct targets; `add` resolves hidden dependencies.
+- The component registry has **266 entries**: **108 direct install targets** and **158 hidden dependency entries** (269, 109 and 160 on `main`). `list` shows direct targets; `add` resolves hidden dependencies.
 - `0.5.0` adds `markdown` (renders a model's Markdown reply safely, in the theme's styles) and `code-block` (code with a language label and a copy button), `chat-message-actions` (Copy and Regenerate under a message), `virtual-list` (a list that renders only the rows in view), `masked-input` (formats a phone number, date or card number as it's typed), file attachments in `chat-input`, whole pages with `settings-01`, `crud-01`, `not-found-01` and `error-01`, the `auth-04` sign-in layout, and .NET 11. It also removes the CLI templates' deprecated `ClassName` alias, so run `shellui migrate` after `shellui update`. See the [release notes](docs/RELEASE_NOTES.md) for the rest and how to upgrade.
 - `0.4.2` is a security patch for .NET 10: it raises `Microsoft.Extensions.Validation` to a version without CVE-2026-136568. Its CLI also restyles the sign-in pages that the latest .NET updates changed.
 - `0.4.1` fixes InputOTP paste and one-time-code autofill, keeps the dark theme across enhanced navigation, and gives focus rings the right offset colour in dark mode.
