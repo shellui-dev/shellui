@@ -74,7 +74,7 @@
                             {
                                 <td class="p-4 align-middle [&:has([role=checkbox])]:pr-0">
                                     <div class="relative">
-                                        <button class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                                        <button type="button" aria-label="Row actions" class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8"
                                                 @onclick="() => ToggleActionsDropdown(item)"
                                                 @onclick:stopPropagation="true">
                                             <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -87,7 +87,7 @@
                                                      @onclick:stopPropagation="true">
                                                     @foreach (var action in RowActions)
                                                     {
-                                                        <button class="relative flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                                                        <button type="button" class="relative flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                                                                 @onclick="() => { action.Action(item); CloseActionsDropdown(); }">
                                                             @action.Label
                                                         </button>
@@ -146,13 +146,13 @@
                     Page @_currentPage of @_totalPages
                 </div>
                 <div class="flex items-center space-x-2">
-                    <button
+                    <button type="button"
                         class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-3 whitespace-nowrap"
                         disabled="@(_currentPage <= 1)"
                         @onclick="OnPreviousPage">
                         Previous
                     </button>
-                    <button
+                    <button type="button"
                         class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-3 whitespace-nowrap"
                         disabled="@(_currentPage >= _totalPages)"
                         @onclick="OnNextPage">

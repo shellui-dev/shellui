@@ -3,7 +3,8 @@
 
 <div class="p-3">
     <div class="flex items-center justify-between mb-4">
-        <button
+        <button type="button"
+            aria-label="Previous month"
             @onclick="PreviousMonth"
             class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-7 w-7">
             <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -15,7 +16,8 @@
             @_currentMonth.ToString("MMMM yyyy", CultureInfo.CurrentCulture)
         </h2>
 
-        <button
+        <button type="button"
+            aria-label="Next month"
             @onclick="NextMonth"
             class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-7 w-7">
             <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -44,7 +46,7 @@
             var isToday = date.Date == DateTime.Today;
             var isDisabled = (MinDate.HasValue && date < MinDate.Value) || (MaxDate.HasValue && date > MaxDate.Value);
 
-            <button
+            <button type="button"
                 @onclick="() => SelectDate(date)"
                 disabled="@isDisabled"
                 class="@($"p-2 text-center text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 rounded-md {(isSelected ? "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground" : "")} {(isToday ? "font-semibold" : "")}")">

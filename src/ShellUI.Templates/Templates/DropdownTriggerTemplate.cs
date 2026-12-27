@@ -12,6 +12,7 @@ public static class DropdownTriggerTemplate
         Category = ComponentCategory.Overlay,
         FilePath = "DropdownTrigger.razor",
         IsAvailable = false,
+        Dependencies = new List<string> { "trigger-area" },
         Tags = new List<string> { "overlay", "dropdown", "trigger" }
     };
 

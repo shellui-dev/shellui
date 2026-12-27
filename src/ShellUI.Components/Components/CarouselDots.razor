@@ -4,7 +4,7 @@
     {
         // The click handler runs after the loop, so it needs its own copy of i.
         var index = i;
-        <button class="@($"h-2 w-2 rounded-full transition-colors {(index == CurrentSlide ? "bg-primary" : "bg-muted")}")"
+        <button type="button" aria-label="@($"Go to slide {index + 1}")" aria-current="@(index == CurrentSlide ? "true" : null)" class="@($"h-2 w-2 rounded-full transition-colors {(index == CurrentSlide ? "bg-primary" : "bg-muted")}")"
                 @onclick="() => OnDotClick.InvokeAsync(index)">
         </button>
     }

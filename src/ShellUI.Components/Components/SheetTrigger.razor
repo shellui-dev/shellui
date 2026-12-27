@@ -1,8 +1,8 @@
 @namespace ShellUI.Components
 
-<div @onclick="Open" role="button" tabindex="0" @onkeydown="HandleKeyDown" @attributes="AdditionalAttributes">
+<TriggerArea OnActivate="Open" Expanded="@(Parent?.Open == true)" AdditionalAttributes="AdditionalAttributes">
     @ChildContent
-</div>
+</TriggerArea>
 
 @code {
     [CascadingParameter] private Sheet? Parent { get; set; }
@@ -13,10 +13,5 @@
     private async Task Open()
     {
         if (Parent != null) await Parent.SetOpen(true);
-    }
-
-    private async Task HandleKeyDown(KeyboardEventArgs e)
-    {
-        if ((e.Key == "Enter" || e.Key == " ") && Parent != null) await Parent.SetOpen(true);
     }
 }

@@ -4,9 +4,9 @@
 
 ## Registry snapshot
 
-- **266** total registry entries
+- **267** total registry entries
 - **108** direct CLI targets (`IsAvailable = true`)
-- **158** hidden entries (`IsAvailable = false`)
+- **159** hidden entries (`IsAvailable = false`)
 - `shellui list` displays the 108 direct targets; hidden sub-components, variants, models, services, and support assets are omitted from the public list.
 
 `Dependencies` contains registry-declared source/template dependencies. `NuGetDependencies` is separate and is used by the installer to add package references. A relationship visible in rendered markup is not automatically a registry dependency, so do not infer a dependency graph from component names or visual composition.
@@ -96,7 +96,7 @@ Several entries are deliberately hidden from `shellui list` while remaining part
 - `button-variants` is hidden and is required by `button`.
 - `card-header`, `card-title`, `card-description`, `card-content`, and `card-footer` are hidden card sub-components, not independent public card targets.
 - `shell` is a hidden utility installed during `shellui init` and used by the sidebar graph.
-- `shellui-js` is a hidden JavaScript support asset. It is used by `copy-button`, `file-upload`, `input-otp`, `masked-input`, `theme-toggle`, `command-palette`, `resizable`, and the hidden `sidebar-provider`; it is not a standalone public component.
+- `shellui-js` is a hidden JavaScript support asset. It is used by `copy-button`, `file-upload`, `input-otp`, `masked-input`, `theme-toggle`, `command-palette`, `resizable`, the hidden `trigger-area` (behind the dialog, alert dialog, sheet, drawer, dropdown, popover and collapsible triggers), and the hidden `sidebar-provider`; it is not a standalone public component.
 - `data-table-models`, `chart-variants`, `chart-styles`, `context-menu-models`, and similar entries are hidden support templates used by their registered parents.
 
 A hidden entry can have an empty `Dependencies` list while still being required by a parent. For example, the metadata for `shellui-js` describes the asset itself; it does not turn every component that uses the asset into a dependency of the asset.

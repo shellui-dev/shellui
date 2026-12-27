@@ -12,16 +12,16 @@
 else if (Open)
 {
     <div class="fixed inset-0 z-50 bg-black/80 animate-in fade-in-0" @onclick="Close"></div>
-    <div @ref="_panel" tabindex="-1" role="dialog" aria-modal="true" @onkeydown="OnPanelKeyDownAsync" class="outline-none @DrawerVariants.Get(Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
+    <div @ref="_panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="@(string.IsNullOrEmpty(Title) ? null : TitleId)" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : DescriptionId)" @onkeydown="OnPanelKeyDownAsync" class="outline-none @DrawerVariants.Get(Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
             <div class="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted"></div>
             <div class="grid gap-1.5 p-4 text-center sm:text-left">
                 @if (!string.IsNullOrEmpty(Title))
                 {
-                    <h2 class="text-lg font-semibold leading-none tracking-tight">@Title</h2>
+                    <h2 id="@TitleId" class="text-lg font-semibold leading-none tracking-tight">@Title</h2>
                 }
                 @if (!string.IsNullOrEmpty(Description))
                 {
-                    <p class="text-sm text-muted-foreground">@Description</p>
+                    <p id="@DescriptionId" class="text-sm text-muted-foreground">@Description</p>
                 }
             </div>
             <div class="p-4">@ChildContent</div>
@@ -32,6 +32,10 @@ else if (Open)
 }
 
 @code {
+    // The panel is named by the title and described by the description.
+    internal string TitleId { get; } = $"drawer-title-{Guid.NewGuid():N}";
+    internal string DescriptionId { get; } = $"drawer-description-{Guid.NewGuid():N}";
+
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
     [Parameter] public string? Title { get; set; }

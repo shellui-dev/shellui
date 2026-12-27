@@ -15,6 +15,7 @@
             @if (AllowClear && (StartDate.HasValue || EndDate.HasValue))
             {
                 <button type="button"
+                        aria-label="Clear dates"
                         @onclick="ClearRange"
                         @onclick:stopPropagation="true"
                         class="p-0.5 hover:bg-accent rounded transition-colors">
@@ -33,13 +34,13 @@
     {
         <div class="absolute z-50 mt-1 w-max rounded-md border bg-popover p-3 text-popover-foreground shadow-md">
             <div class="flex items-center justify-between mb-2">
-                <button type="button" @onclick="PreviousMonth" class="p-1 hover:bg-accent rounded">
+                <button type="button" aria-label="Previous month" @onclick="PreviousMonth" class="p-1 hover:bg-accent rounded">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
                 <div class="text-sm font-semibold">@_currentMonth.ToString("MMMM yyyy")</div>
-                <button type="button" @onclick="NextMonth" class="p-1 hover:bg-accent rounded">
+                <button type="button" aria-label="Next month" @onclick="NextMonth" class="p-1 hover:bg-accent rounded">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>

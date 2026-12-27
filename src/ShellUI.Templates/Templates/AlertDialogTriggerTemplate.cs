@@ -12,6 +12,7 @@ public class AlertDialogTriggerTemplate
         Category = ComponentCategory.Overlay,
         FilePath = "AlertDialogTrigger.razor",
         IsAvailable = false,
+        Dependencies = new List<string> { "trigger-area" },
         Tags = new List<string> { "overlay", "alert-dialog", "trigger" }
     };
 

@@ -6,10 +6,10 @@
 
 ## Current inventory
 
-`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **266 entries**:
+`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **267 entries**:
 
 - **108 direct CLI targets** shown by `shellui list`
-- **158 hidden entries** for sub-components, variants, models, services, and support assets
+- **159 hidden entries** for sub-components, variants, models, services, and support assets
 - **Packable projects:** `ShellUI.CLI` and `ShellUI.Components`
 
 Hidden entries are not counted as direct targets. They can still be installed recursively when a parent target declares them.
@@ -58,6 +58,11 @@ The following categories describe the direct targets in the current registry, no
 - [x] **Static SSR pages** — InputOTP, CopyButton, ThemeToggle and the Sidebar (trigger, rail, Ctrl/Cmd+B, phone menu) work on pages without interactivity, such as Identity's `Account/` pages, and InputOTP posts its value with the form
 - [x] **Page blocks** — `settings-01`, `crud-01`, `not-found-01` and `error-01` install whole pages into the app's pages folder; the last two replace the template's pages if you haven't edited them
 - [x] **auth-04** — sign-in and sign-up pages as a wide card with the form beside a brand panel
+
+### On `main` after 0.5.0
+
+- [x] **Keyboard and screen readers** — the overlay, menu and Collapsible triggers open with Enter and Space and take one Tab stop; Tooltip and HoverCard show on focus; FileUpload takes focus; dialogs, sheets and drawers are named by their title; icon buttons have names
+- [x] **Collapsible** opens without `@bind-IsOpen`
 
 ## Planned
 

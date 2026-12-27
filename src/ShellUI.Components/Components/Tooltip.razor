@@ -3,12 +3,15 @@
 <div class="@Shell.Cn("relative inline-block", Class)" 
      @onmouseenter="Show" 
      @onmouseleave="Hide"
+     @onfocusin="Show"
+     @onfocusout="Hide"
+     @onkeydown="HandleKeyDown"
      @attributes="AdditionalAttributes">
     @Trigger
     
     @if (_isVisible)
     {
-        <div class="@Shell.Cn("absolute z-50 overflow-hidden rounded-md border border-border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95", GetPlacementClass())">
+        <div role="tooltip" class="@Shell.Cn("absolute z-50 overflow-hidden rounded-md border border-border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95", GetPlacementClass())">
             @Content
         </div>
     }
@@ -26,6 +29,7 @@
     
     private void Show() => _isVisible = true;
     private void Hide() => _isVisible = false;
+    private void HandleKeyDown(KeyboardEventArgs e) { if (e.Key == "Escape") Hide(); }
     
     private string GetPlacementClass() => Placement switch
     {

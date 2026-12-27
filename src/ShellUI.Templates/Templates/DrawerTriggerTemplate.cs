@@ -12,7 +12,7 @@ public class DrawerTriggerTemplate
         Category = ComponentCategory.Overlay,
         FilePath = "DrawerTrigger.razor",
         IsAvailable = false,
-        Dependencies = new List<string>(),
+        Dependencies = new List<string> { "trigger-area" },
         Tags = new List<string> { "overlay", "drawer", "trigger" }
     };
 

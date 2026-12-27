@@ -459,6 +459,9 @@ peer-data-[active=true]/menu-button:text-sidebar-accent-foreground
 peer-data-[variant=inset]:min-h-[calc(100svh-1rem)]
 peer-disabled:cursor-not-allowed
 peer-disabled:opacity-70
+peer-focus-visible:ring-2
+peer-focus-visible:ring-offset-2
+peer-focus-visible:ring-ring
 peer-hover/menu-button:text-sidebar-accent-foreground
 peer/menu-button
 pl-2

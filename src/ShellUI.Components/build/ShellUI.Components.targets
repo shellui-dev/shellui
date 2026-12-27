@@ -462,6 +462,9 @@
     <ShellUISafelistEntry Include="peer-data-[variant=inset]:min-h-[calc(100svh-1rem)]" />
     <ShellUISafelistEntry Include="peer-disabled:cursor-not-allowed" />
     <ShellUISafelistEntry Include="peer-disabled:opacity-70" />
+    <ShellUISafelistEntry Include="peer-focus-visible:ring-2" />
+    <ShellUISafelistEntry Include="peer-focus-visible:ring-offset-2" />
+    <ShellUISafelistEntry Include="peer-focus-visible:ring-ring" />
     <ShellUISafelistEntry Include="peer-hover/menu-button:text-sidebar-accent-foreground" />
     <ShellUISafelistEntry Include="peer/menu-button" />
     <ShellUISafelistEntry Include="pl-2" />

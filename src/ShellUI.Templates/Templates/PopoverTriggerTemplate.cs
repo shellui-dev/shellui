@@ -12,6 +12,7 @@ public static class PopoverTriggerTemplate
         Category = ComponentCategory.Overlay,
         FilePath = "PopoverTrigger.razor",
         IsAvailable = false,
+        Dependencies = new List<string> { "trigger-area" },
         Tags = new List<string> { "overlay", "popover", "trigger" }
     };
 
