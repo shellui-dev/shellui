@@ -54,6 +54,9 @@ public class ProjectDetector
         }
 
         var sdk = doc.Root?.Attribute("Sdk")?.Value ?? "";
+        if (sdk.Contains("BlazorWebAssembly"))
+            return ProjectType.BlazorWebAssembly;
+
         if (sdk.Contains("Web"))
             return ProjectType.BlazorServerSideRendering;
 

@@ -7,10 +7,14 @@ namespace ShellUI.CLI.Services;
 // init removes Bootstrap; unmodified sample pages get ShellUI's Tailwind classes and edited ones are only reported.
 public static class StockPages
 {
-    // `dotnet new blazor` pages for net8.0 through net11.0 across --interactivity, --all-interactive and --auth.
+    // `dotnet new blazor` pages for net8.0 through net11.0 across --interactivity, --all-interactive and --auth, and `dotnet new blazorwasm`.
     private static readonly Dictionary<string, HashSet<string>> StockHashes = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["Home.razor"] = new(StringComparer.Ordinal) { "ae4681c90c84510d13bf2a66fdb86d78d60412cfec5e611c9c226d79592229a2" },
+        ["Home.razor"] = new(StringComparer.Ordinal)
+        {
+            "ae4681c90c84510d13bf2a66fdb86d78d60412cfec5e611c9c226d79592229a2",
+            "cbfdec6d3b95e379fd99c52dd806121e400b8d4f68c20eace35f69ab39bb8d17"
+        },
         ["Counter.razor"] = new(StringComparer.Ordinal)
         {
             "38ec7d9ecc5a846bf6f089d36ccf3a254d9b88c28354f2a3c5a12a18ddce1241",
@@ -29,7 +33,11 @@ public static class StockPages
             "52e4764a2f5c9b498572848bc0898e2ac1d946d35854eaf6d4d4b89db070ad26",
             "8717f449bdea57046bd63c2adeffe07dd2c8efcd8454268ab4b71cdfebc13055",
             "05b62e3ade6c656b9ce9e759469f8c3ac91d87a1b85bc512277ca733fc8362b1",
-            "f742b46265fa614c7c845e9669a82242029f5ee64d1d30854c5e631b7afee8c7"
+            "f742b46265fa614c7c845e9669a82242029f5ee64d1d30854c5e631b7afee8c7",
+            "b88bbf2845462be4b97632d9d8ba4ca81a0f6fc33667779fc31364e4a12de09d",
+            "cb290c9cc73ff276c42df66253e144dd2bcb7a0d09604f3ff1c01010ebd72d2d",
+            "f24b20f5eda652c99a32ae7a9687c6a6d06d205efd3f07ca872562ddd5b14869",
+            "846593e4e56e96ea0bd0839c54c863299819427e6f875272a22afb8939427d0f"
         },
         ["Error.razor"] = new(StringComparer.Ordinal)
         {
