@@ -348,6 +348,7 @@ lg:space-x-8
 list-decimal
 list-disc
 list-none
+m-0
 max-h-48
 max-h-60
 max-h-[300px]

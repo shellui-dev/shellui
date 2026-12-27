@@ -52,7 +52,8 @@
     {
         if (firstRender && AutoFocus)
         {
-            try { await _input.FocusAsync(); } catch (InvalidOperationException) { }
+            // It can close before the browser gets here, and then there is nothing to focus.
+            try { await _input.FocusAsync(); } catch { }
         }
     }
 }

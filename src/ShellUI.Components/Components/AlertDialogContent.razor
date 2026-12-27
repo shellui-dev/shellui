@@ -5,8 +5,8 @@
 
 @if (Parent?.IsOpen == true)
 {
-    <div class="fixed inset-0 z-50 bg-black/80 animate-in fade-in-0"></div>
-    <div @ref="_content" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="@Parent.TitleId" aria-describedby="@Parent.DescriptionId" @onkeydown="OnKeyDownAsync" class="@Shell.Cn("outline-none fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-lg duration-200 animate-in fade-in-0 zoom-in-95 sm:rounded-lg", Class)" @attributes="AdditionalAttributes">
+    <div class="fixed inset-0 m-0 z-50 bg-black/80 animate-in fade-in-0"></div>
+    <div @ref="_content" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="@Parent.TitleId" aria-describedby="@Parent.DescriptionId" @onkeydown="OnKeyDownAsync" class="@Shell.Cn("outline-none fixed m-0 left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-lg duration-200 animate-in fade-in-0 zoom-in-95 sm:rounded-lg", Class)" @attributes="AdditionalAttributes">
         @ChildContent
     </div>
 }
@@ -36,8 +36,10 @@
         if (isOpen && !_focused)
         {
             _focused = true;
-            try { await JS.InvokeVoidAsync("ShellUI.trapFocus", _trapId, _content); _trapped = true; } catch { }
-            try { await _content.FocusAsync(); } catch (InvalidOperationException) { }
+            _trapped = true;
+            try { await JS.InvokeVoidAsync("ShellUI.trapFocus", _trapId, _content); } catch { }
+            // It can close before the browser gets here, and then there is nothing to focus.
+            try { await _content.FocusAsync(); } catch { }
         }
         else if (!isOpen)
         {
@@ -48,11 +50,13 @@
         var shouldBeLocked = Parent?.IsOpen == true;
         if (shouldBeLocked && !_isLocked)
         {
-            try { await JS.InvokeVoidAsync("ShellUI.lockBodyScroll"); _isLocked = true; } catch { }
+            _isLocked = true;
+            try { await JS.InvokeVoidAsync("ShellUI.lockBodyScroll"); } catch { }
         }
         else if (!shouldBeLocked && _isLocked)
         {
-            try { await JS.InvokeVoidAsync("ShellUI.unlockBodyScroll"); _isLocked = false; } catch { }
+            _isLocked = false;
+            try { await JS.InvokeVoidAsync("ShellUI.unlockBodyScroll"); } catch { }
         }
     }
 

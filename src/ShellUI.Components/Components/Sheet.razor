@@ -11,7 +11,7 @@
 }
 else if (Open)
 {
-    <div class="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm animate-in fade-in-0" @onclick="Close"></div>
+    <div class="fixed inset-0 m-0 z-50 bg-background/80 backdrop-blur-sm animate-in fade-in-0" @onclick="Close"></div>
     <div @ref="_panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="@(string.IsNullOrEmpty(Title) ? null : TitleId)" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : DescriptionId)" @onkeydown="OnPanelKeyDownAsync" class="outline-none @SheetVariants.Get(Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
         <div class="flex flex-col space-y-2">
             <div class="flex items-center justify-between">
@@ -86,8 +86,10 @@ else if (Open)
         if (panelOpen && !_focused)
         {
             _focused = true;
-            try { await JS.InvokeVoidAsync("ShellUI.trapFocus", _trapId, _panel); _trapped = true; } catch { }
-            try { await _panel.FocusAsync(); } catch (InvalidOperationException) { }
+            _trapped = true;
+            try { await JS.InvokeVoidAsync("ShellUI.trapFocus", _trapId, _panel); } catch { }
+            // It can close before the browser gets here, and then there is nothing to focus.
+            try { await _panel.FocusAsync(); } catch { }
         }
         else if (!panelOpen)
         {

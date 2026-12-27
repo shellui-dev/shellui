@@ -22,7 +22,7 @@ public static class DrawerVariants
 
     public static string Get(DrawerSide side = DrawerSide.Bottom, string? className = null)
     {
-        var baseClasses = "fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out animate-in";
+        var baseClasses = "fixed z-50 m-0 gap-4 bg-background p-6 shadow-lg transition ease-in-out animate-in";
         return Shell.Cn(baseClasses, SideClasses.GetValueOrDefault(side, SideClasses[DrawerSide.Bottom]), className);
     }
 }

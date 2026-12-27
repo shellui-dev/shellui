@@ -11,7 +11,7 @@
 }
 else if (IsOpen)
 {
-    <div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity duration-150 starting:opacity-0" @onclick="CloseAsync"></div>
+    <div class="fixed inset-0 m-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity duration-150 starting:opacity-0" @onclick="CloseAsync"></div>
     <div role="dialog" aria-modal="true" aria-label="Command menu"
          class="fixed left-1/2 top-[15vh] z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl transition duration-150 ease-out starting:scale-95 starting:opacity-0">
         <div class="flex items-center gap-3 border-b border-border px-4">
@@ -250,14 +250,19 @@ else if (IsOpen)
         if (_focusInput)
         {
             _focusInput = false;
-            await _input.FocusAsync();
+            // It can close before the browser gets here, and then there is nothing to focus.
+            try { await _input.FocusAsync(); } catch { }
         }
         if (_scrollToActive && _itemRefs.TryGetValue(_active, out var item))
         {
             // Focusing the row scrolls it into view without custom JS; focus then returns to the input.
             _scrollToActive = false;
-            await item.FocusAsync(preventScroll: false);
-            await _input.FocusAsync(preventScroll: true);
+            try
+            {
+                await item.FocusAsync(preventScroll: false);
+                await _input.FocusAsync(preventScroll: true);
+            }
+            catch { }
         }
     }
 }
