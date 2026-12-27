@@ -63,6 +63,10 @@ The following categories describe the direct targets in the current registry, no
 
 - [x] **Keyboard and screen readers** — the overlay, menu and Collapsible triggers open with Enter and Space and take one Tab stop; Tooltip and HoverCard show on focus; FileUpload takes focus; dialogs, sheets and drawers are named by their title; icon buttons have names
 - [x] **Collapsible** opens without `@bind-IsOpen`
+- [x] **Overlays** cover the whole window inside `space-y-*` containers, and closing one while it opens no longer ends the page
+- [x] **Menus, popovers, pickers and tooltips** stay inside the left and right of the window
+- [x] **Light theme** has a darker red, readable as text
+- [x] **`shellui init`** sets up standalone WebAssembly apps
 
 ## Planned
 

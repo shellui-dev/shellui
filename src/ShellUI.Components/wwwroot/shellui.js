@@ -326,6 +326,39 @@ if (!window.ShellUI._themeOnNavigation) {
     else listen();
 }
 
+// Menus, popovers, pickers and tooltips: one that would stick out of the left or right of the window moves back in.
+// It runs when the panel is added, before it is painted, so the panel doesn't jump.
+if (!window.ShellUI._keepInView) {
+    window.ShellUI._keepInView = true;
+    const selector = "[data-keep-in-view]";
+    const gap = 8;
+    const place = (panel) => {
+        panel.style.translate = "";
+        const parent = panel.offsetParent;
+        if (!parent) return;
+        const translate = getComputedStyle(panel).translate;
+        const [x, y = "0px"] = !translate || translate === "none" ? ["0px"] : translate.split(" ");
+        const width = panel.offsetWidth;
+        // offsetLeft leaves out the opening animation, which getBoundingClientRect would include.
+        const left = parent.getBoundingClientRect().left + parent.clientLeft + panel.offsetLeft
+            + (x.endsWith("%") ? width * parseFloat(x) / 100 : parseFloat(x));
+        const windowWidth = document.documentElement.clientWidth;
+        let shift = left + width > windowWidth ? windowWidth - gap - left - width : 0;
+        if (left + shift < 0) shift = gap - left;
+        if (shift) panel.style.translate = `calc(${x} + ${shift}px) ${y}`;
+    };
+    new MutationObserver((changes) => {
+        for (const { addedNodes } of changes) {
+            for (const node of addedNodes) {
+                if (node.nodeType !== Node.ELEMENT_NODE) continue;
+                if (node.matches(selector)) place(node);
+                node.querySelectorAll(selector).forEach(place);
+            }
+        }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener("resize", () => document.querySelectorAll(selector).forEach(place));
+}
+
 // MaskedInput: formats the text before Blazor sees the event, and keeps the caret next to the same character.
 // The component formats the same way in C#; keep the two in step.
 if (!window.ShellUI._maskedInputs) {

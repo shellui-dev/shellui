@@ -16,7 +16,7 @@
             @ChildContent
             @if (IsOpen)
             {
-                <div class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md">
+                <div data-keep-in-view class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md">
                     @foreach (var item in Items)
                     {
                         @if (item.IsSeparator)
