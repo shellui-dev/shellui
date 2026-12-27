@@ -143,7 +143,8 @@ public static class DoctorService
 
         var name = Path.GetRelativePath(root, host).Replace('\\', '/');
         var content = File.ReadAllText(host);
-        findings.Add(content.Contains("app.css", StringComparison.Ordinal)
+        // A WebAssembly app also has the template's own css/app.css, which isn't the one Tailwind builds.
+        findings.Add(Regex.IsMatch(content, host == indexHtml ? @"(?<!\bcss/)app\.css" : @"app\.css")
             ? new(DoctorSeverity.Ok, $"{name} links app.css.")
             : new(DoctorSeverity.Error, $"{name} doesn't link app.css, so components are unstyled.", "Add <link rel=\"stylesheet\" href=\"app.css\" /> to <head>."));
         findings.Add(content.Contains("shellui.js", StringComparison.Ordinal)

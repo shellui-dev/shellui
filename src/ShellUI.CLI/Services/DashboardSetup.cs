@@ -22,7 +22,7 @@ public static class DashboardSetup
 
     internal const string StockProjectName = "ShellStockProbe";
 
-    // `dotnet new blazor` for net8.0 through net11.0 across --interactivity, --all-interactive, --auth and --empty, after NormalizeStock.
+    // `dotnet new blazor` for net8.0 through net11.0 across --interactivity, --all-interactive, --auth and --empty, and `dotnet new blazorwasm`, after NormalizeStock.
     private static readonly Dictionary<string, HashSet<string>> StockHashes = new(StringComparer.OrdinalIgnoreCase)
     {
         ["MainLayout.razor"] = new(StringComparer.Ordinal)
@@ -32,14 +32,18 @@ public static class DashboardSetup
             "af6d8151880d2a7f521abe08f7c5aee59917a569ef58aac2d4653b32077daed2",
             "b3c5ef0717f18d50d12bb510a8665a6db2c00da224169816531ed4eabb02752b",
             "f444829e5638cff745e4071e6af5bbbec673cbe4fd9d8541e97632c788270d5e",
-            "ff9995ff35fcb1744a698536009d0997ae63e2641dbeb993e5153683e5d46e3c"
+            "ff9995ff35fcb1744a698536009d0997ae63e2641dbeb993e5153683e5d46e3c",
+            "e51b3802ae70517a6f45f9432eee4953f32ebbbde6f968a069b21f4e1f81a02a",
+            "b92b28c8a5d5e5fa43bf67e196d4f72c84e9637d7e90005bddcd9b0f74f389e6"
         },
         ["MainLayout.razor.css"] = new(StringComparer.Ordinal)
         {
             "0ba85a9f9b54e905e9d3859d6767c95a49a21b3492d097cf04fcdf52f5696eae",
             "210414cc64ad9c676390ddfecd53fbda3288e2d15cbf038e62bd3f568925c821",
             "936a82896c36bfebfe22868aa84e5fd3e0c0f0029f5c9c2adb9a11125b7bc6dd",
-            "fc92498e1743ce82b2fb69a2ebe2c4648c7e0adeba40417ffe1a124b9a0d1095"
+            "fc92498e1743ce82b2fb69a2ebe2c4648c7e0adeba40417ffe1a124b9a0d1095",
+            "bdbf065d7517459aa6a0c796b0adaa3c9064be5134a8799921e5c26f1d518677",
+            "baf7b9b73baf3630e6eec5649119c0c674d01b0d0dc6006b39dad94edcb41ab1"
         },
         ["NavMenu.razor"] = new(StringComparer.Ordinal)
         {
@@ -59,7 +63,9 @@ public static class DashboardSetup
             "f1001e8a60699dc5265214f84846aaefcd9794dfa2564d73875d0b39058c8a00",
             "036cffc9e34e5861b1338a2de05c1a7507654bf3adef5bcbe4435137576ee6d2",
             "6402002a1d1067487901e6692dac332d198ad5db99221cd29cc15ce75974b29f",
-            "f620745ecdb1f4bbaa001ac94d4bd885c4df58d1dfd8ce54ee29e53ff573bb0c"
+            "f620745ecdb1f4bbaa001ac94d4bd885c4df58d1dfd8ce54ee29e53ff573bb0c",
+            "8ae08dd9f376efc037c815e635d520957a00a37599d1e2af9fea922cbb5ac065",
+            "3fb6bc7850a34075a6d74726ef0b0737669f6f94045f426cdbd6add39b53b972"
         },
         ["NavMenu.razor.css"] = new(StringComparer.Ordinal)
         {
@@ -68,7 +74,10 @@ public static class DashboardSetup
             "7b623080b93bbd68c171e657f5555f4197c9537d20b92ae3254dfbc5b9eaea21",
             "9570d629a7155ae9a77bcdd856d70e4b46887391c90ebed05d5662ae35a6ead1",
             "0d8d54cab2b664da8d26385ebec858537a588b88e4177cdd7954b6172fb1c716",
-            "ca066b0248dcf93203b21d49f9c862738acd0373570be5420fb9a20f1f6c2c32"
+            "ca066b0248dcf93203b21d49f9c862738acd0373570be5420fb9a20f1f6c2c32",
+            "13871dfe06670dd0ef19e67fd9661f6c9cde5a8eb1310ef9c8e88c770622ceb0",
+            "2b01339f69babc2ebdbcf3451ce1f254edd8f3c524b444d334aefff34cfb9144",
+            "bce7b234926253c9de69f821311b3684f56d79b1a8d93397f9d64aa0644ca36a"
         },
         // .NET 11 moved the menu's close-on-click into a module next to NavMenu.razor.
         ["NavMenu.razor.js"] = new(StringComparer.Ordinal) { "764faebe013b3736be2aa3cc073dfd48fb5e419c0d045109f658ba09d040ad55" }
@@ -132,14 +141,14 @@ public static class DashboardSetup
             }
             else
             {
-                var mainLayout = Path.Combine(cwd, "Components", "Layout", "MainLayout.razor");
+                var mainLayout = Path.Combine(StockLayoutDirectory(cwd), "MainLayout.razor");
                 var replaceable = currentName.StartsWith("DashboardLayout", StringComparison.Ordinal)
                     || (currentName == "MainLayout" && IsStockFile(mainLayout));
 
                 if (replaceable || ConfirmReplace(currentName, layoutName, layoutSwitch, notes))
                 {
                     var typeRef = LayoutTypeReference(Path.GetDirectoryName(routesPath)!, cwd, projectInfo.RootNamespace, config.LayoutPath, layoutName);
-                    await File.WriteAllTextAsync(routesPath, RewriteDefaultLayout(routes, typeRef));
+                    await File.WriteAllTextAsync(routesPath, RewriteLayoutView(RewriteDefaultLayout(routes, typeRef), current, typeRef));
                     changes.Add($"{Rel(cwd, routesPath)}: default layout {currentName} → {layoutName}");
                     if (Layouts.Values.Contains(currentName))
                         RetargetLayoutDirectives(cwd, currentName, layoutName, changes);
@@ -151,7 +160,7 @@ public static class DashboardSetup
         if (usesDashboard)
         {
             await EnsureErrorUiAsync(cwd, changes);
-            RemoveStockLayout(cwd, config, layoutName, changes, notes);
+            RemoveStockLayout(cwd, config, projectInfo.RootNamespace, layoutName, changes, notes);
         }
 
         await UpdateSidebarLinksAsync(cwd, config, changes);
@@ -199,6 +208,10 @@ public static class DashboardSetup
     internal static string RewriteDefaultLayout(string routesContent, string typeRef) =>
         DefaultLayoutPattern.Replace(routesContent, m => $"DefaultLayout=\"{m.Groups[1].Value}typeof({typeRef})\"", 1);
 
+    // The .NET 8 and 9 WebAssembly templates name the layout again for the not-found page.
+    internal static string RewriteLayoutView(string routesContent, string current, string typeRef) =>
+        Regex.Replace(routesContent, $@"(<LayoutView\s+Layout=""@?typeof\(){Regex.Escape(current)}(?=\))", m => m.Groups[1].Value + typeRef);
+
     internal static string LayoutTypeReference(string routesDir, string cwd, string rootNamespace, string layoutPath, string layoutName)
     {
         string Ns(string relative)
@@ -217,10 +230,35 @@ public static class DashboardSetup
     // The project name only appears in the stock NavMenu brand link.
     private static readonly Regex BrandPattern = new(@"(<a class=""navbar-brand"" href="""">)[^<]*(</a>)", RegexOptions.Compiled);
 
+    // The WebAssembly template hides its menu on phones with Bootstrap's collapse, which in Tailwind means visibility: collapse at every width, and draws the menu button with Bootstrap's icon.
+    private const string BootstrapMenuClass = "collapseNavMenu ? \"collapse\" : null";
+    private const string TailwindMenuClass = "collapseNavMenu ? \"hidden\" : null";
+    private const string BootstrapMenuIcon = "<span class=\"navbar-toggler-icon\"></span>";
+    private const string TailwindMenuIcon = "<span class=\"block px-3 py-1 text-xl leading-none text-white\">&#9776;</span>";
+    private const string BootstrapMenuRule = "    .collapse {";
+    private const string TailwindMenuRule = "    .hidden {";
+
+    internal static bool UseTailwindMenuClass(string cwd)
+    {
+        var menu = Path.Combine(StockLayoutDirectory(cwd), "NavMenu.razor");
+        var styles = menu + ".css";
+        if (!File.Exists(menu) || !File.Exists(styles)) return false;
+
+        var (markup, css) = (File.ReadAllText(menu), File.ReadAllText(styles));
+        if (!markup.Contains(BootstrapMenuClass) || !css.Contains(BootstrapMenuRule)) return false;
+
+        File.WriteAllText(menu, markup.Replace(BootstrapMenuClass, TailwindMenuClass).Replace(BootstrapMenuIcon, TailwindMenuIcon));
+        File.WriteAllText(styles, css.Replace(BootstrapMenuRule, TailwindMenuRule));
+        return true;
+    }
+
     internal static string NormalizeStock(string content)
     {
         var text = content.TrimStart('﻿').Replace("\r\n", "\n").TrimEnd();
-        return BrandPattern.Replace(text, $"$1{StockProjectName}$2", 1);
+        return BrandPattern.Replace(text, $"$1{StockProjectName}$2", 1)
+            .Replace(TailwindMenuClass, BootstrapMenuClass)
+            .Replace(TailwindMenuIcon, BootstrapMenuIcon)
+            .Replace(TailwindMenuRule, BootstrapMenuRule);
     }
 
     internal static bool IsStockContent(string fileName, string content)
@@ -254,17 +292,39 @@ public static class DashboardSetup
         changes.Add("Components/App.razor: added the Blazor error bar (it lived in MainLayout)");
     }
 
-    private static void RemoveStockLayout(string cwd, ShellUIConfig config, string layoutName, List<string> changes, List<string> notes)
+    private static void RemoveStockLayout(string cwd, ShellUIConfig config, string rootNamespace, string layoutName, List<string> changes, List<string> notes)
     {
-        var layoutDir = Path.Combine(cwd, "Components", "Layout");
+        var layoutDir = StockLayoutDirectory(cwd);
         var mainLayout = Path.Combine(layoutDir, "MainLayout.razor");
         var sameFolder = config.LayoutPath.Replace('\\', '/').Trim('/').Equals("Components/Layout", StringComparison.OrdinalIgnoreCase);
+        var webAssembly = !layoutDir.Equals(Path.Combine(cwd, "Components", "Layout"), StringComparison.OrdinalIgnoreCase);
         if (sameFolder && IsStockFile(mainLayout))
-            RetargetLayoutDirectives(cwd, "MainLayout", layoutName, changes);
+            RetargetLayoutDirectives(cwd, "MainLayout", webAssembly ? $"global::{rootNamespace}.Components.Layout.{layoutName}" : layoutName, changes);
 
         RemoveStockGroup(cwd, layoutDir, "MainLayout", changes, notes);
         if (!File.Exists(Path.Combine(layoutDir, "MainLayout.razor")))
             RemoveStockGroup(cwd, layoutDir, "NavMenu", changes, notes);
+
+        // An @using for a namespace with nothing left in it doesn't compile.
+        var imports = Path.Combine(cwd, "_Imports.razor");
+        if (webAssembly && File.Exists(imports) && !Directory.EnumerateFiles(layoutDir, "*.razor").Any())
+        {
+            var content = File.ReadAllText(imports);
+            var updated = Regex.Replace(content, $@"^@using[ \t]+{Regex.Escape(rootNamespace)}\.Layout[ \t]*(\r?\n|\z)", "", RegexOptions.Multiline);
+            if (updated != content)
+            {
+                File.WriteAllText(imports, updated);
+                changes.Add($"_Imports.razor: removed @using {rootNamespace}.Layout");
+            }
+        }
+    }
+
+    // Standalone WebAssembly apps keep their layouts in Layout.
+    internal static string StockLayoutDirectory(string cwd)
+    {
+        var layouts = Path.Combine(cwd, "Components", "Layout");
+        var webAssembly = Path.Combine(cwd, "Layout");
+        return !File.Exists(Path.Combine(layouts, "MainLayout.razor")) && File.Exists(Path.Combine(webAssembly, "MainLayout.razor")) ? webAssembly : layouts;
     }
 
     // Pages such as the .NET 10 NotFound page pin `@layout MainLayout`.
@@ -293,13 +353,13 @@ public static class DashboardSetup
 
         if (!files.All(f => IsStockFile(f)))
         {
-            notes.Add($"Kept Components/Layout/{component}.razor because it was modified. Delete it yourself if it is no longer needed.");
+            notes.Add($"Kept {Rel(cwd, Path.Combine(layoutDir, component))}.razor because it was modified. Delete it yourself if it is no longer needed.");
             return;
         }
 
         if (IsReferencedElsewhere(cwd, component, files))
         {
-            notes.Add($"Kept Components/Layout/{component}.razor because other files still use it.");
+            notes.Add($"Kept {Rel(cwd, Path.Combine(layoutDir, component))}.razor because other files still use it.");
             return;
         }
 

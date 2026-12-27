@@ -149,7 +149,7 @@ public class InitService
                 await BootstrapHostAsync(projectInfo);
 
                 status("Restyling the template's sample pages...");
-                var pages = StockPages.Apply(Directory.GetCurrentDirectory(), new[] { config.ComponentsPath, config.LayoutPath });
+                var pages = StockPages.Apply(Directory.GetCurrentDirectory(), new[] { config.ComponentsPath, config.LayoutPath, Path.GetRelativePath(Directory.GetCurrentDirectory(), DashboardSetup.StockLayoutDirectory(Directory.GetCurrentDirectory())) });
                 if (pages.Restyled.Count > 0)
                     AnsiConsole.MarkupLine($"[green]Restyled:[/] {Markup.Escape(string.Join(", ", pages.Restyled))} [dim](Bootstrap classes → Tailwind)[/]");
                 foreach (var note in pages.Notes)
@@ -484,7 +484,7 @@ public class InitService
             return;
         }
 
-        // WASM has no render mode to patch; only the theme bootstrap and shellui.js are added.
+        // WASM has no render mode to patch; it needs the stylesheet, the theme bootstrap and shellui.js.
         var indexHtml = Path.Combine(cwd, "wwwroot", "index.html");
         if (File.Exists(indexHtml))
         {
@@ -495,6 +495,21 @@ public class InitService
                 await File.WriteAllTextAsync(indexHtml, patched);
                 AnsiConsole.MarkupLine("[green]Patched:[/] wwwroot/index.html");
             }
+
+            var templateCss = Path.Combine(cwd, "wwwroot", "css", "app.css");
+            if (File.Exists(templateCss))
+            {
+                var styles = await File.ReadAllTextAsync(templateCss);
+                var kept = RemoveTemplateStyles(styles);
+                if (kept != styles)
+                {
+                    await File.WriteAllTextAsync(templateCss, kept);
+                    AnsiConsole.MarkupLine("[green]Patched:[/] wwwroot/css/app.css [dim](removed the template's Bootstrap, font and link styles)[/]");
+                }
+            }
+
+            if (DashboardSetup.UseTailwindMenuClass(cwd))
+                AnsiConsole.MarkupLine("[green]Patched:[/] the template's NavMenu [dim](it hid the links and the menu button without Bootstrap)[/]");
             return;
         }
 
@@ -546,10 +561,13 @@ public class InitService
 }
 ";
 
+    // init deletes the template's local Bootstrap copy; CDN links are left alone.
+    private static string RemoveBootstrapLinks(string content) =>
+        Regex.Replace(content, @"^[ \t]*<link\b(?![^\r\n]*://)[^\r\n]*bootstrap[^\r\n]*\.css[^\r\n]*\r?\n", "", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+
     internal static string RewriteAppRazor(string content, bool identity = false)
     {
-        // init deletes the template's local Bootstrap copy; CDN links are left alone.
-        content = Regex.Replace(content, @"^[ \t]*<link\b(?![^\r\n]*://)[^\r\n]*bootstrap[^\r\n]*\.css[^\r\n]*\r?\n", "", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+        content = RemoveBootstrapLinks(content);
 
         var renderMode = identity ? "PageRenderMode" : "InteractiveServer";
         var beforeRenderMode = content;
@@ -588,8 +606,32 @@ public class InitService
         return content;
     }
 
+    // Rules in the WebAssembly template's css/app.css that would win over Tailwind's layers. Edited rules are kept.
+    private static readonly string[] TemplateStyles =
+    {
+        "html, body {\n    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;\n}\n",
+        "a, .btn-link {\n    color: #0071c1;\n}\n",
+        ".btn-primary {\n    color: #fff;\n    background-color: #1b6ec2;\n    border-color: #1861ac;\n}\n",
+        ".btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {\n  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;\n}\n",
+        "code {\n    color: #c02d76;\n}\n",
+        ".form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {\n    color: var(--bs-secondary-color);\n    text-align: end;\n}\n",
+        ".form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {\n    text-align: start;\n}\n",
+    };
+
+    internal static string RemoveTemplateStyles(string css)
+    {
+        var text = "\n" + css.Replace("\r\n", "\n") + "\n";
+        var kept = TemplateStyles.Aggregate(text, (current, rule) => current.Replace("\n" + rule, "\n"));
+        if (kept == text) return css;
+
+        kept = Regex.Replace(kept, @"\n{3,}", "\n\n").Trim('\n') + "\n";
+        return css.Contains("\r\n") ? kept.Replace("\n", "\r\n") : kept;
+    }
+
     internal static string RewriteWasmIndexHtml(string content)
     {
+        content = InjectStylesheetLink(RemoveBootstrapLinks(content), "app.css");
+
         if (!content.Contains("ShellUI theme bootstrap"))
         {
             const string themeScript =
@@ -608,7 +650,7 @@ public class InitService
         {
             content = Regex.Replace(
                 content,
-                @"(<script\s+src=[^>]*_framework/blazor\.webassembly\.js[^>]*>)",
+                @"(<script\s+src=[^>]*_framework/blazor\.webassembly[^>]*\.js[^>]*>)",
                 "<script src=\"shellui.js\"></script>\n    $1");
         }
 
