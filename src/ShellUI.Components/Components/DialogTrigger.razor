@@ -1,8 +1,8 @@
 @namespace ShellUI.Components
 
-<div @onclick="Toggle" @attributes="AdditionalAttributes">
+<TriggerArea OnActivate="Toggle" Expanded="@(Dialog?.Open == true)" AdditionalAttributes="AdditionalAttributes">
     @ChildContent
-</div>
+</TriggerArea>
 
 @code {
     [CascadingParameter] public Dialog? Dialog { get; set; }
@@ -12,10 +12,6 @@
 
     private async Task Toggle()
     {
-        if (Dialog != null)
-        {
-            await Dialog.SetOpen(!Dialog.Open);
-        }
+        if (Dialog != null) await Dialog.SetOpen(!Dialog.Open);
     }
 }
-

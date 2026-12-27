@@ -11,7 +11,7 @@ public static class CollapsibleTriggerTemplate
         Description = "Trigger for Collapsible component",
         Category = ComponentCategory.Layout,
         FilePath = "CollapsibleTrigger.razor",
-        Dependencies = new List<string>(),
+        Dependencies = new List<string> { "trigger-area" },
         IsAvailable = false,
         Tags = new List<string> { "layout", "collapsible", "trigger", "toggle" }
     };

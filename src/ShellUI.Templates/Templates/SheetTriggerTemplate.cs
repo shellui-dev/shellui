@@ -12,7 +12,7 @@ public class SheetTriggerTemplate
         Category = ComponentCategory.Overlay,
         FilePath = "SheetTrigger.razor",
         IsAvailable = false,
-        Dependencies = new List<string>(),
+        Dependencies = new List<string> { "trigger-area" },
         Tags = new List<string> { "overlay", "sheet", "trigger" }
     };
 

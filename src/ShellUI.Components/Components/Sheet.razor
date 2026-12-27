@@ -12,12 +12,12 @@
 else if (Open)
 {
     <div class="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm animate-in fade-in-0" @onclick="Close"></div>
-    <div @ref="_panel" tabindex="-1" role="dialog" aria-modal="true" @onkeydown="OnPanelKeyDownAsync" class="outline-none @SheetVariants.Get(Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
+    <div @ref="_panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="@(string.IsNullOrEmpty(Title) ? null : TitleId)" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : DescriptionId)" @onkeydown="OnPanelKeyDownAsync" class="outline-none @SheetVariants.Get(Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
         <div class="flex flex-col space-y-2">
             <div class="flex items-center justify-between">
                 @if (!string.IsNullOrEmpty(Title))
                 {
-                    <h2 class="text-lg font-semibold text-foreground">@Title</h2>
+                    <h2 id="@TitleId" class="text-lg font-semibold text-foreground">@Title</h2>
                 }
                 else
                 {
@@ -32,7 +32,7 @@ else if (Open)
             </div>
             @if (!string.IsNullOrEmpty(Description))
             {
-                <p class="text-sm text-muted-foreground">@Description</p>
+                <p id="@DescriptionId" class="text-sm text-muted-foreground">@Description</p>
             }
         </div>
         <div class="mt-4">@ChildContent</div>
@@ -40,6 +40,10 @@ else if (Open)
 }
 
 @code {
+    // The panel is named by the title and described by the description.
+    internal string TitleId { get; } = $"sheet-title-{Guid.NewGuid():N}";
+    internal string DescriptionId { get; } = $"sheet-description-{Guid.NewGuid():N}";
+
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
     [Parameter] public string? Title { get; set; }

@@ -1,0 +1,43 @@
+@namespace ShellUI.Components
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@* The element around a trigger's content. Text or an avatar needs it to act as a button; a Button or link inside already does. *@
+<div @ref="_element"
+     role="@(_hasControl ? null : "button")"
+     tabindex="@(_hasControl ? null : "0")"
+     aria-expanded="@(_hasControl ? null : Expanded ? "true" : "false")"
+     class="@Class"
+     @onclick="OnActivate"
+     @onkeydown="HandleKeyDown"
+     @attributes="AdditionalAttributes">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public EventCallback OnActivate { get; set; }
+    [Parameter] public bool Expanded { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private ElementReference _element;
+    private bool _hasControl;
+    private bool _scripted;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _hasControl = await JS.InvokeAsync<bool>("ShellUI.initTrigger", _element);
+            _scripted = true;
+            if (_hasControl) StateHasChanged();
+        }
+        catch { }
+    }
+
+    // Without shellui.js. The script ignores keys pressed on a button inside, which also raise a click.
+    private Task HandleKeyDown(KeyboardEventArgs e) =>
+        !_scripted && e.Key is ("Enter" or " ") ? OnActivate.InvokeAsync() : Task.CompletedTask;
+}

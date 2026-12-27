@@ -14,9 +14,11 @@
     [Parameter(CaptureUnmatchedValues = true)]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0012", Justification = "CollapsibleTrigger calls it, so the section has to re-render itself.")]
     public async Task ToggleAsync()
     {
         IsOpen = !IsOpen;
         await IsOpenChanged.InvokeAsync(IsOpen);
+        StateHasChanged();
     }
 }

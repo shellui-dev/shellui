@@ -12,7 +12,8 @@ public static class DialogTriggerTemplate
         Category = ComponentCategory.Overlay,
 
         FilePath = "DialogTrigger.razor",
-        IsAvailable = false
+        IsAvailable = false,
+        Dependencies = new List<string> { "trigger-area" }
     };
 
     public static string Content => ComponentSource.Read("Components/DialogTrigger.razor");

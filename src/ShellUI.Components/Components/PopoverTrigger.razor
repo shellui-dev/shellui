@@ -1,8 +1,8 @@
 @namespace ShellUI.Components
 
-<div @onclick="Toggle" @attributes="AdditionalAttributes" role="button" tabindex="0" @onkeydown="HandleKeyDown">
+<TriggerArea OnActivate="Toggle" Expanded="@(Parent?.IsOpen == true)" AdditionalAttributes="AdditionalAttributes">
     @ChildContent
-</div>
+</TriggerArea>
 
 @code {
     [CascadingParameter] public Popover? Parent { get; set; }
@@ -12,13 +12,6 @@
 
     private async Task Toggle()
     {
-        if (Parent != null)
-            await Parent.ToggleAsync();
-    }
-
-    private async Task HandleKeyDown(KeyboardEventArgs e)
-    {
-        if (e.Key is "Enter" or " " && Parent != null)
-            await Parent.ToggleAsync();
+        if (Parent != null) await Parent.ToggleAsync();
     }
 }

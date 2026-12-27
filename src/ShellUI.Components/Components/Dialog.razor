@@ -5,6 +5,10 @@
 </CascadingValue>
 
 @code {
+    // The panel is named by the title and described by the description.
+    internal string TitleId { get; } = $"dialog-title-{Guid.NewGuid():N}";
+    internal string DescriptionId { get; } = $"dialog-description-{Guid.NewGuid():N}";
+
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }

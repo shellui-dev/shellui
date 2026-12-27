@@ -44,6 +44,20 @@ Object.assign(window.ShellUI, {
         }
     },
 
+    // Enter and Space on a trigger's own element click it; a button or link inside handles its own keys. Returns whether there is one.
+    initTrigger: function (element) {
+        if (!element) return false;
+        if (!element._shelluiTrigger) {
+            element._shelluiTrigger = true;
+            element.addEventListener("keydown", (e) => {
+                if (e.target !== element || (e.key !== "Enter" && e.key !== " ")) return;
+                e.preventDefault();
+                if (!e.repeat) element.click();
+            });
+        }
+        return !!element.querySelector('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    },
+
     setupFileDrop: function (dropZoneId, inputElementId) {
         const dropZone = document.getElementById(dropZoneId);
         const input = document.getElementById(inputElementId);
@@ -481,6 +495,7 @@ export function addClassToDocument(className) { return window.ShellUI.addClassTo
 export function removeClassFromDocument(className) { return window.ShellUI.removeClassFromDocument(className); }
 export function observeTheme(handle, dotNetRef) { return window.ShellUI.observeTheme(handle, dotNetRef); }
 export function unobserveTheme(handle) { return window.ShellUI.unobserveTheme(handle); }
+export function initTrigger(element) { return window.ShellUI.initTrigger(element); }
 export function setupFileDrop(dropZoneId, inputElementId) { return window.ShellUI.setupFileDrop(dropZoneId, inputElementId); }
 export function registerShortcut(handle, key, ctrl, meta, shift, alt, dotNetRef) {
     return window.ShellUI.registerShortcut(handle, key, ctrl, meta, shift, alt, dotNetRef);

@@ -10,7 +10,7 @@
         }
         else
         {
-            <div @onmouseover="Show" @onmouseout="Hide">
+            <div @onmouseover="Show" @onmouseout="Hide" @onfocusin="Show" @onfocusout="Hide">
                 @ChildContent
             </div>
             @if (_isVisible)

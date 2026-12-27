@@ -3,6 +3,14 @@
 @using Microsoft.JSInterop
 
 <div class="@($"relative w-full {Class}")" @ref="containerRef" id="@_dropZoneId">
+    @* Before the label, so the label can show the input's focus ring. *@
+    <InputFile id="@_inputId"
+               @ref="fileInputRef" 
+               OnChange="HandleFileSelection" 
+               multiple="@Multiple"
+               accept="@GetAcceptString()"
+               disabled="@Disabled"
+               class="peer sr-only" />
     <label for="@_inputId" class="@GetDropZoneClasses()" 
      @ondragover="HandleDragOver" 
      @ondragleave="HandleDragLeave"
@@ -27,13 +35,6 @@
         </div>
     </label>
 
-    <InputFile id="@_inputId"
-               @ref="fileInputRef" 
-               OnChange="HandleFileSelection" 
-               multiple="@Multiple"
-               accept="@GetAcceptString()"
-               class="hidden" />
-
     @ChildContent
 </div>
 
@@ -57,7 +58,7 @@
 
     private string GetDropZoneClasses()
     {
-        var baseClasses = "block border-2 border-dashed rounded-lg p-8 cursor-pointer transition-all duration-200 border-border bg-background";
+        var baseClasses = "block border-2 border-dashed rounded-lg p-8 cursor-pointer transition-all duration-200 border-border bg-background ring-offset-background peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2";
         
         if (_isDragOver)
             baseClasses += " border-primary bg-primary/10 scale-[1.02]";

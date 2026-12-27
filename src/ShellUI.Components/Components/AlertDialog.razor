@@ -26,6 +26,10 @@ else
 }
 
 @code {
+    // The panel is named by the title and described by the description.
+    internal string TitleId { get; } = $"alert-dialog-title-{Guid.NewGuid():N}";
+    internal string DescriptionId { get; } = $"alert-dialog-description-{Guid.NewGuid():N}";
+
     [Parameter] public bool IsOpen { get; set; }
     [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
 
