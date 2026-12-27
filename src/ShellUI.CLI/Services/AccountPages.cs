@@ -326,6 +326,20 @@ public static class AccountPages
     private static readonly Regex TagStart = new(@"<(h[1-4]|hr|p|kbd|td|a)(?=[\s/>])", RegexOptions.Compiled);
     private static readonly Regex ClassAttribute = new(@"\sclass=""", RegexOptions.Compiled);
 
+    private static readonly Regex PasswordField = new(@"^([ \t]*)(<InputText type=""password""[^>]*/>)", RegexOptions.Compiled | RegexOptions.Multiline);
+
+    // Takes the label's own attributes too: on .NET 8 to 10 the two-factor page's `for` names an id that isn't there, so its label did nothing.
+    private static readonly Regex CheckboxLabel = new(@"<label[^>]*>(?=\s*<InputCheckbox\s)", RegexOptions.Compiled);
+    private static readonly Regex UnstyledCheckbox = new(@"<InputCheckbox (?![^>]*\sclass=)", RegexOptions.Compiled);
+    private static readonly Regex PasskeyButton = new(@"(<PasskeySubmit\s[^>]*\sclass="")([^""]*""[^>]*>)", RegexOptions.Compiled);
+    private static readonly Regex LoginButton = new(@"(<button type=""submit"" class="")([^""]*"">)(?=Log in</button>)", RegexOptions.Compiled);
+
+    private const string FingerprintIcon = "<path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" /><path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" /><path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" /><path d=\"M2 12a10 10 0 0 1 18-6\" /><path d=\"M2 16h.01\" /><path d=\"M21.8 16c.2-2 .131-5.354 0-6\" /><path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" /><path d=\"M8.65 22c.21-.66.45-1.32.57-2\" /><path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" />";
+    private const string LogInIcon = "<path d=\"m10 17 5-5-5-5\" /><path d=\"M15 12H3\" /><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" />";
+
+    private static string AddIcon(Regex button, string text, string paths) => button.Replace(text, m =>
+        $"{m.Groups[1].Value}gap-2 {m.Groups[2].Value}<svg class=\"size-4\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">{paths}</svg>");
+
     public record Result(List<string> Restyled, List<string> Notes);
 
     internal static string Normalize(string content, string rootNamespace)
@@ -370,6 +384,16 @@ public static class AccountPages
     {
         // Razor reads `@` in markup as code; `@@` writes a literal `@`, and Tailwind still finds the class.
         var text = StaticClass.Replace(content, m => MapClasses(m.Value).Replace("@", "@@"));
+        text = PasswordField.Replace(text, m =>
+        {
+            var (indent, newline) = (m.Groups[1].Value, content.Contains("\r\n") ? "\r\n" : "\n");
+            var field = ClassAttribute.Replace(m.Groups[2].Value, c => $"{c.Value}pr-10 [&::-ms-reveal]:hidden ", 1);
+            return $"{indent}<div class=\"relative\" data-shellui-password>{newline}{indent}    {field}{newline}{indent}    <PasswordToggle />{newline}{indent}</div>";
+        });
+        text = CheckboxLabel.Replace(text, "<label class=\"inline-flex cursor-pointer select-none items-center gap-2 py-2 text-sm font-medium leading-none\">");
+        text = UnstyledCheckbox.Replace(text, $"<InputCheckbox class=\"{ClassMap["form-check-input"]}\" ");
+        text = AddIcon(PasskeyButton, text, FingerprintIcon);
+        text = AddIcon(LoginButton, text, LogInIcon);
         text = text
             .Replace("? \"danger\" : \"success\"", "? \"text-destructive\" : \"text-green-700 dark:text-green-400\"")
             .Replace("class=\"alert alert-@statusMessageClass\"", $"class=\"{Alert} @statusMessageClass\"");

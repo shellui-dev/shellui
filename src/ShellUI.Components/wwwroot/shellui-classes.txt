@@ -94,6 +94,7 @@ bottom-right
 break-words
 caption-bottom
 col-start-1
+current-password
 cursor-col-resize
 cursor-default
 cursor-not-allowed
@@ -197,6 +198,7 @@ focus-visible:outline-none
 focus-visible:ring-1
 focus-visible:ring-2
 focus-visible:ring-destructive
+focus-visible:ring-inset
 focus-visible:ring-offset-1
 focus-visible:ring-offset-2
 focus-visible:ring-offset-background
@@ -233,6 +235,8 @@ grid-cols-3
 grid-cols-5
 grid-cols-7
 grid-rows-[0fr]
+group-aria-pressed/password:block
+group-aria-pressed/password:hidden
 group-content
 group-data-[collapsible=icon]:!bg-sidebar-primary
 group-data-[collapsible=icon]:!flex
@@ -269,6 +273,7 @@ group-last:h-3.5
 group-only:hidden
 group/copy
 group/menu-item
+group/password
 group/sidebar-wrapper
 h-1.5
 h-1/2
@@ -421,6 +426,7 @@ mx-2
 mx-3.5
 mx-auto
 my-1
+new-password
 not-first:pt-1
 not-first:pt-2
 nth-last-2:border-b-0
@@ -474,6 +480,7 @@ pl-8
 placeholder:text-muted-foreground
 pointer-events-auto
 pointer-events-none
+pr-10
 pr-2
 pr-2.5
 pr-3

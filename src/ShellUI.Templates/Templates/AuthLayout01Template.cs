@@ -12,6 +12,7 @@ public static class AuthLayout01Template
         Category = ComponentCategory.Layout,
         FilePath = "AuthLayout01.razor",
         IsLayoutBlock = true,
+        Dependencies = new List<string> { "password-toggle" },
         Tags = new List<string> { "auth", "login", "signup", "layout", "block", "card" }
     };
 
