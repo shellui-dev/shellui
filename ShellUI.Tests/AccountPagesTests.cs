@@ -59,6 +59,37 @@ public class AccountPagesTests
     }
 
     [Fact]
+    public void Restyle_CheckboxLabelIsTheClickTarget()
+    {
+        var restyled = AccountPages.Restyle("""
+            <label for="remember-machine" class="form-label">
+                <InputCheckbox @bind-Value="Input.RememberMachine" />
+                Remember this machine
+            </label>
+            <label for="Input.Email" class="form-label">Email</label>
+            """);
+
+        Assert.DoesNotContain("remember-machine", restyled);
+        Assert.Matches("<label class=\"inline-flex cursor-pointer [^\"]*\">\\s*<InputCheckbox class=\"size-4 [^\"]*\" @bind-Value=\"Input.RememberMachine\" />", restyled);
+        Assert.Contains("<label for=\"Input.Email\"", restyled);
+
+        Assert.Matches("<label class=\"inline-flex cursor-pointer [^\"]*\">\\s*<InputCheckbox @bind-Value=\"Input.RememberMe\" class=\"size-4 [^\"]*\" />", AccountPages.Restyle(Fixture("net8", "Pages/Login.razor")));
+    }
+
+    [Theory]
+    [InlineData("net8", "Pages/Login.razor", 1)]
+    [InlineData("net10", "Pages/Login.razor", 2)]
+    [InlineData("net11", "Pages/Login.razor", 2)]
+    [InlineData("net10.0.16", "Pages/Manage/Passkeys.razor", 1)]
+    [InlineData("net10", "Pages/ForgotPassword.razor", 0)]
+    public void Restyle_AddsIconsToLoginAndPasskeyButtons(string framework, string file, int icons)
+    {
+        var restyled = AccountPages.Restyle(Fixture(framework, file));
+
+        Assert.Equal(icons, System.Text.RegularExpressions.Regex.Matches(restyled, "class=\"gap-2 inline-flex [^>]*><svg class=\"size-4\"[^>]* aria-hidden=\"true\">").Count);
+    }
+
+    [Fact]
     public void Restyle_StatusMessageUsesThemeColors()
     {
         var restyled = AccountPages.Restyle(Fixture("net10", "Shared/StatusMessage.razor"));

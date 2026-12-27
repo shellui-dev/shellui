@@ -67,7 +67,8 @@ The following categories describe the direct targets in the current registry, no
 - [x] **Menus, popovers, pickers and tooltips** stay inside the left and right of the window
 - [x] **Light theme** has a darker red, readable as text
 - [x] **`shellui init`** sets up standalone WebAssembly apps
-- [x] **PasswordInput** — password box with a show/hide button, on static pages too; the `auth` blocks add the button to the Identity pages
+- [x] **PasswordInput** — password box with a show/hide button, on static pages too
+- [x] **Identity pages** (`auth` blocks) — a show button on password fields, icons on the login and passkey buttons, and checkbox labels that are easy to click
 
 ## Planned
 
