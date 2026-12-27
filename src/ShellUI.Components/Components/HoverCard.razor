@@ -15,7 +15,7 @@
             </div>
             @if (_isVisible)
             {
-                <div class="@Shell.Cn("absolute z-50 w-64 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-none animate-in fade-in-0 zoom-in-95", _getPositionClasses(), Class)">
+                <div data-keep-in-view class="@Shell.Cn("absolute z-50 w-64 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-md outline-none animate-in fade-in-0 zoom-in-95", _getPositionClasses(), Class)">
                     @CardContent
                 </div>
             }
