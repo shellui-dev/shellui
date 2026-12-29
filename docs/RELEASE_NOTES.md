@@ -1,5 +1,81 @@
 # ShellUI Release Notes
 
+# ShellUI v0.5.1
+
+> Mostly fixes: keyboard and screen-reader use, menus that stay on screen, overlays that cover the whole window, and `init` for standalone WebAssembly apps. There's one new component, `password-input`. Nothing to change in your pages. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
+
+## ✨ New: `password-input`
+
+A password box with a button that shows and hides what was typed. It works on static pages too, and hides the password again when the form is sent.
+
+```razor
+<Label HtmlFor="password">Password</Label>
+<PasswordInput id="password" @bind-Value="_password" />
+```
+
+`autocomplete` is `current-password`; set `new-password` on a sign-up page.
+
+**The Identity pages** from `auth-01` to `auth-04` use the same button on every password field. Their Log in and passkey buttons have icons, and the checkbox labels are easier to click. "Remember this machine" now ticks when you click its text, which did nothing in the .NET 8 to 10 templates.
+
+## ⌨️ Keyboard and screen readers
+
+- **Dropdown and Popover** didn't open with Enter or Space when the trigger held a `Button`.
+- **Dialog and Collapsible** triggers with plain text couldn't be reached with Tab.
+- **Sheet, Drawer, AlertDialog, Dropdown and Popover** triggers around a `Button` took two Tab stops. They now take one.
+- **Tooltip and HoverCard** show on focus as well as hover, and Escape hides a tooltip.
+- **FileUpload** takes focus and opens the file picker with Enter. `Disabled` now disables its input too.
+- **Dialog, AlertDialog, Sheet and Drawer** are named by their title and described by their description.
+- **Icon buttons** in Sonner, Calendar, DatePicker, DateRangePicker, Carousel and DataTable have names.
+
+## 🐛 Fixes
+
+- **Menus, popovers, pickers and tooltips** opened partly off-screen near the left or right edge of the window. They now move back in. They still open downwards at the bottom of the window.
+- **Closing a Dialog, AlertDialog, Sheet or Drawer while it was opening** could end the page on Blazor Server.
+- **Overlays inside a `space-y-*` container** stopped short of the bottom of the window.
+- **The light theme's red** was too pale to read as text. It's now darker, in buttons, badges, alerts and error messages.
+- **`shellui init` in standalone WebAssembly apps** left ShellUI unstyled, and on .NET 10 and 11 without its script. `doctor` now reports the missing stylesheet link.
+- **Collapsible** never opened without `@bind-IsOpen`.
+- **Buttons in Calendar, Carousel, DataTable and ContextMenu** submitted the form they were in.
+
+## ⬆️ Upgrading from 0.5.0
+
+**NuGet:** update `ShellUI.Components` to `0.5.1`.
+
+**CLI:** commit first, then update the tool:
+
+```bash
+dotnet tool update -g ShellUI.CLI
+```
+
+In each project:
+
+```bash
+shellui update
+dotnet build
+```
+
+`update` skips files you've edited and names them. If `shellui.js` is one of them, the keyboard and menu fixes need the new file: run `shellui update shellui-js --force`, then put your own changes back.
+
+Three things `update` doesn't change:
+
+- **The red** is in your own `wwwroot/input.css`. To get the new one, set `--destructive: oklch(0.54 0.19 23.03);` under `:root`. Leave it if you use a tweakcn theme.
+- **Identity pages you already restyled** stay as they are.
+- **A standalone WebAssembly app set up with an older version** needs `shellui init --force`. It writes `wwwroot/input.css` again, so apply your theme afterwards.
+
+Coming from 0.4? Follow the [0.5.0 upgrade steps](https://github.com/shellui-dev/shellui/releases/tag/v0.5.0) as well: 0.5.0 has breaking changes.
+
+## 📦 Installation
+
+```bash
+dotnet tool install -g ShellUI.CLI
+```
+
+```bash
+dotnet add package ShellUI.Components
+```
+
+**Full Changelog**: https://github.com/shellui-dev/shellui/compare/v0.5.0...v0.5.1
+
 # ShellUI v0.5.0
 
 > Five new components, whole-page blocks, .NET 11, and components that work on pages without interactivity. **If you use the CLI, run `shellui migrate` after `shellui update`:** the templates' old `ClassName` parameter is gone, and a leftover `ClassName` doesn't fail the build. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
