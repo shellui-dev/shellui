@@ -24,20 +24,21 @@
 
 | Channel | Version | Notes |
 |---|---|---|
-| Latest stable (recommended) | `0.5.0` | Tailwind CSS `4.3.2` |
+| Latest stable (recommended) | `0.5.1` | Tailwind CSS `4.3.2` |
 | Previous stable | `0.4.2` | Patches come from `release/v0.4` |
 | Older | `0.3.6` | Patches come from `release/v0.3` |
 
 The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9, 10 and 11. The `ShellUI.Components` NuGet package targets the same four. (The 0.4 line supports .NET 8, 9 and 10; the 0.3 line and the 0.4 prereleases need .NET 10.)
 
-This README and `docs/` describe `0.5.0`. For an older version, read the [v0.4.2](https://github.com/shellui-dev/shellui/tree/v0.4.2) or [v0.3.6](https://github.com/shellui-dev/shellui/tree/v0.3.6) docs.
+This README and `docs/` describe `0.5.1`. For an older version, read the [v0.4.2](https://github.com/shellui-dev/shellui/tree/v0.4.2) or [v0.3.6](https://github.com/shellui-dev/shellui/tree/v0.3.6) docs.
 
 ShellUI is pre-1.0, so APIs and generated output can still change between minor versions. Validate it in your target Blazor and hosting environments before relying on it.
 
 ## Capabilities
 
 - The CLI commands are `init`, `add`, `list`, `remove`, `update`, `doctor` and `migrate`, plus `theme init`, `theme apply`, and `theme update`.
-- The component registry has **266 entries**: **108 direct install targets** and **158 hidden dependency entries** (269, 109 and 160 on `main`). `list` shows direct targets; `add` resolves hidden dependencies.
+- The component registry has **269 entries**: **109 direct install targets** and **160 hidden dependency entries**. `list` shows direct targets; `add` resolves hidden dependencies.
+- `0.5.1` adds `password-input` (a password box with a show button), makes menus, dialogs and tooltips work from the keyboard, keeps menus and pickers inside the window, darkens the light theme's red so its text is readable, and sets up standalone WebAssembly apps in `init`.
 - `0.5.0` adds `markdown` (renders a model's Markdown reply safely, in the theme's styles) and `code-block` (code with a language label and a copy button), `chat-message-actions` (Copy and Regenerate under a message), `virtual-list` (a list that renders only the rows in view), `masked-input` (formats a phone number, date or card number as it's typed), file attachments in `chat-input`, whole pages with `settings-01`, `crud-01`, `not-found-01` and `error-01`, the `auth-04` sign-in layout, and .NET 11. It also removes the CLI templates' deprecated `ClassName` alias, so run `shellui migrate` after `shellui update`. See the [release notes](docs/RELEASE_NOTES.md) for the rest and how to upgrade.
 - `0.4.2` is a security patch for .NET 10: it raises `Microsoft.Extensions.Validation` to a version without CVE-2026-136568. Its CLI also restyles the sign-in pages that the latest .NET updates changed.
 - `0.4.1` fixes InputOTP paste and one-time-code autofill, keeps the dark theme across enhanced navigation, and gives focus rings the right offset colour in dark mode.

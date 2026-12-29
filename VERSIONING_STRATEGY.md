@@ -6,8 +6,8 @@ ShellUI uses one centralized version for the source templates, CLI tool, and pac
 
 | Scope | Value |
 |---|---|
-| Version on `main` | `0.5.0` in `Directory.Build.props` |
-| Latest release | `0.5.0` (previous stable `0.4.2`, from `release/v0.4`) |
+| Version on `main` | `0.5.1` in `Directory.Build.props` |
+| Latest release | `0.5.1` (previous stable `0.4.2`, from `release/v0.4`) |
 | Target framework | .NET 8 and .NET 10 (`ShellUI.Components` also .NET 9 and 11) |
 | Tailwind version | `4.3.2` |
 
@@ -19,15 +19,15 @@ The root `Directory.Build.props` supplies the version:
 
 ```xml
 <PropertyGroup>
-  <ShellUIVersion>0.5.0</ShellUIVersion>
+  <ShellUIVersion>0.5.1</ShellUIVersion>
   <ShellUIVersionSuffix></ShellUIVersionSuffix>
 </PropertyGroup>
 ```
 
 `Directory.Build.props` composes the package and assembly metadata:
 
-- `Version` is `0.5.0` with the empty suffix above; a suffix such as `alpha.1` makes it `0.5.0-alpha.1`.
-- `AssemblyVersion` and `FileVersion` use the numeric base `0.5.0`.
+- `Version` is `0.5.1` with the empty suffix above; a suffix such as `alpha.1` makes it `0.5.1-alpha.1`.
+- `AssemblyVersion` and `FileVersion` use the numeric base `0.5.1`.
 - `InformationalVersion` includes the prerelease suffix.
 - Component metadata reads the centralized properties when running from the repository. `VersionHelper` uses assembly metadata as a fallback when its repository search does not find the solution file.
 
@@ -58,7 +58,7 @@ The CLI writes the computed version into `shellui.json` for each installed entry
   "InstalledComponents": [
     {
       "Name": "button",
-      "Version": "0.5.0",
+      "Version": "0.5.1",
       "InstalledAt": "2026-01-01T00:00:00Z",
       "IsCustomized": false,
       "Hash": "3b1f9c0e7a52d84f6e2c19ab07d4e5f8c6a3b2d1e0f9a8b7c6d5e4f3a2b1c0d9"
