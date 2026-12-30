@@ -1,10 +1,11 @@
 @namespace ShellUI.Components
 
-<div class="@Shell.Cn("grid gap-1.5 p-4 text-center sm:text-left", Class)" @attributes="AdditionalAttributes">
+<div class="@Shell.Cn("grid gap-1.5 p-4", DrawerVariants.HeaderAlignment(Parent?.Side ?? DrawerSide.Bottom), Class)" @attributes="AdditionalAttributes">
     @ChildContent
 </div>
 
 @code {
+    [CascadingParameter] private Drawer? Parent { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string? Class { get; set; }
     [Parameter(CaptureUnmatchedValues = true)]

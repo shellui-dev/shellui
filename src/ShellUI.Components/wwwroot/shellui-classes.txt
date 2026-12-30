@@ -294,6 +294,7 @@ h-7
 h-8
 h-9
 h-[1px]
+h-auto
 h-full
 h-px
 h-svh
@@ -357,6 +358,7 @@ m-0
 max-h-48
 max-h-60
 max-h-[300px]
+max-h-[80vh]
 max-h-[90vh]
 max-h-[min(360px,55vh)]
 max-h-screen
@@ -524,10 +526,12 @@ ring-sidebar-ring
 rotate-180
 rotate-90
 rounded-[2px]
+rounded-b-lg
 rounded-full
 rounded-lg
 rounded-md
 rounded-sm
+rounded-t-lg
 rounded-xl
 row-start-1
 scale-[1.02]

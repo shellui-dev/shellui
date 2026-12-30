@@ -66,4 +66,37 @@ public class OverlayTests : BunitContext
             .Where(f => Regex.IsMatch(File.ReadAllText(f), @"fixed inset-0 (?!m-0)"))
             .Select(Path.GetFileName));
     }
+
+    [Theory]
+    [InlineData(DrawerSide.Top, false)]
+    [InlineData(DrawerSide.Bottom, true)]
+    [InlineData(DrawerSide.Left, false)]
+    [InlineData(DrawerSide.Right, false)]
+    public void Drawer_ShowsTheHandleOnlyAtTheBottom(DrawerSide side, bool shown)
+    {
+        var parts = Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).AddChildContent(Content<DrawerContent>()));
+        var titled = Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).Add(c => c.Title, "Goal"));
+
+        Assert.All(new[] { parts, titled }, drawer => Assert.Equal(shown ? 1 : 0, drawer.FindAll("[role=dialog] > .bg-muted").Count));
+    }
+
+    // The parts have their own padding, and the footer's mt-auto needs the panel as its flex parent.
+    [Theory]
+    [InlineData(DrawerSide.Bottom, true)]
+    [InlineData(DrawerSide.Right, false)]
+    public void Drawer_LaysOutItsPartsDirectlyInAPanelWithoutPadding(DrawerSide side, bool centered)
+    {
+        var drawer = Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).AddChildContent<DrawerContent>(content => content
+            .Add(c => c.ChildContent, b =>
+            {
+                Content<DrawerHeader>()(b);
+                Content<DrawerFooter>()(b);
+            })));
+        var panel = drawer.Find("[role=dialog]");
+
+        Assert.Contains("flex-col", panel.ClassList);
+        Assert.DoesNotContain(panel.ClassList, c => c.StartsWith("p-"));
+        Assert.Equal(panel, drawer.Find(".mt-auto").ParentElement);
+        Assert.Equal(centered, drawer.Find("[role=dialog] > .grid").ClassList.Contains("text-center"));
+    }
 }
