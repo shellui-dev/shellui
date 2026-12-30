@@ -69,19 +69,6 @@ public class OverlayTests : BunitContext
     }
 
     [Theory]
-    [InlineData(DrawerSide.Top, false)]
-    [InlineData(DrawerSide.Bottom, true)]
-    [InlineData(DrawerSide.Left, false)]
-    [InlineData(DrawerSide.Right, false)]
-    public void Drawer_ShowsTheHandleOnlyAtTheBottom(DrawerSide side, bool shown)
-    {
-        var parts = Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).AddChildContent(Content<DrawerContent>()));
-        var titled = Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).Add(c => c.Title, "Goal"));
-
-        Assert.All(new[] { parts, titled }, drawer => Assert.Equal(shown ? 1 : 0, drawer.FindAll("[role=dialog] > .bg-muted").Count));
-    }
-
-    [Theory]
     [InlineData(DrawerSide.Bottom)]
     [InlineData(DrawerSide.Left)]
     public void Drawer_CanBeDraggedTowardsItsSide(DrawerSide side)

@@ -7,10 +7,6 @@
 {
     <div @ref="_overlay" class="fixed inset-0 m-0 z-50 bg-black/80 animate-in fade-in-0" @onclick="Close"></div>
     <div @ref="_content" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="@Parent.TitleId" aria-describedby="@Parent.DescriptionId" @onkeydown="OnKeyDownAsync" class="outline-none @DrawerVariants.Get(Parent.Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
-        @if (Parent.Side == DrawerSide.Bottom)
-        {
-            <div class="mx-auto mt-4 h-2 w-[100px] shrink-0 rounded-full bg-muted"></div>
-        }
         @ChildContent
     </div>
 }
