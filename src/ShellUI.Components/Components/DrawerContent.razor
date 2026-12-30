@@ -5,7 +5,7 @@
 
 @if (Parent?.Open == true)
 {
-    <div class="fixed inset-0 m-0 z-50 bg-black/80 animate-in fade-in-0" @onclick="Close"></div>
+    <div @ref="_overlay" class="fixed inset-0 m-0 z-50 bg-black/80 animate-in fade-in-0" @onclick="Close"></div>
     <div @ref="_content" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="@Parent.TitleId" aria-describedby="@Parent.DescriptionId" @onkeydown="OnKeyDownAsync" class="outline-none @DrawerVariants.Get(Parent.Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
         @if (Parent.Side == DrawerSide.Bottom)
         {
@@ -25,6 +25,7 @@
     private bool _isLocked;
     private bool _focused;
     private ElementReference _content;
+    private ElementReference _overlay;
     private readonly string _trapId = Guid.NewGuid().ToString("N");
     private bool _trapped;
 
@@ -46,6 +47,7 @@
             _focused = true;
             _trapped = true;
             try { await JS.InvokeVoidAsync("ShellUI.trapFocus", _trapId, _content); } catch { }
+            try { await JS.InvokeVoidAsync("ShellUI.initDrawerDrag", _content, _overlay, Parent!.Side.ToString()); } catch { }
             // It can close before the browser gets here, and then there is nothing to focus.
             try { await _content.FocusAsync(); } catch { }
         }

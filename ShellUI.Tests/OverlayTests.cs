@@ -3,6 +3,7 @@ using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using ShellUI.Components;
+using ShellUI.Templates;
 
 namespace ShellUI.Tests;
 
@@ -78,6 +79,18 @@ public class OverlayTests : BunitContext
         var titled = Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).Add(c => c.Title, "Goal"));
 
         Assert.All(new[] { parts, titled }, drawer => Assert.Equal(shown ? 1 : 0, drawer.FindAll("[role=dialog] > .bg-muted").Count));
+    }
+
+    [Theory]
+    [InlineData(DrawerSide.Bottom)]
+    [InlineData(DrawerSide.Left)]
+    public void Drawer_CanBeDraggedTowardsItsSide(DrawerSide side)
+    {
+        Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).AddChildContent(Content<DrawerContent>()));
+        Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).Add(c => c.Title, "Goal"));
+
+        Assert.All(JSInterop.VerifyInvoke("ShellUI.initDrawerDrag", 2), call => Assert.Equal(side.ToString(), call.Arguments[2]));
+        Assert.Contains("initDrawerDrag: function (panel, overlay, side)", ComponentRegistry.GetComponentContent("shellui-js"));
     }
 
     // The parts have their own padding, and the footer's mt-auto needs the panel as its flex parent.
