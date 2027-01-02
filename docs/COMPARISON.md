@@ -18,7 +18,7 @@ The direct-target count is the number users invoke with `shellui add`. It is not
 |---|---|---|---|---|---|---|
 | Distribution | CLI source-copy workflow; `ShellUI.Components` is packable | NuGet package | NuGet package | NuGet package | NuGet package | NuGet package |
 | CSS model | Tailwind CSS `4.3.2` | Material-oriented component styling | Project-specific component styling | Provider-based CSS options | Ant Design styling | Project-specific styling |
-| Direct component count | 108 CLI targets; 269 registry entries; 160 hidden | Not audited here | Not audited here | Not audited here | Not audited here | Not audited here |
+| Direct component count | 109 CLI targets; 269 registry entries; 160 hidden | Not audited here | Not audited here | Not audited here | Not audited here | Not audited here |
 | Source customization | Copied component source can be edited | Package/API customization | Package/API customization | Package/API customization | Package/API customization | Package/API customization |
 | CLI workflow | Yes | No CLI in this comparison | No CLI in this comparison | No CLI in this comparison | No CLI in this comparison | No CLI in this comparison |
 | Accessibility status | Semantic markup is used; no current WCAG conformance claim | Not audited here | Not audited here | Not audited here | Not audited here | Not audited here |
