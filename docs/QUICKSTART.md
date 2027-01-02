@@ -1,6 +1,6 @@
 # ShellUI Quick Start
 
-This quick start uses ShellUI `0.5.0` with Tailwind CSS `4.3.2`. The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9, 10 and 11.
+This quick start uses ShellUI `0.5.1` with Tailwind CSS `4.3.2`. The CLI runs on .NET 8 or later and works in Blazor projects on .NET 8, 9, 10 and 11.
 
 ## Prerequisites
 
@@ -68,7 +68,7 @@ Dependencies are copied automatically. Use `--force` to overwrite an existing co
 shellui add button --force
 ```
 
-Use the exact names shown by `shellui list`. There are 108 direct targets; dependency-only registry entries are not direct targets.
+Use the exact names shown by `shellui list`. There are 109 direct targets; dependency-only registry entries are not direct targets.
 
 ## Use a component
 

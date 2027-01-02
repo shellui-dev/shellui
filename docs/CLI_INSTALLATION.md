@@ -4,7 +4,7 @@
 
 | Context | Version |
 |---|---|
-| Latest stable (recommended) | `0.5.0` |
+| Latest stable (recommended) | `0.5.1` |
 | Previous stable | `0.4.2` |
 | Tailwind | `4.3.2` |
 
@@ -43,7 +43,7 @@ The manifest is `.config/dotnet-tools.json` and uses the installed package versi
   "isRoot": true,
   "tools": {
     "shellui.cli": {
-      "version": "0.5.0",
+      "version": "0.5.1",
       "commands": ["shellui"]
     }
   }

@@ -6,7 +6,7 @@ Answers for the current ShellUI source and the currently published packages.
 
 ### Which version should I use?
 
-Use the latest stable release, `0.5.0`. It uses Tailwind CSS `4.3.2` and has 108 direct component targets:
+Use the latest stable release, `0.5.1`. It uses Tailwind CSS `4.3.2` and has 109 direct component targets:
 
 ```bash
 dotnet tool install -g ShellUI.CLI
@@ -49,7 +49,7 @@ shellui add button,input,card
 shellui add button,card dialog
 ```
 
-Use the exact names printed by `shellui list`. Dependency-only entries are installed automatically and are not counted among the 108 direct targets.
+Use the exact names printed by `shellui list`. Dependency-only entries are installed automatically and are not counted among the 109 direct targets.
 
 ### Which names should I use?
 
@@ -87,7 +87,7 @@ shellui list --installed
 shellui list --available
 ```
 
-There are 108 direct targets. Use the command output as the authoritative name list.
+There are 109 direct targets. Use the command output as the authoritative name list.
 
 ### What happens when I update a component?
 
@@ -145,7 +145,7 @@ A representative Tailwind and component record is:
   "InstalledComponents": [
     {
       "Name": "button",
-      "Version": "0.5.0",
+      "Version": "0.5.1",
       "InstalledAt": "2026-01-01T00:00:00Z",
       "IsCustomized": false,
       "Hash": "3b1f9c0e7a52d84f6e2c19ab07d4e5f8c6a3b2d1e0f9a8b7c6d5e4f3a2b1c0d9"

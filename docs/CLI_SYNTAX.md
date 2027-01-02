@@ -1,6 +1,6 @@
 # ShellUI CLI Syntax
 
-This reference covers CLI `0.5.0`: it runs on .NET 8 or later, sets up Blazor projects on .NET 8, 9, 10 and 11, uses Tailwind CSS `4.3.2`, and has 108 direct component targets. For an older version, see the [v0.4.2](https://github.com/shellui-dev/shellui/blob/v0.4.2/docs/CLI_SYNTAX.md) or [v0.3.6](https://github.com/shellui-dev/shellui/blob/v0.3.6/docs/CLI_SYNTAX.md) reference.
+This reference covers CLI `0.5.1`: it runs on .NET 8 or later, sets up Blazor projects on .NET 8, 9, 10 and 11, uses Tailwind CSS `4.3.2`, and has 109 direct component targets. For an older version, see the [v0.4.2](https://github.com/shellui-dev/shellui/blob/v0.4.2/docs/CLI_SYNTAX.md) or [v0.3.6](https://github.com/shellui-dev/shellui/blob/v0.3.6/docs/CLI_SYNTAX.md) reference.
 
 ## Command prefix
 
@@ -157,7 +157,7 @@ shellui list --installed
 shellui list --available
 ```
 
-There are 108 direct targets. Registry entries used only as dependencies are not counted as direct targets. Choose either `--installed` or `--available` to filter the output.
+There are 109 direct targets. Registry entries used only as dependencies are not counted as direct targets. Choose either `--installed` or `--available` to filter the output.
 
 ## `remove`
 
@@ -326,7 +326,7 @@ Representative fields look like this:
   "InstalledComponents": [
     {
       "Name": "button",
-      "Version": "0.5.0",
+      "Version": "0.5.1",
       "InstalledAt": "2026-01-01T00:00:00Z",
       "IsCustomized": false,
       "Hash": "3b1f9c0e7a52d84f6e2c19ab07d4e5f8c6a3b2d1e0f9a8b7c6d5e4f3a2b1c0d9"

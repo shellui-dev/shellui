@@ -59,7 +59,7 @@ The following categories describe the direct targets in the current registry, no
 - [x] **Page blocks** — `settings-01`, `crud-01`, `not-found-01` and `error-01` install whole pages into the app's pages folder; the last two replace the template's pages if you haven't edited them
 - [x] **auth-04** — sign-in and sign-up pages as a wide card with the form beside a brand panel
 
-### On `main` after 0.5.0
+### Added in 0.5.1
 
 - [x] **Keyboard and screen readers** — the overlay, menu and Collapsible triggers open with Enter and Space and take one Tab stop; Tooltip and HoverCard show on focus; FileUpload takes focus; dialogs, sheets and drawers are named by their title; icon buttons have names
 - [x] **Collapsible** opens without `@bind-IsOpen`
@@ -69,6 +69,8 @@ The following categories describe the direct targets in the current registry, no
 - [x] **`shellui init`** sets up standalone WebAssembly apps
 - [x] **PasswordInput** — password box with a show/hide button, on static pages too
 - [x] **Identity pages** (`auth` blocks) — a show button on password fields, icons on the login and passkey buttons, and checkbox labels that are easy to click
+- [x] **Drawer** is laid out like shadcn's, scrolls long content, and closes when dragged towards its edge
+- [x] **Template layout** stays readable after `shellui init` without a dashboard
 
 ## Planned
 
