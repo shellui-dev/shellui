@@ -15,5 +15,5 @@ public class DrawerHeaderTemplate
         Tags = new List<string> { "overlay", "drawer", "header" }
     };
 
-    public static string Content => ComponentSource.Read("Components/DrawerHeader.razor");
+    public static string Content => ComponentSource.Read("Components/DrawerHeader.razor", variantsNamespace: true);
 }

@@ -297,6 +297,7 @@
     <ShellUISafelistEntry Include="h-8" />
     <ShellUISafelistEntry Include="h-9" />
     <ShellUISafelistEntry Include="h-[1px]" />
+    <ShellUISafelistEntry Include="h-auto" />
     <ShellUISafelistEntry Include="h-full" />
     <ShellUISafelistEntry Include="h-px" />
     <ShellUISafelistEntry Include="h-svh" />
@@ -360,6 +361,7 @@
     <ShellUISafelistEntry Include="max-h-48" />
     <ShellUISafelistEntry Include="max-h-60" />
     <ShellUISafelistEntry Include="max-h-[300px]" />
+    <ShellUISafelistEntry Include="max-h-[80vh]" />
     <ShellUISafelistEntry Include="max-h-[90vh]" />
     <ShellUISafelistEntry Include="max-h-[min(360px,55vh)]" />
     <ShellUISafelistEntry Include="max-h-screen" />
@@ -527,10 +529,12 @@
     <ShellUISafelistEntry Include="rotate-180" />
     <ShellUISafelistEntry Include="rotate-90" />
     <ShellUISafelistEntry Include="rounded-[2px]" />
+    <ShellUISafelistEntry Include="rounded-b-lg" />
     <ShellUISafelistEntry Include="rounded-full" />
     <ShellUISafelistEntry Include="rounded-lg" />
     <ShellUISafelistEntry Include="rounded-md" />
     <ShellUISafelistEntry Include="rounded-sm" />
+    <ShellUISafelistEntry Include="rounded-t-lg" />
     <ShellUISafelistEntry Include="rounded-xl" />
     <ShellUISafelistEntry Include="row-start-1" />
     <ShellUISafelistEntry Include="scale-[1.02]" />

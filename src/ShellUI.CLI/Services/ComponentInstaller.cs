@@ -9,7 +9,7 @@ namespace ShellUI.CLI.Services;
 public class ComponentInstaller
 {
     // In the newest shellui.js only. A file without it is too old for the components and gets replaced; move it on when they need a newer one.
-    internal const string ShellUiJsMarker = "[data-shellui-password-toggle]";
+    internal const string ShellUiJsMarker = "initDrawerDrag: function";
 
     public static async Task<bool> InstallComponents(string[] components, bool force, LayoutSwitch layoutSwitch = LayoutSwitch.Ask, string[]? except = null)
     {

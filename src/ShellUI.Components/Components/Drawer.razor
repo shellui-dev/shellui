@@ -11,10 +11,9 @@
 }
 else if (Open)
 {
-    <div class="fixed inset-0 m-0 z-50 bg-black/80 animate-in fade-in-0" @onclick="Close"></div>
+    <div @ref="_overlay" class="fixed inset-0 m-0 z-50 bg-black/80 animate-in fade-in-0" @onclick="Close"></div>
     <div @ref="_panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="@(string.IsNullOrEmpty(Title) ? null : TitleId)" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : DescriptionId)" @onkeydown="OnPanelKeyDownAsync" class="outline-none @DrawerVariants.Get(Side, Class)" @onclick:stopPropagation="true" @attributes="AdditionalAttributes">
-            <div class="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted"></div>
-            <div class="grid gap-1.5 p-4 text-center sm:text-left">
+            <div class="@Shell.Cn("grid gap-1.5 p-4", DrawerVariants.HeaderAlignment(Side))">
                 @if (!string.IsNullOrEmpty(Title))
                 {
                     <h2 id="@TitleId" class="text-lg font-semibold leading-none tracking-tight">@Title</h2>
@@ -63,6 +62,7 @@ else if (Open)
     }
 
     private ElementReference _panel;
+    private ElementReference _overlay;
     private readonly string _trapId = Guid.NewGuid().ToString("N");
     private bool _focused;
     private bool _trapped;
@@ -80,6 +80,7 @@ else if (Open)
             _focused = true;
             _trapped = true;
             try { await JS.InvokeVoidAsync("ShellUI.trapFocus", _trapId, _panel); } catch { }
+            try { await JS.InvokeVoidAsync("ShellUI.initDrawerDrag", _panel, _overlay, Side.ToString()); } catch { }
             // It can close before the browser gets here, and then there is nothing to focus.
             try { await _panel.FocusAsync(); } catch { }
         }

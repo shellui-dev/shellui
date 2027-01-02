@@ -52,8 +52,9 @@ public class PasswordInputTests : BunitContext
     [Fact]
     public void ShellUiJs_WithoutTheToggleCountsAsTooOld()
     {
+        // The marker came with a later script, so a file that has it has the toggle too.
         Assert.Contains(ComponentInstaller.ShellUiJsMarker, ComponentRegistry.GetComponentContent("shellui-js"));
-        Assert.Contains("password-toggle", ComponentInstaller.ShellUiJsMarker);
+        Assert.Contains("[data-shellui-password-toggle]", ComponentRegistry.GetComponentContent("shellui-js"));
     }
 
     [Theory]

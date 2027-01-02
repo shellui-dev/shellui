@@ -103,6 +103,64 @@ public class DashboardSetupTests
     }
 
     [Theory]
+    [InlineData("net8", "net10", "Components/Layout")]
+    [InlineData("net10", "net10", "Components/Layout")]
+    [InlineData("net11", "net10", "Components/Layout")]
+    [InlineData("net11.0.1", "net10", "Components/Layout")]
+    [InlineData("wasm-net8", "wasm-net8", "Layout")]
+    [InlineData("wasm-net10", "wasm-net10", "Layout")]
+    public void UseThemeColors_MakesTheTemplateLayoutReadable_AndStillCountsAsUnedited(string menuFixture, string layoutFixture, string folder)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "shellui-colors-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var menu = Path.Combine(root, folder, "NavMenu.razor");
+            var styles = Path.Combine(root, folder, "MainLayout.razor.css");
+            Directory.CreateDirectory(Path.Combine(root, folder));
+            File.WriteAllText(Path.Combine(root, folder, "MainLayout.razor"), Fixture(layoutFixture, "MainLayout.razor"));
+            File.WriteAllText(menu, Fixture(menuFixture, "NavMenu.razor").Replace(DashboardSetup.StockProjectName, "Contoso.Shop"));
+            File.WriteAllText(styles, Fixture(layoutFixture, "MainLayout.razor.css"));
+
+            Assert.Equal(new[] { $"{folder}/NavMenu.razor", $"{folder}/MainLayout.razor.css" }, DashboardSetup.UseThemeColors(root));
+
+            Assert.Contains("class=\"navbar-brand text-white\"", File.ReadAllText(menu));
+            Assert.Contains("background-color: var(--muted);", File.ReadAllText(styles));
+            Assert.DoesNotContain("#f7f7f7", File.ReadAllText(styles));
+            Assert.True(DashboardSetup.IsStockContent("NavMenu.razor", File.ReadAllText(menu)));
+            Assert.True(DashboardSetup.IsStockContent("MainLayout.razor.css", File.ReadAllText(styles)));
+            Assert.Empty(DashboardSetup.UseThemeColors(root));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [Fact]
+    public void UseThemeColors_LeavesEditedFilesAlone()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "shellui-colors-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var menu = Path.Combine(root, "Components", "Layout", "NavMenu.razor");
+            var styles = Path.Combine(root, "Components", "Layout", "MainLayout.razor.css");
+            Directory.CreateDirectory(Path.GetDirectoryName(menu)!);
+            var editedMenu = Fixture("net10", "NavMenu.razor") + "\n<p>custom</p>";
+            var editedStyles = Fixture("net10", "MainLayout.razor.css") + "\n.mine { color: red; }";
+            File.WriteAllText(menu, editedMenu);
+            File.WriteAllText(styles, editedStyles);
+
+            Assert.Empty(DashboardSetup.UseThemeColors(root));
+            Assert.Equal(editedMenu, File.ReadAllText(menu));
+            Assert.Equal(editedStyles, File.ReadAllText(styles));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [Theory]
     [InlineData("MainLayout.razor")]
     [InlineData("NavMenu.razor")]
     public void IsStockContent_RejectsModifiedFiles(string file)
