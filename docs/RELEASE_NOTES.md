@@ -2,7 +2,7 @@
 
 # ShellUI v0.5.1
 
-> Mostly fixes: keyboard and screen-reader use, menus that stay on screen, overlays that cover the whole window, and `init` for standalone WebAssembly apps. There's one new component, `password-input`. Nothing to change in your pages. Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
+> Mostly fixes: keyboard and screen-reader use, menus that stay on screen, overlays that cover the whole window, and `init` for standalone WebAssembly apps. There's one new component, `password-input`. **Drawer has a new layout, so check your drawers after upgrading.** Report issues via [GitHub Issues](https://github.com/shellui-dev/shellui/issues).
 
 ## ✨ New: `password-input`
 
@@ -16,6 +16,15 @@ A password box with a button that shows and hides what was typed. It works on st
 `autocomplete` is `current-password`; set `new-password` on a sign-up page.
 
 **The Identity pages** from `auth-01` to `auth-04` use the same button on every password field. Their Log in and passkey buttons have icons, and the checkbox labels are easier to click. "Remember this machine" now ticks when you click its text, which did nothing in the .NET 8 to 10 templates.
+
+## 🗄️ Drawer
+
+Drawer is now laid out like shadcn's, and dragging it towards its edge closes it. Thanks to [@vdhuyme](https://github.com/vdhuyme) for the report and the fix ([#123](https://github.com/shellui-dev/shellui/pull/123)).
+
+- Top and bottom drawers span the full width, up to 80% of the window's height. Longer content scrolls.
+- The extra padding is gone: content used to start 40px or more from the edge. `DrawerHeader` and `DrawerFooter` bring their own.
+- `DrawerFooter` sits at the bottom of left and right drawers.
+- The handle is gone. It looked draggable but wasn't; now you can drag the drawer itself, or the dark area behind it.
 
 ## ⌨️ Keyboard and screen readers
 
@@ -34,6 +43,7 @@ A password box with a button that shows and hides what was typed. It works on st
 - **Overlays inside a `space-y-*` container** stopped short of the bottom of the window.
 - **The light theme's red** was too pale to read as text. It's now darker, in buttons, badges, alerts and error messages.
 - **`shellui init` in standalone WebAssembly apps** left ShellUI unstyled, and on .NET 10 and 11 without its script. `doctor` now reports the missing stylesheet link.
+- **`shellui init` without a dashboard** left the app name black on the template's dark sidebar, and "About" white on light grey in the dark theme.
 - **Collapsible** never opened without `@bind-IsOpen`.
 - **Buttons in Calendar, Carousel, DataTable and ContextMenu** submitted the form they were in.
 
@@ -56,10 +66,17 @@ dotnet build
 
 `update` skips files you've edited and names them. If `shellui.js` is one of them, the keyboard and menu fixes need the new file: run `shellui update shellui-js --force`, then put your own changes back.
 
-Three things `update` doesn't change:
+**Check your drawers** (CLI and NuGet):
+
+- Content placed directly in `DrawerContent`, outside the header and footer, has no padding any more. Wrap it in `<div class="p-4">`.
+- For the old narrow box at the top or bottom, set `Class="mx-auto max-w-md"`.
+- Dragging over text in a drawer, towards its edge, now moves the drawer instead of selecting. Add `data-shellui-no-drag` to an element to keep it selectable.
+
+Four things `update` doesn't change:
 
 - **The red** is in your own `wwwroot/input.css`. To get the new one, set `--destructive: oklch(0.54 0.19 23.03);` under `:root`. Leave it if you use a tweakcn theme.
 - **Identity pages you already restyled** stay as they are.
+- **The template layout's colours** are only fixed in newly set up apps.
 - **A standalone WebAssembly app set up with an older version** needs `shellui init --force`. It writes `wwwroot/input.css` again, so apply your theme afterwards.
 
 Coming from 0.4? Follow the [0.5.0 upgrade steps](https://github.com/shellui-dev/shellui/releases/tag/v0.5.0) as well: 0.5.0 has breaking changes.

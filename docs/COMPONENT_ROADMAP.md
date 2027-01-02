@@ -69,6 +69,8 @@ The following categories describe the direct targets in the current registry, no
 - [x] **`shellui init`** sets up standalone WebAssembly apps
 - [x] **PasswordInput** — password box with a show/hide button, on static pages too
 - [x] **Identity pages** (`auth` blocks) — a show button on password fields, icons on the login and passkey buttons, and checkbox labels that are easy to click
+- [x] **Drawer** is laid out like shadcn's, scrolls long content, and closes when dragged towards its edge
+- [x] **Template layout** stays readable after `shellui init` without a dashboard
 
 ## Planned
 
