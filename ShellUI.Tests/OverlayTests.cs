@@ -99,4 +99,11 @@ public class OverlayTests : BunitContext
         Assert.Equal(panel, drawer.Find(".mt-auto").ParentElement);
         Assert.Equal(centered, drawer.Find("[role=dialog] > .grid").ClassList.Contains("text-center"));
     }
+
+    // Top and bottom drawers stop at 80% of the window, so without this the footer of a long one can't be reached.
+    [Theory]
+    [InlineData(DrawerSide.Bottom)]
+    [InlineData(DrawerSide.Right)]
+    public void Drawer_ScrollsContentTallerThanThePanel(DrawerSide side) =>
+        Assert.Contains("overflow-y-auto", DrawerVariants.Get(side).Split(' '));
 }
