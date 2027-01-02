@@ -155,6 +155,10 @@ public class InitService
                 foreach (var note in pages.Notes)
                     AnsiConsole.MarkupLine($"[yellow]![/] {Markup.Escape(note)}");
 
+                var recolored = DashboardSetup.UseThemeColors(Directory.GetCurrentDirectory());
+                if (recolored.Count > 0)
+                    AnsiConsole.MarkupLine($"[green]Patched:[/] {Markup.Escape(string.Join(", ", recolored))} [dim](text was unreadable without Bootstrap or in dark mode)[/]");
+
                 if (DashboardSetup.IsIdentityApp(Directory.GetCurrentDirectory()))
                     AnsiConsole.MarkupLine($"[yellow]![/] {Markup.Escape(AuthSetup.Hint)}");
 
