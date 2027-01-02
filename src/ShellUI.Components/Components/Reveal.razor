@@ -1,0 +1,27 @@
+@namespace ShellUI.Components
+
+@* Fades its content in when it scrolls into view. shellui.js sets data-visible, so it works on pages without interactivity too. *@
+<div data-shellui-reveal
+     class="@RevealVariants.Get(Direction, Blur, Class)"
+     style="transition-duration: @(Duration)ms; transition-delay: @(Delay)ms"
+     @attributes="AdditionalAttributes">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>The way the content moves as it appears.</summary>
+    [Parameter] public RevealDirection Direction { get; set; } = RevealDirection.Up;
+
+    [Parameter] public bool Blur { get; set; }
+
+    /// <summary>Milliseconds to wait once it's in view. Raise it per item to stagger a list.</summary>
+    [Parameter] public int Delay { get; set; }
+
+    /// <summary>Milliseconds the effect takes.</summary>
+    [Parameter] public int Duration { get; set; } = 600;
+
+    [Parameter] public string? Class { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+}
