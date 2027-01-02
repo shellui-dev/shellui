@@ -232,6 +232,7 @@
     <ShellUISafelistEntry Include="gap-2" />
     <ShellUISafelistEntry Include="gap-3" />
     <ShellUISafelistEntry Include="gap-4" />
+    <ShellUISafelistEntry Include="gap-[var(--marquee-gap)]" />
     <ShellUISafelistEntry Include="gap-x-2" />
     <ShellUISafelistEntry Include="grid-cols-2" />
     <ShellUISafelistEntry Include="grid-cols-3" />
@@ -264,7 +265,9 @@
     <ShellUISafelistEntry Include="group-data-copied/copy:block" />
     <ShellUISafelistEntry Include="group-data-copied/copy:hidden" />
     <ShellUISafelistEntry Include="group-first:top-3.5" />
+    <ShellUISafelistEntry Include="group-focus-within/marquee:[animation-play-state:paused]" />
     <ShellUISafelistEntry Include="group-focus-within/menu-item:opacity-100" />
+    <ShellUISafelistEntry Include="group-hover/marquee:[animation-play-state:paused]" />
     <ShellUISafelistEntry Include="group-hover/menu-item:opacity-100" />
     <ShellUISafelistEntry Include="group-hover:bottom-0" />
     <ShellUISafelistEntry Include="group-hover:row-start-auto" />
@@ -275,6 +278,7 @@
     <ShellUISafelistEntry Include="group-last:h-3.5" />
     <ShellUISafelistEntry Include="group-only:hidden" />
     <ShellUISafelistEntry Include="group/copy" />
+    <ShellUISafelistEntry Include="group/marquee" />
     <ShellUISafelistEntry Include="group/menu-item" />
     <ShellUISafelistEntry Include="group/password" />
     <ShellUISafelistEntry Include="group/sidebar-wrapper" />
@@ -339,6 +343,7 @@
     <ShellUISafelistEntry Include="items-center" />
     <ShellUISafelistEntry Include="items-end" />
     <ShellUISafelistEntry Include="items-start" />
+    <ShellUISafelistEntry Include="justify-around" />
     <ShellUISafelistEntry Include="justify-between" />
     <ShellUISafelistEntry Include="justify-center" />
     <ShellUISafelistEntry Include="justify-end" />
@@ -358,6 +363,8 @@
     <ShellUISafelistEntry Include="list-disc" />
     <ShellUISafelistEntry Include="list-none" />
     <ShellUISafelistEntry Include="m-0" />
+    <ShellUISafelistEntry Include="mask-x-from-85%" />
+    <ShellUISafelistEntry Include="mask-y-from-85%" />
     <ShellUISafelistEntry Include="max-h-48" />
     <ShellUISafelistEntry Include="max-h-60" />
     <ShellUISafelistEntry Include="max-h-[300px]" />
@@ -416,7 +423,11 @@
     <ShellUISafelistEntry Include="ml-[5px]" />
     <ShellUISafelistEntry Include="ml-auto" />
     <ShellUISafelistEntry Include="motion-reduce:animate-none" />
+    <ShellUISafelistEntry Include="motion-reduce:hidden" />
+    <ShellUISafelistEntry Include="motion-reduce:overflow-auto" />
     <ShellUISafelistEntry Include="motion-reduce:transition-none" />
+    <ShellUISafelistEntry Include="motion-safe:animate-[shellui-marquee-x_var(--marquee-duration)_linear_infinite]" />
+    <ShellUISafelistEntry Include="motion-safe:animate-[shellui-marquee-y_var(--marquee-duration)_linear_infinite]" />
     <ShellUISafelistEntry Include="motion-safe:not-data-visible:-translate-x-6" />
     <ShellUISafelistEntry Include="motion-safe:not-data-visible:-translate-y-6" />
     <ShellUISafelistEntry Include="motion-safe:not-data-visible:blur-sm" />

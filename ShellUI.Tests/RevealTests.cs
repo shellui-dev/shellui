@@ -11,7 +11,7 @@ public class RevealTests : BunitContext
     public void Content_StartsHiddenOnlyUntilItIsVisible()
     {
         var reveal = Render<Reveal>(p => p.Add(c => c.Delay, 80).Add(c => c.Duration, 400).Add(c => c.Class, "w-64")
-            .AddUnmatched("id", "hero").AddChildContent("<p>Hello</p>")).Find("[data-shellui-reveal]");
+            .AddUnmatched("id", "hero").AddChildContent("<p>Hello</p>")).Find("[data-shellui-motion=reveal]");
 
         Assert.Equal("hero", reveal.Id);
         Assert.Equal("Hello", reveal.TextContent.Trim());

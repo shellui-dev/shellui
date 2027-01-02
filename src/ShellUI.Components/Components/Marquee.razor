@@ -1,0 +1,50 @@
+@namespace ShellUI.Components
+
+@* A looping row or column. The content is repeated, so the loop has no gap; people with a screen reader get it once. *@
+<div class="@Shell.Cn("group/marquee flex gap-[var(--marquee-gap)] overflow-hidden motion-reduce:overflow-auto",
+            Vertical ? "flex-col" : "flex-row",
+            Fade ? Vertical ? "mask-y-from-85%" : "mask-x-from-85%" : null,
+            Class)"
+     style="--marquee-gap: @Gap; --marquee-duration: @(Duration)s"
+     @attributes="AdditionalAttributes">
+    @for (var i = 0; i < Math.Max(1, Repeat); i++)
+    {
+        <div class="@Shell.Cn("flex shrink-0 justify-around gap-[var(--marquee-gap)]",
+                    Vertical ? "flex-col motion-safe:animate-[shellui-marquee-y_var(--marquee-duration)_linear_infinite]" : "flex-row motion-safe:animate-[shellui-marquee-x_var(--marquee-duration)_linear_infinite]",
+                    PauseOnHover ? "group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]" : null,
+                    i > 0 ? "motion-reduce:hidden" : null)"
+             style="animation-direction: @(Reverse ? "reverse" : "normal")"
+             aria-hidden="@(i > 0 ? "true" : null)"
+             data-marquee-copy="@(i > 0)">
+            @ChildContent
+        </div>
+    }
+    <style>
+        @@keyframes shellui-marquee-x { to { transform: translateX(calc(-100% - var(--marquee-gap))); } }
+        @@keyframes shellui-marquee-y { to { transform: translateY(calc(-100% - var(--marquee-gap))); } }
+    </style>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Scrolls up instead of to the left. Give it a height.</summary>
+    [Parameter] public bool Vertical { get; set; }
+
+    [Parameter] public bool Reverse { get; set; }
+    [Parameter] public bool PauseOnHover { get; set; } = true;
+
+    /// <summary>Fades the content out at both ends.</summary>
+    [Parameter] public bool Fade { get; set; } = true;
+
+    /// <summary>Seconds for the content to pass once.</summary>
+    [Parameter] public int Duration { get; set; } = 40;
+
+    [Parameter] public string Gap { get; set; } = "1rem";
+
+    /// <summary>How many times the content is repeated. Raise it when the content is too short to fill the space.</summary>
+    [Parameter] public int Repeat { get; set; } = 4;
+
+    [Parameter] public string? Class { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+}

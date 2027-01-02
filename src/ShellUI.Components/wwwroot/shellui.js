@@ -460,14 +460,46 @@ if (!window.ShellUI._keepInView) {
     window.addEventListener("resize", () => document.querySelectorAll(selector).forEach(place));
 }
 
-// Reveal: shows its content once it scrolls into view.
-if (!window.ShellUI._reveal) {
-    window.ShellUI._reveal = true;
-    const selector = "[data-shellui-reveal]";
-    const shown = new WeakMap();
-    const show = (element) => {
-        shown.set(element, { path: location.pathname, time: performance.now() });
+// Motion components start once they scroll into view. data-visible marks the ones that have.
+if (!window.ShellUI._motion) {
+    window.ShellUI._motion = true;
+    const selector = "[data-shellui-motion]";
+
+    // Reveal is a CSS transition. A negative delay starts it partway through.
+    const reveal = (element, elapsed) => {
+        const { style } = element;
+        const own = style.transitionDelay;
+        if (elapsed) style.transitionDelay = `${parseFloat(getComputedStyle(element).transitionDelay) * 1000 - elapsed}ms`;
+        getComputedStyle(element).opacity;
         element.setAttribute("data-visible", "");
+        getComputedStyle(element).opacity;
+        style.transitionDelay = own;
+    };
+
+    // NumberTicker: the first child is the finished text, the second counts up to it.
+    const counted = new WeakMap();
+    const count = (element, elapsed, from = Number(element.dataset.from)) => {
+        element.setAttribute("data-visible", "");
+        cancelAnimationFrame(counted.get(element)?.frame);
+        const [finished, text] = [...element.children].map(child => child.firstChild);
+        const { value, decimals, duration, delay, culture } = element.dataset;
+        const numbers = new Intl.NumberFormat(culture || "en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const start = performance.now() - elapsed + Number(delay);
+        const step = () => {
+            const progress = still ? 1 : Math.min(1, Math.max(0, (performance.now() - start) / duration));
+            const shown = from + (value - from) * (1 - (1 - progress) ** 4);
+            text.data = progress < 1 ? numbers.format(shown) : finished.data;
+            counted.set(element, { value, shown, frame: progress < 1 ? requestAnimationFrame(step) : 0 });
+        };
+        step();
+    };
+
+    const starts = { reveal, count };
+    const shown = new WeakMap();
+    const show = (element, time = performance.now()) => {
+        shown.set(element, { path: location.pathname, time });
+        starts[element.dataset.shelluiMotion](element, performance.now() - time);
     };
     const observer = new IntersectionObserver((entries) => {
         for (const { target, isIntersecting } of entries) {
@@ -481,49 +513,53 @@ if (!window.ShellUI._reveal) {
         observer.observe(element);
     };
     const shownHere = (element) => shown.get(element)?.path === location.pathname;
-    // Blazor swaps prerendered elements for new ones when it starts. The new one carries on where the old one was.
-    const carryOn = (element, { time }) => {
-        const { transitionDelay } = getComputedStyle(element);
-        const { style } = element;
-        const own = style.transitionDelay;
-        getComputedStyle(element).opacity;
-        style.transitionDelay = `${parseFloat(transitionDelay) * 1000 - (performance.now() - time)}ms`;
-        show(element);
-        shown.get(element).time = time;
-        getComputedStyle(element).opacity;
-        style.transitionDelay = own;
-    };
     const startOver = (element) => {
         element.style.transitionProperty = "none";
         getComputedStyle(element).opacity;
         element.style.transitionProperty = "";
+        counted.delete(element);
         watch(element);
     };
     const find = (nodes) => [...nodes].filter(node => node.nodeType === Node.ELEMENT_NODE)
         .flatMap(node => [...(node.matches(selector) ? [node] : []), ...node.querySelectorAll(selector)]);
     new MutationObserver((changes) => {
         // Sets, because an element can be reported again with each part of it that was added.
-        const gone = new Set(), arrived = new Set();
+        const gone = new Set(), arrived = new Set(), changed = new Set();
         for (const { type, target, addedNodes, removedNodes } of changes) {
             if (type === "childList") {
                 find(removedNodes).forEach(element => gone.add(element));
                 find(addedNodes).forEach(element => arrived.add(element));
-            } else if (!target.hasAttribute("data-visible") && target.matches(selector)) {
-                // Enhanced navigation drops attributes the server didn't send. The same page stays as it was; a new one starts over.
-                if (shownHere(target)) target.setAttribute("data-visible", "");
-                else startOver(target);
+            } else if (target.matches(selector)) changed.add(target);
+        }
+        for (const element of changed) {
+            if (!shown.has(element)) continue;
+            // Enhanced navigation drops attributes the server didn't send. The same page stays as it was; a new one starts over.
+            if (!element.hasAttribute("data-visible")) {
+                if (!shownHere(element)) {
+                    startOver(element);
+                    continue;
+                }
+                element.setAttribute("data-visible", "");
             }
+            if (counted.has(element) && element.dataset.value !== counted.get(element).value) count(element, 0, counted.get(element).shown);
         }
         if (!arrived.size) return;
+        // Blazor swaps prerendered elements for new ones when it starts. The new one carries on where the old one was.
         const removed = [...gone];
         const added = [...document.querySelectorAll(selector)].filter(element => arrived.has(element));
         const swapped = removed.length === added.length;
         added.forEach((element, i) => {
-            if (swapped && shownHere(removed[i])) carryOn(element, shown.get(removed[i]));
+            if (swapped && shownHere(removed[i])) show(element, shown.get(removed[i]).time);
             else watch(element);
         });
-    }).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ["data-visible"] });
+    }).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ["data-visible", "data-value"] });
     document.querySelectorAll(selector).forEach(watch);
+
+    // Marquee repeats its content. Only the first copy takes part in the Tab order; the others can still be clicked.
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab") return;
+        document.querySelectorAll("[data-marquee-copy] :is(a, button, input, select, textarea, [tabindex])").forEach(element => { element.tabIndex = -1; });
+    }, true);
 }
 
 // MaskedInput: formats the text before Blazor sees the event, and keeps the caret next to the same character.

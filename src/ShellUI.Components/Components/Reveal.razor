@@ -1,7 +1,7 @@
 @namespace ShellUI.Components
 
 @* Fades its content in when it scrolls into view. shellui.js sets data-visible, so it works on pages without interactivity too. *@
-<div data-shellui-reveal
+<div data-shellui-motion="reveal"
      class="@RevealVariants.Get(Direction, Blur, Class)"
      style="transition-duration: @(Duration)ms; transition-delay: @(Delay)ms"
      @attributes="AdditionalAttributes">

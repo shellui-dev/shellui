@@ -229,6 +229,7 @@ gap-1.5
 gap-2
 gap-3
 gap-4
+gap-[var(--marquee-gap)]
 gap-x-2
 grid-cols-2
 grid-cols-3
@@ -261,7 +262,9 @@ group-data-[variant=floating]:shadow
 group-data-copied/copy:block
 group-data-copied/copy:hidden
 group-first:top-3.5
+group-focus-within/marquee:[animation-play-state:paused]
 group-focus-within/menu-item:opacity-100
+group-hover/marquee:[animation-play-state:paused]
 group-hover/menu-item:opacity-100
 group-hover:bottom-0
 group-hover:row-start-auto
@@ -272,6 +275,7 @@ group-last:bottom-auto
 group-last:h-3.5
 group-only:hidden
 group/copy
+group/marquee
 group/menu-item
 group/password
 group/sidebar-wrapper
@@ -336,6 +340,7 @@ items-baseline
 items-center
 items-end
 items-start
+justify-around
 justify-between
 justify-center
 justify-end
@@ -355,6 +360,8 @@ list-decimal
 list-disc
 list-none
 m-0
+mask-x-from-85%
+mask-y-from-85%
 max-h-48
 max-h-60
 max-h-[300px]
@@ -413,7 +420,11 @@ ml-4
 ml-[5px]
 ml-auto
 motion-reduce:animate-none
+motion-reduce:hidden
+motion-reduce:overflow-auto
 motion-reduce:transition-none
+motion-safe:animate-[shellui-marquee-x_var(--marquee-duration)_linear_infinite]
+motion-safe:animate-[shellui-marquee-y_var(--marquee-duration)_linear_infinite]
 motion-safe:not-data-visible:-translate-x-6
 motion-safe:not-data-visible:-translate-y-6
 motion-safe:not-data-visible:blur-sm
