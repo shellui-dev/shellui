@@ -10,6 +10,7 @@ public enum ComponentCategory
     DataDisplay,
     Typography,
     Media,
+    Motion,
     Utility
 }
 

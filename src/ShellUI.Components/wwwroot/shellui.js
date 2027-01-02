@@ -460,6 +460,72 @@ if (!window.ShellUI._keepInView) {
     window.addEventListener("resize", () => document.querySelectorAll(selector).forEach(place));
 }
 
+// Reveal: shows its content once it scrolls into view.
+if (!window.ShellUI._reveal) {
+    window.ShellUI._reveal = true;
+    const selector = "[data-shellui-reveal]";
+    const shown = new WeakMap();
+    const show = (element) => {
+        shown.set(element, { path: location.pathname, time: performance.now() });
+        element.setAttribute("data-visible", "");
+    };
+    const observer = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            show(target);
+        }
+    });
+    const watch = (element) => {
+        observer.unobserve(element);
+        observer.observe(element);
+    };
+    const shownHere = (element) => shown.get(element)?.path === location.pathname;
+    // Blazor swaps prerendered elements for new ones when it starts. The new one carries on where the old one was.
+    const carryOn = (element, { time }) => {
+        const { transitionDelay } = getComputedStyle(element);
+        const { style } = element;
+        const own = style.transitionDelay;
+        getComputedStyle(element).opacity;
+        style.transitionDelay = `${parseFloat(transitionDelay) * 1000 - (performance.now() - time)}ms`;
+        show(element);
+        shown.get(element).time = time;
+        getComputedStyle(element).opacity;
+        style.transitionDelay = own;
+    };
+    const startOver = (element) => {
+        element.style.transitionProperty = "none";
+        getComputedStyle(element).opacity;
+        element.style.transitionProperty = "";
+        watch(element);
+    };
+    const find = (nodes) => [...nodes].filter(node => node.nodeType === Node.ELEMENT_NODE)
+        .flatMap(node => [...(node.matches(selector) ? [node] : []), ...node.querySelectorAll(selector)]);
+    new MutationObserver((changes) => {
+        // Sets, because an element can be reported again with each part of it that was added.
+        const gone = new Set(), arrived = new Set();
+        for (const { type, target, addedNodes, removedNodes } of changes) {
+            if (type === "childList") {
+                find(removedNodes).forEach(element => gone.add(element));
+                find(addedNodes).forEach(element => arrived.add(element));
+            } else if (!target.hasAttribute("data-visible") && target.matches(selector)) {
+                // Enhanced navigation drops attributes the server didn't send. The same page stays as it was; a new one starts over.
+                if (shownHere(target)) target.setAttribute("data-visible", "");
+                else startOver(target);
+            }
+        }
+        if (!arrived.size) return;
+        const removed = [...gone];
+        const added = [...document.querySelectorAll(selector)].filter(element => arrived.has(element));
+        const swapped = removed.length === added.length;
+        added.forEach((element, i) => {
+            if (swapped && shownHere(removed[i])) carryOn(element, shown.get(removed[i]));
+            else watch(element);
+        });
+    }).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ["data-visible"] });
+    document.querySelectorAll(selector).forEach(watch);
+}
+
 // MaskedInput: formats the text before Blazor sees the event, and keeps the caret next to the same character.
 // The component formats the same way in C#; keep the two in step.
 if (!window.ShellUI._maskedInputs) {

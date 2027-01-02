@@ -6,15 +6,15 @@
 
 ## Current inventory
 
-`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **269 entries**:
+`ComponentRegistry` is the source of truth for component availability, names, and dependencies. The current registry contains **271 entries**:
 
-- **109 direct CLI targets** shown by `shellui list`
-- **160 hidden entries** for sub-components, variants, models, services, and support assets
+- **110 direct CLI targets** shown by `shellui list`
+- **161 hidden entries** for sub-components, variants, models, services, and support assets
 - **Packable projects:** `ShellUI.CLI` and `ShellUI.Components`
 
 Hidden entries are not counted as direct targets. They can still be installed recursively when a parent target declares them.
 
-### Implemented direct targets (109)
+### Implemented direct targets (110)
 
 The following categories describe the direct targets in the current registry, not a promise about future scope.
 
@@ -26,6 +26,7 @@ The following categories describe the direct targets in the current registry, no
 - [x] **Data Display (29):** AreaChart, Avatar, Badge, BarChart, Calendar, Carousel, Chart, ChartSeries, Chat, ChatMessage, ChatMessageActions, CodeBlock, DataTable, DonutChart, JsonViewer, LineChart, Markdown, MultiSeriesChart, PieChart, PromptSuggestions, QrCode, RadarChart, RadialChart, Reasoning, StatCard, Table, Timeline, ToolCall, VirtualList
 - [x] **Typography (1):** Kbd
 - [x] **Media (1):** ImageViewer
+- [x] **Motion (1):** Reveal
 - [x] **Utility (2):** CopyButton, ThemeToggle
 
 ### Added in 0.4
@@ -97,7 +98,7 @@ Bug fixes only, so 0.4 apps can take them without the 0.5.0 `ClassName` change.
 
 Text and layout effects for landing pages, like those in Magic UI, Motion Primitives and 21st.dev. They are CSS animations plus a small scroll observer in `shellui.js`: no animation library, they run on static pages, and all of them stay still under `prefers-reduced-motion`.
 
-- [ ] **Reveal** — fades, slides or blurs its content in when it scrolls into view, with an optional stagger
+- [x] **Reveal** — fades, slides or blurs its content in when it scrolls into view; a `Delay` per item staggers a list
 - [ ] **NumberTicker** — counts up to a value, for StatCard
 - [ ] **Marquee** — a looping row or column of logos or quotes that pauses on hover
 - [ ] **TextEffect** — reveals text by word or letter

@@ -417,6 +417,13 @@
     <ShellUISafelistEntry Include="ml-auto" />
     <ShellUISafelistEntry Include="motion-reduce:animate-none" />
     <ShellUISafelistEntry Include="motion-reduce:transition-none" />
+    <ShellUISafelistEntry Include="motion-safe:not-data-visible:-translate-x-6" />
+    <ShellUISafelistEntry Include="motion-safe:not-data-visible:-translate-y-6" />
+    <ShellUISafelistEntry Include="motion-safe:not-data-visible:blur-sm" />
+    <ShellUISafelistEntry Include="motion-safe:not-data-visible:opacity-0" />
+    <ShellUISafelistEntry Include="motion-safe:not-data-visible:translate-x-6" />
+    <ShellUISafelistEntry Include="motion-safe:not-data-visible:translate-y-6" />
+    <ShellUISafelistEntry Include="motion-safe:transition-[opacity,translate,filter]" />
     <ShellUISafelistEntry Include="mr-2" />
     <ShellUISafelistEntry Include="mr-3" />
     <ShellUISafelistEntry Include="mt-0.5" />
@@ -432,6 +439,8 @@
     <ShellUISafelistEntry Include="mx-auto" />
     <ShellUISafelistEntry Include="my-1" />
     <ShellUISafelistEntry Include="new-password" />
+    <ShellUISafelistEntry Include="noscript:blur-none!" />
+    <ShellUISafelistEntry Include="noscript:opacity-100!" />
     <ShellUISafelistEntry Include="not-first:pt-1" />
     <ShellUISafelistEntry Include="not-first:pt-2" />
     <ShellUISafelistEntry Include="nth-last-2:border-b-0" />
@@ -492,6 +501,9 @@
     <ShellUISafelistEntry Include="pr-6" />
     <ShellUISafelistEntry Include="pr-8" />
     <ShellUISafelistEntry Include="pr-9" />
+    <ShellUISafelistEntry Include="print:blur-none!" />
+    <ShellUISafelistEntry Include="print:opacity-100!" />
+    <ShellUISafelistEntry Include="print:transition-none!" />
     <ShellUISafelistEntry Include="pt-0" />
     <ShellUISafelistEntry Include="pt-3" />
     <ShellUISafelistEntry Include="pt-6" />
