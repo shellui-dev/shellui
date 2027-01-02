@@ -554,6 +554,12 @@ if (!window.ShellUI._motion) {
         });
     }).observe(document.documentElement, { childList: true, subtree: true, attributeFilter: ["data-visible", "data-value"] });
     document.querySelectorAll(selector).forEach(watch);
+
+    // Marquee repeats its content. Only the first copy takes part in the Tab order; the others can still be clicked.
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Tab") return;
+        document.querySelectorAll("[data-marquee-copy] :is(a, button, input, select, textarea, [tabindex])").forEach(element => { element.tabIndex = -1; });
+    }, true);
 }
 
 // MaskedInput: formats the text before Blazor sees the event, and keeps the caret next to the same character.
