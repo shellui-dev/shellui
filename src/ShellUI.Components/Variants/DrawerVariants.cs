@@ -14,16 +14,19 @@ public static class DrawerVariants
 {
     private static readonly Dictionary<DrawerSide, string> SideClasses = new()
     {
-        { DrawerSide.Top, "left-1/2 top-0 -translate-x-1/2 mb-24 w-full max-w-md mx-4 flex h-auto flex-col rounded-b-[10px] bg-background shadow-lg slide-in-from-top" },
-        { DrawerSide.Bottom, "left-1/2 bottom-0 -translate-x-1/2 mt-24 w-full max-w-md mx-4 flex h-auto flex-col rounded-t-[10px] bg-background shadow-lg slide-in-from-bottom" },
-        { DrawerSide.Left, "inset-y-0 left-0 h-full w-3/4 sm:max-w-sm slide-in-from-left bg-background shadow-lg" },
-        { DrawerSide.Right, "inset-y-0 right-0 h-full w-3/4 sm:max-w-sm slide-in-from-right bg-background shadow-lg" }
+        { DrawerSide.Top, "inset-x-0 top-0 max-h-[80vh] rounded-b-lg border-b slide-in-from-top" },
+        { DrawerSide.Bottom, "inset-x-0 bottom-0 max-h-[80vh] rounded-t-lg border-t slide-in-from-bottom" },
+        { DrawerSide.Left, "inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm slide-in-from-left" },
+        { DrawerSide.Right, "inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm slide-in-from-right" }
     };
 
     public static string Get(DrawerSide side = DrawerSide.Bottom, string? className = null)
     {
-        var baseClasses = "fixed z-50 m-0 gap-4 bg-background p-6 shadow-lg transition ease-in-out animate-in";
+        var baseClasses = "fixed z-50 m-0 flex h-auto flex-col overflow-y-auto border-border bg-background transition ease-in-out animate-in";
         return Shell.Cn(baseClasses, SideClasses.GetValueOrDefault(side, SideClasses[DrawerSide.Bottom]), className);
     }
+
+    internal static string? HeaderAlignment(DrawerSide side) =>
+        side is DrawerSide.Left or DrawerSide.Right ? null : "text-center sm:text-left";
 }
 

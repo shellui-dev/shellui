@@ -297,6 +297,107 @@ Object.assign(window.ShellUI, {
         h.element.removeEventListener("pointerdown", h.onPointerDown);
         h.element.removeEventListener("keydown", h.onKeyDown);
         shell._resizeHandles.delete(handle);
+    },
+
+    // Dragging the panel or the overlay towards the drawer's edge moves the drawer; letting go closes it or puts it back.
+    // It closes with a click on the overlay, so nothing waits on the server during the drag, and the listeners go with the elements.
+    initDrawerDrag: function (panel, overlay, side) {
+        if (!panel || !overlay || panel._shelluiDrag) return;
+        panel._shelluiDrag = true;
+        const vertical = side === "Top" || side === "Bottom";
+        const towardsEdge = side === "Bottom" || side === "Right" ? 1 : -1;
+        const closeAtShare = 0.25;
+        const swipeSpeed = 0.4; // px per ms
+        const swipeDistance = 30;
+        const duration = 300;
+        const noDrag = 'input, textarea, select, [contenteditable="true"], [role="slider"], [role="separator"], [data-shellui-no-drag]';
+        let drag = null;
+        let closing = false;
+
+        const size = () => vertical ? panel.offsetHeight : panel.offsetWidth;
+        const move = (offset, transition) => {
+            panel.style.transition = transition ? `transform ${duration}ms cubic-bezier(0.32, 0.72, 0, 1)` : "none";
+            overlay.style.transition = transition ? `opacity ${duration}ms` : "none";
+            panel.style.transform = offset ? `translate${vertical ? "Y" : "X"}(${offset * towardsEdge}px)` : "";
+            overlay.style.opacity = offset ? 1 - offset / size() : "";
+        };
+        // Whether something under the pointer can still scroll the way the drag goes.
+        const scrolls = (target) => {
+            for (let el = target; ; el = el.parentElement) {
+                const style = getComputedStyle(el);
+                if (/auto|scroll/.test(vertical ? style.overflowY : style.overflowX)) {
+                    const before = Math.abs(vertical ? el.scrollTop : el.scrollLeft);
+                    const after = vertical ? el.scrollHeight - el.clientHeight - before : el.scrollWidth - el.clientWidth - before;
+                    if ((towardsEdge > 0 ? before : after) > 1) return true;
+                }
+                if (el === panel) return false;
+            }
+        };
+        const measure = (point) => {
+            const x = point.clientX - drag.x;
+            const y = point.clientY - drag.y;
+            drag.offset = (vertical ? y : x) * towardsEdge;
+            return drag.offset > Math.abs(vertical ? x : y);
+        };
+        const onMove = (e) => {
+            if (e.pointerId !== drag?.id) return;
+            // A press on a scrollbar can end without a pointerup.
+            if (e.buttons === 0) return onEnd(e);
+            const towards = measure(e);
+            if (!drag.active) {
+                if (!towards || drag.offset < drag.threshold) return;
+                drag.active = true;
+                drag.source.setPointerCapture(e.pointerId);
+                window.getSelection()?.removeAllRanges();
+                panel.style.userSelect = "none";
+            }
+            move(Math.max(0, drag.offset), false);
+        };
+        const onEnd = (e) => {
+            if (e.pointerId !== drag?.id) return;
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onEnd);
+            window.removeEventListener("pointercancel", onEnd);
+            const { active, offset, time } = drag;
+            drag = null;
+            if (!active) return;
+            panel.style.userSelect = "";
+
+            // The browser clicks whatever the drag ended on.
+            const stopClick = (click) => { click.preventDefault(); click.stopImmediatePropagation(); };
+            window.addEventListener("click", stopClick, true);
+            setTimeout(() => window.removeEventListener("click", stopClick, true));
+
+            const swiped = offset > swipeDistance && offset / (e.timeStamp - time) > swipeSpeed;
+            closing = e.type === "pointerup" && (swiped || offset > size() * closeAtShare);
+            move(closing ? size() : 0, true);
+            if (!closing) {
+                // Pressing the overlay took the focus, and Escape needs it in the panel.
+                if (!panel.contains(document.activeElement)) panel.focus({ preventScroll: true });
+                return;
+            }
+            setTimeout(() => {
+                overlay.click();
+                // The app can keep the drawer open.
+                setTimeout(() => { closing = false; if (panel.isConnected) move(0, true); }, 1000);
+            }, duration);
+        };
+        const onDown = (e) => {
+            if (drag || closing || !e.isPrimary || e.button !== 0) return;
+            if (e.currentTarget === panel && (e.target.closest(noDrag) || e.target.closest('[role="dialog"], [role="alertdialog"]') !== panel || scrolls(e.target))) return;
+            drag = { id: e.pointerId, source: e.currentTarget, x: e.clientX, y: e.clientY, time: e.timeStamp, offset: 0, threshold: e.pointerType === "mouse" ? 4 : 10, active: false };
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onEnd);
+            window.addEventListener("pointercancel", onEnd);
+        };
+        // Otherwise the browser takes a touch for scrolling and cancels the pointer.
+        const onTouchMove = (e) => {
+            if (drag && e.cancelable && (drag.active || measure(e.touches[0]))) e.preventDefault();
+        };
+        for (const element of [panel, overlay]) {
+            element.addEventListener("pointerdown", onDown);
+            element.addEventListener("touchmove", onTouchMove, { passive: false });
+        }
     }
 });
 

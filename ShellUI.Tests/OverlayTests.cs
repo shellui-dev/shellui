@@ -3,6 +3,7 @@ using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using ShellUI.Components;
+using ShellUI.Templates;
 
 namespace ShellUI.Tests;
 
@@ -66,4 +67,43 @@ public class OverlayTests : BunitContext
             .Where(f => Regex.IsMatch(File.ReadAllText(f), @"fixed inset-0 (?!m-0)"))
             .Select(Path.GetFileName));
     }
+
+    [Theory]
+    [InlineData(DrawerSide.Bottom)]
+    [InlineData(DrawerSide.Left)]
+    public void Drawer_CanBeDraggedTowardsItsSide(DrawerSide side)
+    {
+        Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).AddChildContent(Content<DrawerContent>()));
+        Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).Add(c => c.Title, "Goal"));
+
+        Assert.All(JSInterop.VerifyInvoke("ShellUI.initDrawerDrag", 2), call => Assert.Equal(side.ToString(), call.Arguments[2]));
+        Assert.Contains("initDrawerDrag: function (panel, overlay, side)", ComponentRegistry.GetComponentContent("shellui-js"));
+    }
+
+    // The parts have their own padding, and the footer's mt-auto needs the panel as its flex parent.
+    [Theory]
+    [InlineData(DrawerSide.Bottom, true)]
+    [InlineData(DrawerSide.Right, false)]
+    public void Drawer_LaysOutItsPartsDirectlyInAPanelWithoutPadding(DrawerSide side, bool centered)
+    {
+        var drawer = Render<Drawer>(p => p.Add(c => c.Open, true).Add(c => c.Side, side).AddChildContent<DrawerContent>(content => content
+            .Add(c => c.ChildContent, b =>
+            {
+                Content<DrawerHeader>()(b);
+                Content<DrawerFooter>()(b);
+            })));
+        var panel = drawer.Find("[role=dialog]");
+
+        Assert.Contains("flex-col", panel.ClassList);
+        Assert.DoesNotContain(panel.ClassList, c => c.StartsWith("p-"));
+        Assert.Equal(panel, drawer.Find(".mt-auto").ParentElement);
+        Assert.Equal(centered, drawer.Find("[role=dialog] > .grid").ClassList.Contains("text-center"));
+    }
+
+    // Top and bottom drawers stop at 80% of the window, so without this the footer of a long one can't be reached.
+    [Theory]
+    [InlineData(DrawerSide.Bottom)]
+    [InlineData(DrawerSide.Right)]
+    public void Drawer_ScrollsContentTallerThanThePanel(DrawerSide side) =>
+        Assert.Contains("overflow-y-auto", DrawerVariants.Get(side).Split(' '));
 }
