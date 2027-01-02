@@ -252,9 +252,35 @@ public static class DashboardSetup
         return true;
     }
 
+    // Bootstrap's navbar-dark made the app name white, and the top row is light grey in both themes.
+    private static readonly (string File, string From, string To)[] LayoutColors =
+    {
+        ("NavMenu.razor", "class=\"navbar-brand\"", "class=\"navbar-brand text-white\""),
+        ("MainLayout.razor.css", "background-color: #f7f7f7;", "background-color: var(--muted);"),
+        ("MainLayout.razor.css", "border-bottom: 1px solid #d6d5d5;", "border-bottom: 1px solid var(--border);")
+    };
+
+    internal static List<string> UseThemeColors(string cwd)
+    {
+        var changed = new List<string>();
+        foreach (var group in LayoutColors.GroupBy(c => c.File))
+        {
+            var path = Path.Combine(StockLayoutDirectory(cwd), group.Key);
+            if (!IsStockFile(path)) continue;
+
+            var content = File.ReadAllText(path);
+            var updated = group.Aggregate(content, (text, c) => text.Replace(c.From, c.To));
+            if (updated == content) continue;
+            File.WriteAllText(path, updated);
+            changed.Add(Rel(cwd, path));
+        }
+        return changed;
+    }
+
     internal static string NormalizeStock(string content)
     {
         var text = content.TrimStart('﻿').Replace("\r\n", "\n").TrimEnd();
+        text = LayoutColors.Aggregate(text, (t, c) => t.Replace(c.To, c.From));
         return BrandPattern.Replace(text, $"$1{StockProjectName}$2", 1)
             .Replace(TailwindMenuClass, BootstrapMenuClass)
             .Replace(TailwindMenuIcon, BootstrapMenuIcon)
