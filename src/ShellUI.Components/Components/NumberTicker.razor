@@ -1,0 +1,35 @@
+@namespace ShellUI.Components
+@using System.Globalization
+
+@* Counts up to a number when it scrolls into view, and on to a new one when Value changes. shellui.js does the counting, so it works on pages without interactivity too. *@
+<span data-shellui-motion="count"
+      data-value="@Invariant(Value)"
+      data-from="@Invariant(From)"
+      data-decimals="@DecimalPlaces"
+      data-duration="@Duration"
+      data-delay="@Delay"
+      data-culture="@CultureInfo.CurrentCulture.Name"
+      class="@Shell.Cn("inline-block tabular-nums motion-safe:not-data-visible:opacity-0 noscript:opacity-100! print:opacity-100!", Class)"
+      @attributes="AdditionalAttributes"><span class="sr-only">@Text</span><span aria-hidden="true">@Text</span></span>
+
+@code {
+    [Parameter] public decimal Value { get; set; }
+
+    /// <summary>The number it starts from.</summary>
+    [Parameter] public decimal From { get; set; }
+
+    [Parameter] public int DecimalPlaces { get; set; }
+
+    /// <summary>Milliseconds the count takes.</summary>
+    [Parameter] public int Duration { get; set; } = 1500;
+
+    /// <summary>Milliseconds to wait once it's in view.</summary>
+    [Parameter] public int Delay { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string Text => Value.ToString("N" + DecimalPlaces, CultureInfo.CurrentCulture);
+
+    private static string Invariant(decimal value) => value.ToString(CultureInfo.InvariantCulture);
+}
