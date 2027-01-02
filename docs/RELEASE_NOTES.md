@@ -69,7 +69,7 @@ dotnet build
 **Check your drawers** (CLI and NuGet):
 
 - Content placed directly in `DrawerContent`, outside the header and footer, has no padding any more. Wrap it in `<div class="p-4">`.
-- For the old narrow box at the top or bottom, set `Class="mx-auto max-w-md"`.
+- For the old narrow box at the top or bottom, set `Class="mx-auto max-w-md"` on `DrawerContent`, or on `Drawer` if you use its `Title`.
 - Dragging over text in a drawer, towards its edge, now moves the drawer instead of selecting. Add `data-shellui-no-drag` to an element to keep it selectable.
 
 Four things `update` doesn't change:
